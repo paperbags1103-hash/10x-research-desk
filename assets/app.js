@@ -5,13 +5,13 @@
 (function () {
   "use strict";
 
-  var FILES = ["meta", "briefing", "memos", "ledger", "playbook", "scorecard", "frontier", "screener"];
+  var FILES = ["meta", "briefing", "memos", "ledger", "playbook", "scorecard", "frontier", "screener", "rally"];
   var D = {};
   var app = document.getElementById("app");
   var state = {
     view: "overview",
     memoIdx: 0,
-    alloc: "desk",
+    alloc: "proposal",
     filter: "all",
     frontierIdx: 0,
     screenerIdx: 0
@@ -228,6 +228,7 @@
       '<h1 class="display">' + b.headline + "</h1>" +
       '<p class="lede">' + rich(b.lede) + "</p>" +
       '<section class="sec"><div class="stats">' + stats + "</div></section>" +
+      gaugeTeaser() +
       '<section class="sec">' + idxCard + "</section>" +
       '<section class="sec">' + sectionHead("01", "배분 구조", "Allocation · weight only") +
       '<div class="stack">' + allocCard + "</div></section>" +
@@ -235,6 +236,144 @@
       '<div class="grid g-2">' + watch + "</div></section>" +
       '<section class="sec">' + sectionHead("03", "거시 테이프", b.tape ? b.tape.asof : "") + tape + "</section>" +
       (notes ? '<section class="sec">' + sectionHead("04", "데스크 노트", "Notes") + '<div class="stack">' + notes + "</div></section>" : "") +
+      "</div>";
+  }
+
+  /* ----------------------------------------------------------------- rally */
+
+  var VERDICT_PILL = { "유지": "active", "경계": "wait", "무효화": "drop" };
+
+  function verdictPill(v) {
+    return '<span class="pill ' + (VERDICT_PILL[v] || "") + ' dot">' + esc(v || "—") + "</span>";
+  }
+
+  // Compact 5-gauge strip shown on the Briefing page.
+  function gaugeTeaser() {
+    var R = D.rally;
+    if (!R || !(R.gauges || []).length) return "";
+    var v = R.verdict || {};
+    var rows = R.gauges.map(function (g) {
+      return '<div class="kpi"><span class="k">' + esc(g.n + " " + g.name) + '</span><span class="v">' +
+        verdictPill(g.verdict) + '<small style="display:inline;margin-left:6px">' + rich(g.action || g.threshold) + "</small></span></div>";
+    }).join("");
+    return '<section class="sec">' +
+      sectionHead("00", "2차 랠리 5대 계기판", "Relay verdict · " + (v.label || "")) +
+      '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:12px">' +
+      '<span class="mono" style="font-size:10px;letter-spacing:.16em;color:var(--ink-3)">' + esc(R.updatedLabel || "") + "</span>" +
+      '<a class="pill active" href="#rally">가설 전체 보기 →</a></div>' +
+      '<div class="kpi-list">' + rows + "</div>" +
+      (v.note ? '<p class="tiny muted" style="margin:14px 0 0">' + rich(v.note) + "</p>" : "") +
+      "</div></section>";
+  }
+
+  function rallyLegCard(leg) {
+    var names = (leg.names || []).map(function (n) {
+      var km = [
+        { k: "밸류", v: n.per },
+        { k: "지표", v: n.eps }
+      ].map(function (m) {
+        return '<span class="km"><span class="k">' + esc(m.k) + '</span><span class="v">' + rich(m.v) + "</span></span>";
+      }).join("");
+      var facts = (n.evidence || []).map(function (f) { return "<li>" + rich(f) + "</li>"; }).join("");
+      return '<article class="cand">' +
+        '<div class="cand-head">' +
+        '<div class="cand-name"><b>' + rich(n.name) + "</b><small>" + esc(n.ticker) + " · " + esc(n.exchange) + " · " + esc(n.weight) + "</small></div>" +
+        '<span class="pill candidate dot">' + esc(n.price) + "</span>" +
+        "</div>" +
+        '<div class="km-row">' + km + "</div>" +
+        '<ul class="cand-facts">' + facts + "</ul>" +
+        '<div class="res-inval"><h5>진입 조건</h5><ul><li>' + rich(n.entry) + "</li></ul></div>" +
+        '<div class="res-inval"><h5>무효화선</h5><ul><li>' + rich(n.invalidation) + "</li></ul></div>" +
+        (n.why ? '<p class="cand-verdict"><b>왜 이 종목:</b> ' + rich(n.why) + "</p>" : "") +
+        "</article>";
+    }).join("");
+
+    return '<div class="card" style="margin-bottom:18px">' +
+      '<div class="row" style="justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px;flex-wrap:wrap">' +
+      '<b style="font-size:16px;letter-spacing:-.02em">' + rich(leg.label) + "</b>" +
+      '<span class="mono tiny muted">' + esc(leg.window) + " · 비중 " + esc(leg.weight) + "</span></div>" +
+      (leg.note ? '<p class="tiny" style="margin:0 0 14px;color:var(--ink-3);line-height:1.7">' + rich(leg.note) + "</p>" : "") +
+      '<div class="stack">' + names + "</div>" +
+      (leg.excluded ? '<p class="tiny muted" style="margin:14px 0 0;line-height:1.7">' + rich(leg.excluded) + "</p>" : "") +
+      "</div>";
+  }
+
+  function viewRally() {
+    var R = D.rally;
+    if (!R) return '<div class="view"><p class="muted">2차 랠리 가설 데이터가 아직 없다.</p></div>';
+    var v = R.verdict || {};
+
+    var stats = (R.stats || []).map(function (s) {
+      return '<div class="stat ' + (s.tone || "") + '"><span class="k">' + esc(s.k) + "</span>" +
+        '<span class="v">' + rich(s.v) + "</span>" + (s.n ? '<span class="n">' + rich(s.n) + "</span>" : "") + "</div>";
+    }).join("");
+
+    var gaugeRows = (R.gauges || []).map(function (g) {
+      return [
+        "**" + g.n + " " + g.name + "**<br><small class=\"mono tiny muted\">" + g.metric + "</small>",
+        g.current,
+        g.threshold,
+        verdictPill(g.verdict),
+        (g.action || "") + (g.next ? '<br><small class="mono tiny muted">다음: ' + g.next + "</small>" : "")
+      ];
+    });
+
+    var gaugeTable = blockTable({
+      columns: ["계기판", "실측 (11/27 종가 · FRED 11/26)", "임계 · 무효화선", "판정", "오늘 액션"],
+      rows: gaugeRows,
+      note: "판정 3단 — **유지**(가설 그대로) / **경계**(방향 미확인·조건부) / **무효화**(해당 가설 폐기). 3개 이상 무효화면 신규 진입 중단·현금 확대."
+    });
+
+    var stageTable = blockTable({
+      columns: ["구간", "시기", "시장 상태", "그 국면에서 이기는 자산", "우리 실행 비중"],
+      rows: (R.stages || []).map(function (s) { return ["**" + s.stage + "**", s.window, s.state, s.winner, s.weights]; }),
+      note: "‘이기는 자산’은 확률 판단, ‘실행 비중’은 주식 슬리브 100% 기준 + 현금 별도."
+    });
+
+    var allocTable = blockTable({
+      columns: ["다리", "0단계", "1단계", "2단계", "메모"],
+      rows: (R.legAllocation || []).map(function (r) { return ["**" + r.leg + "**", r.to0, r.to1, r.to2, r.note]; }),
+      note: "0단계는 지금~2027-01, 1단계는 2027-01~06, 2단계는 2027-07~2028-06. A는 2027-06-30에 하드 만료된다."
+    });
+
+    var rules = '<div class="callout quiet"><span class="ct">릴레이 규칙 (기계적 집행)</span>' +
+      blockList({ ordered: true, items: R.relayRules || [] }) + "</div>";
+
+    var legs = (R.legs || []).map(rallyLegCard).join("");
+
+    var next = (R.nextChecks || []).length ? '<section class="sec">' +
+      sectionHead("NEXT", "다음 확인 일정", "판정일") +
+      '<div class="tl">' + R.nextChecks.map(function (c) { return '<div class="tl-item"><div class="t">' + rich(c) + "</div></div>"; }).join("") + "</div></section>" : "";
+
+    var sources = (R.sources || []).length ? '<section class="sec">' +
+      sectionHead("SRC", "출처", "Primary sources first") +
+      R.sources.map(function (g) {
+        return '<details class="src-group"><summary>' + esc(g.group) + '</summary><div class="src-list">' +
+          g.items.map(function (it) {
+            if (it.url) return '<a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.label) + "</a>";
+            return '<span class="plain">' + esc(it.label) + "</span>";
+          }).join("") + "</div></details>";
+      }).join("") + "</section>" : "";
+
+    return '<div class="view">' +
+      '<p class="eyebrow">' + esc(R.eyebrow) + " · " + esc(R.updatedLabel || "") + "</p>" +
+      '<h1 class="display">' + R.headline + "</h1>" +
+      '<p class="lede">' + rich(R.lede) + "</p>" +
+      '<section class="sec"><div class="stats">' + stats + "</div></section>" +
+      '<section class="sec"><div class="callout" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">' +
+      '<span class="ct" style="margin:0">오늘의 종합 판정</span>' +
+      '<span class="pill active dot" style="font-size:13px;padding:6px 12px">' + esc(v.label || "—") + "</span>" +
+      '<span class="mono tiny muted">무효화 ' + esc(v.broken) + " · 경계 " + esc(v.warn) + " · 유지 " + esc(v.hold) + "</span>" +
+      '<div style="flex-basis:100%">' + rich(v.note) + "</div></div></section>" +
+      '<section class="sec">' + sectionHead("01", "5대 데일리 검증 계기판", "Daily · 유지 / 경계 / 무효화") +
+      gaugeTable + "</section>" +
+      '<section class="sec">' + sectionHead("02", "0 → 1 → 2단계 시차 릴레이", "주인공은 한 번 바뀐다") +
+      '<div class="stack">' + stageTable + rules + allocTable + "</div></section>" +
+      '<section class="sec">' + sectionHead("03", "A · B · D 다리 후보군", "Recommendation only · 승인 전") +
+      '<p class="tiny muted" style="margin:-4px 0 14px">권고 비중: A 35% · B 30% · D 20% · C 0~15% · 현금 15~25% (B 상한 50~60%). 아래는 **검토 후보**이며 매수 지시가 아니다.</p>' +
+      legs + "</section>" +
+      next + sources +
+      (R.footnote ? '<p class="tiny muted" style="margin-top:18px">' + rich(R.footnote) + "</p>" : "") +
       "</div>";
   }
 
@@ -790,7 +929,7 @@
 
   /* ----------------------------------------------------------------- shell */
 
-  var VIEWS = { overview: viewOverview, screener: viewScreener, deepdive: viewDeepDive, frontier: viewFrontier, ledger: viewLedger, system: viewSystem };
+  var VIEWS = { overview: viewOverview, rally: viewRally, screener: viewScreener, deepdive: viewDeepDive, frontier: viewFrontier, ledger: viewLedger, system: viewSystem };
 
   function currentView() {
     var h = (location.hash || "#overview").replace("#", "");
@@ -805,7 +944,7 @@
       if (a.getAttribute("data-nav") === state.view) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
-    document.title = "10X Research Desk — " + ({ overview: "Briefing", screener: "Growth Screener", deepdive: "Deep-Dive", frontier: "Frontier Lab", ledger: "Idea Ledger", system: "Playbook" })[state.view];
+    document.title = "10X Research Desk — " + ({ overview: "Briefing", rally: "2차 랠리 가설", screener: "Growth Screener", deepdive: "Deep-Dive", frontier: "Frontier Lab", ledger: "Idea Ledger", system: "Playbook" })[state.view];
   }
 
   app.addEventListener("click", function (e) {

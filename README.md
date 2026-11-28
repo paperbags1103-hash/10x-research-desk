@@ -11,6 +11,7 @@ GitHub Pages(`main` 브랜치 루트)로 서비스된다.
 | 탭 | 내용 | 데이터 |
 |---|---|---|
 | **Overview / Briefing** | 데스크 요지, 핵심 지표, 기준지수(Base 100 → 5Y 목표), 배분 비중(집중안/4바구니안 토글), 추적 변수, 거시 테이프 | `data/briefing.json` |
+| **Rally (2차 랠리)** | 2차 랠리 주인공 A→B·D 시차 릴레이 가설 — 0→1→2단계 확률표, **5대 데일리 검증 계기판(유지/경계/무효화)**, A·B·D 다리 후보군(1차 근거·진입 조건·무효화선)·권고 비중 | `data/rally.json` |
 | **Growth Screener** | 매일 2회(09:00·21:00) 5축 100점 스크리너 — 검증 후보와 **기업 자체 리서치**(사업모델·해자·촉매·자본배분·반대논리·무효화선), 미국/한국 Top 10, 추적 4종목, 회차 로그, 스코어링·게이트 | `data/screener.json` |
 | **Deep-Dive Memos** | 메모 전문을 카드·표·5년 시나리오 바·무효화 기준·진입 사다리·촉매 타임라인으로 렌더 | `data/memos.json` |
 | **Frontier Lab** | 1차 원천 기반 첨단기술 리포트 — 3줄 결론, 판정 등급(화학 vs 산업), 선정 로그, 1차 시그널, 제1원리 판정, 밸류체인·10x, 체크포인트·무효화, 한계 | `data/frontier.json` |
@@ -25,6 +26,7 @@ assets/style.css      디자인 시스템 (다크 에디토리얼 + 라임 액�
 assets/app.js         데이터 로더 + 렌더러 (해시 라우팅: #overview #screener #deepdive #frontier #ledger #system)
 data/meta.json        사이트 메타 (updatedAt, dataVersion)
 data/briefing.json    Overview
+data/rally.json       2차 랠리 가설 · 5대 계기판 · A/B/D 후보
 data/screener.json    Growth Screener (sync_screener.py가 생성 — 손으로 고치지 않는다)
 data/memos.json       Deep-Dive 메모 (배열 — 메모 추가 시 append)
 data/frontier.json    Frontier Lab 리포트 (reports 배열 — 리포트 추가 시 append)

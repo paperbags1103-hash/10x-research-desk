@@ -40,6 +40,7 @@ REQUIRED = {
     "scorecard": ["criteria", "total", "history"],
     "frontier": ["reports"],
     "screener": ["updatedAt", "dataLabel", "universe", "topSummary", "verifiedCandidates", "usTop", "krTop", "tracked", "methodology"],
+    "rally": ["asOf", "lede", "stats", "verdict", "gauges", "stages", "legAllocation", "legs"],
 }
 
 STATUS_KEYS = {"active", "wait", "candidate", "watch", "drop", "closed"}
@@ -252,6 +253,83 @@ def check_structure(store: dict) -> None:
                 errors.append(f"frontier[{rid}].sources: group/items 누락")
 
     check_screener(store.get("screener") or {})
+    check_rally(store.get("rally") or {})
+
+
+def check_rally(ral: dict) -> None:
+    """data/rally.json — 2차 랠리 시차 릴레이 가설과 5대 데일리 계기판.
+
+    브리핑이 매일 이 파일의 gauges[].current·verdict를 갱신하므로, 판정 개수와
+    verdict 요약이 어긋나면 사람이 읽는 문장이 바로 거짓이 된다. 그것을 막는다.
+    """
+    if not ral:
+        return
+
+    gauges = ral.get("gauges") or []
+    if len(gauges) != 5:
+        errors.append(f"rally.gauges: {len(gauges)}개 — 5대 계기판이어야 함")
+    counts = {"유지": 0, "경계": 0, "무효화": 0}
+    for i, g in enumerate(gauges, 1):
+        for k in ("n", "name", "current", "threshold", "verdict", "tone"):
+            if not g.get(k):
+                errors.append(f"rally.gauges[{i}]: '{k}' 비어 있음")
+        v = g.get("verdict")
+        if v not in counts:
+            errors.append(f"rally.gauges[{i}]: verdict '{v}' — 유지/경계/무효화 중 하나여야 함")
+        else:
+            counts[v] += 1
+
+    verdict = ral.get("verdict") or {}
+    for k in ("broken", "warn", "hold"):
+        if not isinstance(verdict.get(k), int):
+            errors.append(f"rally.verdict.{k} 누락/숫자 아님")
+    if verdict.get("warn") != counts["경계"] or verdict.get("hold") != counts["유지"] or verdict.get("broken") != counts["무효화"]:
+        errors.append(
+            f"rally.verdict 요약(broken {verdict.get('broken')}·warn {verdict.get('warn')}·hold {verdict.get('hold')})"
+            f" ≠ gauges 실제(무효화 {counts['무효화']}·경계 {counts['경계']}·유지 {counts['유지']})"
+        )
+    if not verdict.get("label"):
+        errors.append("rally.verdict.label 누락")
+
+    stages = ral.get("stages") or []
+    if len(stages) < 3:
+        errors.append(f"rally.stages: {len(stages)}개 — 0/1/2단계 3개 필요")
+    for s in stages:
+        for k in ("stage", "window", "winner", "weights"):
+            if not s.get(k):
+                errors.append(f"rally.stages[{s.get('stage')}]: '{k}' 누락")
+
+    alloc = ral.get("legAllocation") or []
+    if len(alloc) < 4:
+        errors.append(f"rally.legAllocation: {len(alloc)}행 — A·B·D·C·현금 5행이 기대값")
+    for r in alloc:
+        for k in ("leg", "to0", "to1", "to2"):
+            if not r.get(k):
+                errors.append(f"rally.legAllocation[{r.get('leg')}]: '{k}' 누락")
+
+    legs = ral.get("legs") or []
+    seen = set()
+    for leg in legs:
+        key = leg.get("key")
+        if key not in {"A", "B", "C", "D"}:
+            errors.append(f"rally.legs: key '{key}' — A/B/C/D 중 하나여야 함")
+            continue
+        if key in seen:
+            errors.append(f"rally.legs: 중복 key {key}")
+        seen.add(key)
+        for k in ("label", "window", "weight", "names"):
+            if not leg.get(k):
+                errors.append(f"rally.legs[{key}]: '{k}' 누락")
+        for n in leg.get("names") or []:
+            tag = n.get("ticker") or "?"
+            for k in ("name", "price", "per", "entry", "invalidation"):
+                if not n.get(k):
+                    errors.append(f"rally.legs[{key}].{tag}: '{k}' 누락")
+            if len(n.get("evidence") or []) < 2:
+                errors.append(f"rally.legs[{key}].{tag}: evidence 최소 2건 필요")
+    for k in ("A", "D"):
+        if k not in seen:
+            errors.append(f"rally.legs: {k} 다리 누락")
 
 
 def check_screener(scr: dict) -> None:
@@ -384,7 +462,8 @@ def main() -> int:
     ideas = len(((store.get("ledger") or {}).get("items")) or [])
     reports = len(((store.get("frontier") or {}).get("reports")) or [])
     cands = len(((store.get("screener") or {}).get("verifiedCandidates")) or [])
-    print(f"✓ data OK — memo {memos} · ledger {ideas} · frontier {reports} · screener {cands} · 경고 {len(warnings)}")
+    gauges = len(((store.get("rally") or {}).get("gauges")) or [])
+    print(f"✓ data OK — memo {memos} · ledger {ideas} · frontier {reports} · screener {cands} · gauge {gauges} · 경고 {len(warnings)}")
 
     if "--stamp" in sys.argv:
         stamp()
