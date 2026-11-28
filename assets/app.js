@@ -328,12 +328,6 @@
     var gaugeTable = '<div class="stack">' + gaugeCards + "</div>" +
       '<p class="tiny muted" style="margin:12px 2px 0">판정 3단 — <b>유지</b>(가설 그대로) / <b>경계</b>(방향 미확인·조건부) / <b>무효화</b>(해당 가설 폐기). 3개 이상 무효화면 신규 진입 중단·현금 확대.</p>';
 
-    var gaugeTable = blockTable({
-      columns: ["계기판", "실측 (11/27 종가 · FRED 11/26)", "임계 · 무효화선", "판정 · 오늘 액션"],
-      rows: gaugeRows,
-      note: "판정 3단 — **유지**(가설 그대로) / **경계**(방향 미확인·조건부) / **무효화**(해당 가설 폐기). 3개 이상 무효화면 신규 진입 중단·현금 확대."
-    });
-
     var stageTable = blockTable({
       columns: ["구간", "시기", "시장 상태", "그 국면에서 이기는 자산", "우리 실행 비중"],
       rows: (R.stages || []).map(function (s) { return ["**" + s.stage + "**", s.window, s.state, s.winner, s.weights]; }),
