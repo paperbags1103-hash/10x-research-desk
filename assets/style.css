@@ -956,3 +956,4 @@ details.research[open] summary::before { content: "−"; }
   .g-row { grid-template-columns: 38px minmax(0, 1fr); gap: 9px; }
   .g-v { font-size: 12px; line-height: 1.68; }
 }
+.cand-name .n-price { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); letter-spacing: -.01em; }

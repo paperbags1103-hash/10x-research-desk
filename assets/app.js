@@ -280,8 +280,8 @@
       var facts = (n.evidence || []).map(function (f) { return "<li>" + rich(f) + "</li>"; }).join("");
       return '<article class="cand">' +
         '<div class="cand-head">' +
-        '<div class="cand-name"><b>' + rich(n.name) + "</b><small>" + esc(n.ticker) + " · " + esc(n.exchange) + " · " + esc(n.weight) + "</small></div>" +
-        '<span class="pill candidate dot">' + esc(n.price) + "</span>" +
+        '<div class="cand-name"><b>' + rich(n.name) + "</b><small>" + esc(n.ticker) + " · " + esc(n.exchange) + " · " + esc(n.weight) + "</small>" +
+        '<span class="n-price">' + esc(n.price) + "</span></div>" +
         "</div>" +
         '<div class="km-row">' + km + "</div>" +
         '<ul class="cand-facts">' + facts + "</ul>" +
