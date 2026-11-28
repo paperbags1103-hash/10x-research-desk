@@ -311,15 +311,22 @@
         '<span class="v">' + rich(s.v) + "</span>" + (s.n ? '<span class="n">' + rich(s.n) + "</span>" : "") + "</div>";
     }).join("");
 
-    var gaugeRows = (R.gauges || []).map(function (g) {
-      return [
-        "**" + g.n + " " + g.name + "**<br><small class=\"mono tiny muted\">" + g.metric + "</small>",
-        g.current,
-        g.threshold,
-        verdictPill(g.verdict) + '<div style="margin-top:8px">' + (g.action || "") +
-          (g.next ? '<br><small class="mono tiny muted">다음: ' + g.next + "</small>" : "") + "</div>"
-      ];
-    });
+    var gaugeCards = (R.gauges || []).map(function (g) {
+      return '<div class="card" style="margin-bottom:12px">' +
+        '<div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px">' +
+        '<b style="font-size:15px;letter-spacing:-.01em">' + esc(g.n + " " + g.name) + "</b>" +
+        '<span class="mono tiny muted" style="flex:1 1 auto">' + esc(g.metric) + "</span>" +
+        verdictPill(g.verdict) + "</div>" +
+        '<div class="kpi-list">' +
+        '<div class="kpi"><span class="k">실측</span><span class="v">' + rich(g.current) + "</span></div>" +
+        '<div class="kpi"><span class="k">임계</span><span class="v">' + rich(g.threshold) + "</span></div>" +
+        '<div class="kpi"><span class="k">액션</span><span class="v">' + rich(g.action || "") +
+        (g.next ? "<small>다음: " + rich(g.next) + "</small>" : "") + "</span></div>" +
+        "</div></div>";
+    }).join("");
+
+    var gaugeTable = '<div class="stack">' + gaugeCards + "</div>" +
+      '<p class="tiny muted" style="margin:12px 2px 0">판정 3단 — <b>유지</b>(가설 그대로) / <b>경계</b>(방향 미확인·조건부) / <b>무효화</b>(해당 가설 폐기). 3개 이상 무효화면 신규 진입 중단·현금 확대.</p>';
 
     var gaugeTable = blockTable({
       columns: ["계기판", "실측 (11/27 종가 · FRED 11/26)", "임계 · 무효화선", "판정 · 오늘 액션"],
