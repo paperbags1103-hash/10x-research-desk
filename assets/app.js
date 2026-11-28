@@ -282,7 +282,7 @@
         "</div>" +
         '<div class="km-row">' + km + "</div>" +
         '<ul class="cand-facts">' + facts + "</ul>" +
-        '<div class="res-inval"><h5>진입 조건</h5><ul><li>' + rich(n.entry) + "</li></ul></div>" +
+        '<div class="res"><h5>진입 조건</h5><ul><li>' + rich(n.entry) + "</li></ul></div>" +
         '<div class="res-inval"><h5>무효화선</h5><ul><li>' + rich(n.invalidation) + "</li></ul></div>" +
         (n.why ? '<p class="cand-verdict"><b>왜 이 종목:</b> ' + rich(n.why) + "</p>" : "") +
         "</article>";
