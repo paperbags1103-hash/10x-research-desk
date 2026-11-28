@@ -370,7 +370,7 @@
       '<section class="sec">' + sectionHead("02", "0 → 1 → 2단계 시차 릴레이", "주인공은 한 번 바뀐다") +
       '<div class="stack">' + stageTable + rules + allocTable + "</div></section>" +
       '<section class="sec">' + sectionHead("03", "A · B · D 다리 후보군", "Recommendation only · 승인 전") +
-      '<p class="tiny muted" style="margin:-4px 0 14px">권고 비중: A 35% · B 30% · D 20% · C 0~15% · 현금 15~25% (B 상한 50~60%). 아래는 **검토 후보**이며 매수 지시가 아니다.</p>' +
+      '<p class="tiny muted" style="margin:-4px 0 14px">권고 비중: A 35% · B 30% · D 20% · C 0~15% · 현금 15~25% (B 상한 50~60%). 아래는 <b>검토 후보</b>이며 매수 지시가 아니다.</p>' +
       legs + "</section>" +
       next + sources +
       (R.footnote ? '<p class="tiny muted" style="margin-top:18px">' + rich(R.footnote) + "</p>" : "") +
