@@ -34,7 +34,10 @@
   // data files are allowed to use (<b>, <br>, <small>…).
   function rich(s) {
     if (s === null || s === undefined) return "";
-    return String(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+    return String(s)
+      .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\n/g, "<br>");
   }
 
   function fmtDate(iso) {
