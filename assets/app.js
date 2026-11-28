@@ -313,13 +313,13 @@
         "**" + g.n + " " + g.name + "**<br><small class=\"mono tiny muted\">" + g.metric + "</small>",
         g.current,
         g.threshold,
-        verdictPill(g.verdict),
-        (g.action || "") + (g.next ? '<br><small class="mono tiny muted">다음: ' + g.next + "</small>" : "")
+        verdictPill(g.verdict) + '<div style="margin-top:8px">' + (g.action || "") +
+          (g.next ? '<br><small class="mono tiny muted">다음: ' + g.next + "</small>" : "") + "</div>"
       ];
     });
 
     var gaugeTable = blockTable({
-      columns: ["계기판", "실측 (11/27 종가 · FRED 11/26)", "임계 · 무효화선", "판정", "오늘 액션"],
+      columns: ["계기판", "실측 (11/27 종가 · FRED 11/26)", "임계 · 무효화선", "판정 · 오늘 액션"],
       rows: gaugeRows,
       note: "판정 3단 — **유지**(가설 그대로) / **경계**(방향 미확인·조건부) / **무효화**(해당 가설 폐기). 3개 이상 무효화면 신규 진입 중단·현금 확대."
     });
