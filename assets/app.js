@@ -312,17 +312,17 @@
     }).join("");
 
     var gaugeCards = (R.gauges || []).map(function (g) {
-      return '<div class="card" style="margin-bottom:12px">' +
-        '<div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px">' +
-        '<b style="font-size:15px;letter-spacing:-.01em">' + esc(g.n + " " + g.name) + "</b>" +
-        '<span class="mono tiny muted" style="flex:1 1 auto">' + esc(g.metric) + "</span>" +
-        verdictPill(g.verdict) + "</div>" +
-        '<div class="kpi-list">' +
-        '<div class="kpi"><span class="k">실측</span><span class="v">' + rich(g.current) + "</span></div>" +
-        '<div class="kpi"><span class="k">임계</span><span class="v">' + rich(g.threshold) + "</span></div>" +
-        '<div class="kpi"><span class="k">액션</span><span class="v">' + rich(g.action || "") +
-        (g.next ? "<small>다음: " + rich(g.next) + "</small>" : "") + "</span></div>" +
-        "</div></div>";
+      function row(label, body, sub) {
+        return '<div class="g-row"><span class="g-k mono">' + label + '</span>' +
+          '<div class="g-v">' + body + (sub ? '<span class="g-next">' + sub + "</span>" : "") + "</div></div>";
+      }
+      return '<div class="card g-card">' +
+        '<div class="g-head"><b>' + esc(g.n + " " + g.name) + "</b>" +
+        '<span class="mono tiny muted">' + esc(g.metric) + "</span>" + verdictPill(g.verdict) + "</div>" +
+        row("실측", rich(g.current)) +
+        row("임계", rich(g.threshold)) +
+        row("액션", rich(g.action || ""), g.next ? "다음: " + rich(g.next) : "") +
+        "</div>";
     }).join("");
 
     var gaugeTable = '<div class="stack">' + gaugeCards + "</div>" +
