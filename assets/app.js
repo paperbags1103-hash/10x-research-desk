@@ -283,8 +283,7 @@
       "</div>";
   }
 
-  function filingsTable(f) {
-    var rows = (f.rows || []).map(function (r) {
+  function filingsTable(f) {    var rows = (f.rows || []).map(function (r) {
       var forms = (r.filings || []).map(function (x) {
         var label = x.form + " · " + (x.filed || "");
         return x.url
@@ -298,9 +297,114 @@
     return table(["티커", "신규", "Form4 30d", "최근 추적 공시"], rows, ["l", "l", "r", "l"], f.note);
   }
 
+  /* ------------------------------------------------- 비뉴스 세상 읽기 */
+
+  function wvLink(url, label) {
+    return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + rich(label) + "</a>" : rich(label);
+  }
+
+  function wvBucket(title, tone, rows, emptyText) {
+    var body = rows.length
+      ? rows.map(function (r) {
+          return '<div class="tk-row ' + esc(tone) + '"><div class="tk-body"><b>' + rich(r[0]) + "</b>" +
+            (r[1] ? "<p>" + rich(r[1]) + "</p>" : "") + (r[2] ? '<p class="tiny muted">' + rich(r[2]) + "</p>" : "") +
+            "</div></div>";
+        }).join("")
+      : '<p class="tiny muted">' + esc(emptyText) + "</p>";
+    return '<div class="card" style="margin-bottom:14px"><span class="mono tiny muted">' + esc(title) +
+      '</span><div class="tk-rows" style="margin-top:8px">' + body + "</div></div>";
+  }
+
+  function worldviewSection(W) {
+    if (!W || !W.liquidity) return "";
+    var L = W.liquidity, net = L.net || {}, P = W.policy || {}, T = W.tech || {}, I = W.invest || {};
+    var tone = L.tone === "green" ? "active" : (L.tone === "drop" ? "drop" : "wait");
+    var c = I.counts || {};
+
+    var flags = (L.flags || []).map(function (f) {
+      return '<span class="km"><span class="k">' + esc(f.k) + '</span><span class="v">' + esc(f.v) +
+        " · " + esc(f.state) + "</span></span>";
+    }).join("");
+
+    var head = kpiList([
+      ["유동성 배관", esc(L.label) + " " + fmtSigned(L.score), "가중 점수 ±0.35"],
+      ["순유동성", Number(net.value_bn || 0).toLocaleString() + "십억$",
+        (net.as_of || "") + " · " + (net.formula || "")],
+      ["4주 / 13주", fmtSigned(net.chg_4w_bn) + " / " + fmtSigned(net.chg_13w_bn) + "십억$"],
+      ["정책 / 투자", esc(P.candidates) + "건 / " + esc(c.candidate) + "건", "정책 후보 / 투자 연결 후보"]
+    ]);
+
+    var liqRows = (L.rows || []).map(function (r) {
+      return [r.name, r.missing ? "—" : r.value, r.missing ? "—" : r.chg4, r.missing ? "—" : r.chg13, r.as_of || "—"];
+    });
+
+    var polRows = (P.items || []).map(function (i) {
+      var dup = (i.n || 1) > 1 ? " (외 " + (i.n - 1) + "건)" : "";
+      return [wvLink(i.url, i.title) + dup, i.agency, i.published, (i.tags || []).join(" · "),
+        i.hard ? '<span class="flag">후보</span>' : "관찰"];
+    });
+
+    var arxRows = (T.arxiv || []).map(function (t) {
+      return [t.name, t.recent, t.prior, "x" + num(t.rel), t.window + "일", t.thesis || "—"];
+    });
+
+    var ghRows = (T.github || []).map(function (t) {
+      var top = t.top || {};
+      return [t.name, t.window + "일", t.count, wvLink(top.url, top.repo || "—"), top.stars ? "★" + top.stars.toLocaleString() : "—"];
+    });
+
+    var cands = (I.candidates || []).map(function (x) {
+      return [x.signal, x.why, "테제 " + (x.thesis || "—") + " · " + (x.horizon || "—") + " · 확인: " + (x.check || "")];
+    });
+    var risks = (I.risk || []).map(function (x) { return [x.signal, x.why, x.check || ""]; });
+    var refl = (I.reflected || []).map(function (x) { return [x.signal, x.why]; });
+    var cult = (I.culture || []).map(function (x) { return [x.signal, x.why]; });
+
+    return '<section class="sec">' +
+      secHead("05", "비뉴스 세상 읽기", "W1·W2·W3·W4 · " + (W.asOf || "")) +
+      '<p class="small-lede">' + rich(W.lede) + "</p>" +
+      '<div class="card">' + head +
+      (flags ? '<div class="km-row" style="margin-top:12px">' + flags + "</div>" : "") +
+      "</div>" +
+      ((W.answer || []).length ? '<div style="margin-top:14px">' +
+        callout("이게 투자에 돈이 되는가", (W.answer || []).join("\n\n"), "quiet") + "</div>" : "") +
+      '<div style="margin-top:14px">' + secHead("a", "유동성 배관 실측", "FRED · 주 1회 판정") +
+      table(["계열", "최근값", "4주", "13주", "기준일"], liqRows, ["l", "r", "r", "r", "l"],
+        "순유동성 = (연준 총자산 − 재무부 TGA) − 역레포. 수집 실패는 빈칸으로 남기고 0으로 채우지 않는다.") +
+      "</div>" +
+      '<div style="margin-top:14px">' + secHead("b", "제도가 강제하는 경로", "Federal Register " + ((P.window || {}).days || "") + "일 · " + esc(P.total) + "건") +
+      table(["문서", "기관", "발행", "분류", "판정"], polRows, ["l", "l", "l", "l", "l"],
+        "후보 = 점수 8 이상 + 시행일·의견마감·최종규칙. 날짜 없는 공고는 교양으로 내린다. 반덤핑·상계 개별 사건 " + esc(P.adcvd) + "건은 건수로만 센다.") +
+      "</div>" +
+      '<div style="margin-top:14px">' + secHead("c", "기술·인재 흐름", "arXiv " + esc(T.arxivBase) + " 중앙값 보정 · GitHub") +
+      table(["arXiv 주제", "최근", "직전", "rel", "창", "테제"], arxRows, ["l", "r", "r", "r", "r", "l"],
+        T.arxivCaveat) +
+      '<div style="margin-top:14px">' + table(["GitHub 테마", "창", "저장소", "최상위", "★"], ghRows, ["l", "r", "r", "l", "r"], T.githubNote) + "</div>" +
+      "</div>" +
+      '<div style="margin-top:18px">' + secHead("d", "투자 연결 필터", "후보 " + esc(c.candidate) + " · 기반영 " + esc(c.reflected) + " · 교양 " + esc(c.culture)) +
+      wvBucket("✅ 투자 연결 후보", "hot", cands, "없음 — 후보가 없는 주는 후보가 없다고 쓴다.") +
+      wvBucket("⚠️ 리스크 축소 신호", "warn", risks, "없음") +
+      wvBucket("⛔ 기반영 — 가격에 이미 있거나 방향 정보가 없음", "", refl, "없음") +
+      wvBucket("📚 교양 참고용 — 투자 배제", "", cult, "없음") +
+      "</div>" +
+      '<div style="margin-top:14px">' + table(["판정 규칙", "내용"], (W.method || []).map(function (m) { return [m[0], m[1]]; }), ["l", "l"]) +
+      '<div class="src-group" style="margin-top:14px"><div class="src-list">' +
+      (W.sources || []).map(function (s) {
+        return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(s[0]) + "</a>";
+      }).join("") + "</div></div>" +
+      '<p class="tiny muted" style="margin-top:10px">원문 리포트: ' + esc(W.report || "") + " · 생성 " + esc(W.generated || "") + "</p></div>" +
+      "</section>";
+  }
+
+  function fmtSigned(v) {
+    if (v === null || v === undefined) return "—";
+    var n = Number(v);
+    if (isNaN(n)) return "—";
+    return (n > 0 ? "+" : "") + n.toFixed(2);
+  }
+
   function viewRadar() {
-    var R = D.radar;
-    var radarCards = (R.radars || []).map(function (r) {
+    var R = D.radar;    var radarCards = (R.radars || []).map(function (r) {
       return '<div class="watch"><span class="tag ' + (r.tone === "active" ? "green" : r.tone === "wait" ? "red" : "") + '">' +
         esc(r.n + " · " + r.statusLabel) + "</span><h4>" + esc(r.name) + "</h4>" +
         '<p class="cv-oneline">' + rich(r.question) + "</p>" +
@@ -321,7 +425,8 @@
       '<div class="grid g-2">' + hl + "</div></section>" +
       '<section class="sec">' + secHead("03", "산업별 실측", "6 산업 · 27 종목") + inds + "</section>" +
       '<section class="sec">' + secHead("04", "SEC 공시 감시", "EDGAR · " + esc(R.filings.asOf)) + filingsTable(R.filings) + "</section>" +
-      '<section class="sec">' + secHead("05", R.method.title, "판정 규칙") +
+      worldviewSection(R.worldview) +
+      '<section class="sec">' + secHead("06", R.method.title, "판정 규칙") +
       table(["항목", "규칙"], R.method.rows, ["l", "l"]) +
       '<div class="src-group" style="margin-top:14px"><div class="src-list">' +
       (R.source.items || []).map(function (s) {

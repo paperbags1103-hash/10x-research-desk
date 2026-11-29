@@ -18,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DESK = ROOT.parent / "investment-desk"
+REPORTS = DESK / "reports"
 DATA = ROOT / "data"
 KST = dt.timezone(dt.timedelta(hours=9))
 
@@ -162,6 +163,88 @@ def build_filings(sec: dict) -> dict:
     }
 
 
+def build_worldview(wv: dict) -> dict:
+    """worldview_latest.json(비뉴스 1차 원천) → 사이트용 압축 블록.
+    원본의 판정·실측치를 줄이지 않고 그대로 옮기되, 긴 산문만 줄인다."""
+    L = wv.get("liquidity") or {}
+    net = L.get("net") or {}
+    P = wv.get("policy") or {}
+    T = wv.get("tech") or {}
+    I = wv.get("invest") or {}
+    ar = T.get("arxiv") or {}
+    gh = T.get("github") or {}
+
+    return {
+        "asOf": wv.get("as_of_kst"),
+        "eyebrow": "W1~W6 · 비뉴스 1차 원천",
+        "verdict": wv.get("verdict") or {},
+        "headline": "뉴스가 아니라<br><em>강제되는 것</em>을 읽는다",
+        "lede": ("FRED·Federal Register·arXiv·GitHub를 직접 수집해 **유동성 배관 / 제도 강제 / 기술·인재**를 "
+                 "측정하고, 각 신호를 **[투자 연결 후보] / [기반영] / [교양 참고용]** 으로 분리한다. "
+                 "뉴스·언론 RSS는 쓰지 않는다."),
+        "liquidity": {
+            "label": L.get("label"), "score": L.get("score"), "tone": L.get("tone"),
+            "net": {"value_bn": net.get("value_bn"), "as_of": net.get("as_of"),
+                    "chg_4w_bn": net.get("chg_4w_bn"), "chg_13w_bn": net.get("chg_13w_bn"),
+                    "formula": net.get("formula"),
+                    "series": net.get("series") or []},
+            "rows": [{"name": r.get("name"), "id": r.get("id"), "value": r.get("value_disp"),
+                      "as_of": r.get("as_of"), "chg4": r.get("chg_4w_disp"),
+                      "chg13": r.get("chg_13w_disp"), "note": r.get("note"),
+                      "missing": r.get("value") is None}
+                     for r in L.get("rows", [])],
+            "signals": [{"k": s.get("k"), "v": s.get("v_disp"), "t": s.get("threshold_disp"),
+                         "s": s.get("score"), "w": s.get("weight"), "read": s.get("read")}
+                        for s in L.get("signals", [])],
+            "flags": L.get("flags") or [],
+        },
+        "policy": {
+            "window": P.get("window") or {}, "total": P.get("total"),
+            "byType": P.get("by_type") or {}, "candidates": P.get("candidates_total"),
+            "counts": P.get("category_counts") or {}, "adcvd": P.get("adcvd_docs"),
+            "items": [{"title": i.get("title"), "agency": (i.get("agency") or "").split(",")[0],
+                       "type": i.get("type"), "published": i.get("published"),
+                       "tags": i.get("tags") or [], "url": i.get("url"),
+                       "forced": i.get("forced"), "n": i.get("n", 1),
+                       "hard": bool(i.get("hard")) and (i.get("score") or 0) >= 8}
+                      for i in (P.get("items") or [])[:8]],
+            "presidential": P.get("presidential") or [],
+        },
+        "tech": {
+            "arxiv": [{"name": t.get("name"), "recent": t.get("recent"), "prior": t.get("prior"),
+                       "rel": t.get("rel"), "window": t.get("window_days"),
+                       "thesis": t.get("thesis"),
+                       "sample": (t.get("samples") or [{}])[0] if t.get("samples") else None}
+                      for t in (ar.get("themes") or [])[:6]],
+            "arxivBase": ar.get("baseline_ratio"),
+            "arxivCaveat": ar.get("caveat"),
+            "github": [{"name": t.get("name"), "count": t.get("count"),
+                        "window": t.get("window_days"),
+                        "top": (t.get("top") or [{}])[0] if t.get("top") else None}
+                       for t in (gh.get("by_theme") or [])],
+            "githubNote": gh.get("note"),
+        },
+        "answer": (wv.get("answer") or {}).get("lines") or [],
+        "invest": {
+            "counts": I.get("counts") or {},
+            "candidates": [{"signal": c.get("signal"), "thesis": c.get("thesis"),
+                            "horizon": c.get("horizon"), "why": c.get("why"),
+                            "check": c.get("check")} for c in (I.get("candidates") or [])],
+            "risk": [{"signal": c.get("signal"), "why": c.get("why"), "check": c.get("check")}
+                     for c in (I.get("risk") or [])],
+            "reflected": [{"signal": c.get("signal"), "why": c.get("why")}
+                          for c in (I.get("reflected") or [])],
+            "culture": [{"signal": c.get("signal"), "why": c.get("why")}
+                        for c in (I.get("culture") or [])[:8]],
+            "cross": I.get("cross") or [],
+        },
+        "method": wv.get("method") or [],
+        "sources": wv.get("sources") or [],
+        "report": "research/investment-desk/reports/worldview_latest.md",
+        "generated": wv.get("generated_at"),
+    }
+
+
 def main() -> int:
     capex = load(DESK / "data" / "capex_cycle_latest.json")
     sec = load(DESK / "data" / "sec_latest.json")
@@ -169,6 +252,9 @@ def main() -> int:
     industries = build_industries(capex)
     highlights = build_highlights(capex)
     filings = build_filings(sec)
+
+    wv_path = DESK / "data" / "worldview_latest.json"
+    worldview = build_worldview(load(wv_path)) if wv_path.exists() else None
 
     tickers = sum(len(i["members"]) for i in industries)
     ignition = sum(i["counts"]["ignition"] for i in industries)
@@ -179,10 +265,10 @@ def main() -> int:
          "statusLabel": "v0.1 실측", "tone": "active", "note": "SEC XBRL CAPEX/D&A. 한국 DART·유상증자·CB는 Phase 1."},
         {"n": "②", "name": "병목", "question": "어느 노드에서 공급이 막히나?", "status": "manual",
          "statusLabel": "Phase 2 · 수동", "tone": "wait", "note": "계약가·리드타임·재고일수. 지금은 보도·실적 콜로 손으로 센다."},
-        {"n": "③", "name": "기술 임계", "question": "실험실 → 양산 임계점은 언제인가?", "status": "planned",
-         "statusLabel": "Phase 4 · 예정", "tone": "", "note": "arXiv·특허·임상·조달. 프론티어 랩을 흡수한다."},
+        {"n": "③", "name": "기술 임계", "question": "실험실 → 양산 임계점은 언제인가?", "status": "partial",
+         "statusLabel": "부분 가동", "tone": "wait", "note": "arXiv 주제별 유입과 GitHub 신규 저장소로 방향을 측정한다. 특허·임상·조달은 미연결."},
         {"n": "④", "name": "제도·자본흐름", "question": "법·규제가 어디로 강제로 흐르나?", "status": "partial",
-         "statusLabel": "부분 가동", "tone": "wait", "note": "SEC 8-K/Form 4/424B4 감시. 규제 캘린더·13F·DART는 미구현."},
+         "statusLabel": "가동 + 부분", "tone": "active", "note": "Federal Register 4개 부처 14일 창과 SEC 8-K/Form 4/424B4. 조달(SAM.gov)·13F·DART는 미구현."},
         {"n": "⑤", "name": "현장", "question": "밖에서 보면 어떤가?", "status": "human",
          "statusLabel": "사람 수행", "tone": "", "note": "5접점 스캔은 자동화하지 않는다. 시스템은 질문만 던진다."},
         {"n": "⑥", "name": "가격 내재 기대", "question": "가격은 무엇을 요구하나?", "status": "manual",
@@ -193,13 +279,14 @@ def main() -> int:
         "asOf": kst_now(),
         "eyebrow": "L1 · 원천 · Radar",
         "headline": "가격이 아니라<br><em>물리</em>에서 시작한다",
-        "lede": "6개 레이더 중 지금 숫자로 돌아가는 것은 ①자본주기 하나다. **SEC XBRL 실측 27종목**의 CAPEX/D&A와 총자산을 매일 갱신하고, 나머지 레이더는 수동·예정 상태를 정직하게 표시한다. 숫자가 없는 레이더를 있는 것처럼 보이게 하지 않는다.",
+        "lede": "6개 레이더 중 지금 숫자로 돌아가는 것은 ①자본주기와 아래 **05절 비뉴스 레이더**(FRED 유동성·Federal Register 제도·arXiv/GitHub 기술)다. **SEC XBRL 실측 27종목**의 CAPEX/D&A와 총자산을 매일 갱신하고, 나머지 레이더는 수동·예정 상태를 정직하게 표시한다. 숫자가 없는 레이더를 있는 것처럼 보이게 하지 않는다.",
         "stats": [
             {"k": "산업", "v": f"{len([i for i in industries if i['members']])}개", "n": "자본주기 실측", "tone": "hot"},
             {"k": "종목", "v": f"{tickers}", "n": "미국 10-K/20-F · 한국 2종 미수집", "tone": ""},
             {"k": "점화 / 가뭄", "v": f"{ignition} / {drought}", "n": "CAPEX/D&A >1.5 / <0.9", "tone": ""},
             {"k": "신규 공시", "v": f"{filings['newTotal']}건", "n": f"EDGAR {filings['asOf']}", "tone": "green"},
         ],
+        "worldview": worldview,
         "radars": radars,
         "highlights": highlights,
         "industries": industries,
@@ -226,6 +313,12 @@ def main() -> int:
 
     (DATA / "radar.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"· radar.json ← 산업 {len(industries)} · 종목 {tickers} · 점화 {ignition} · 가뭄 {drought} · 공시 {filings['tracked']}")
+    if worldview:
+        c = (worldview.get("invest") or {}).get("counts") or {}
+        print(f"· worldview ← {worldview['asOf']} · 유동성 {worldview['liquidity']['label']} · "
+              f"정책 후보 {worldview['policy']['candidates']} · 투자 후보 {c.get('candidate')}건")
+    else:
+        print("! worldview_latest.json 없음 — worldview 블록 생략(월드뷰 도구 먼저 실행)")
     return 0
 
 
