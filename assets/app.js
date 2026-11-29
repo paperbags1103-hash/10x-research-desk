@@ -371,6 +371,14 @@
       '<div class="cv-block"><h5>④ T+18개월</h5><p>' + rich(c.cells.t18) + "</p><h5 style=\"margin-top:10px\">⑤ 10년 도달점</h5><p>" + rich(c.cells.decade) + "</p></div>" +
       "</div>" +
       '<div class="res"><h5>⑥ Red Team 3개 — 숫자 반증</h5>' + bearTable(c.cells.bear) + "</div>" +
+      (c.red_team && (c.red_team.lines || []).length
+        ? '<details class="more rt"><summary>Red Team 게이트 — 숏 논리 3개 · 1차 반증 (펼치기)</summary>' +
+          '<div style="margin-top:10px">' +
+          table(["#", "숏 논리", "숏의 거래", "1차 반증", "판정"],
+            c.red_team.lines.map(function (l) { return [String(l.n), l.short, l.trade, l.refute, l.status]; }),
+            ["l", "l", "l", "l", "l"], c.red_team.nextCheck ? "다음 확인 — " + c.red_team.nextCheck : "") +
+          "</div></details>"
+        : "") +
       redTeam(c.red_team) +
       '<div class="res"><h5>선행증거 (날짜·수치 없으면 빈칸)</h5>' +
       table(["지표", "최근값", "날짜", "상태"], ev, ["l", "l", "l", "l"],
