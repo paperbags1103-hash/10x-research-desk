@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-11-28T09:07:18+0900",
-  "dataLabel": "2026-11-28 09:07 KST",
+  "updatedAt": "2026-11-29T21:59:37+0900",
+  "dataLabel": "2026-11-29 21:59 KST",
   "roundLabel": "2회차 · 첫 정기 실행",
   "roundDate": "2026-11-28",
   "universe": {
     "us": {
-      "total": 2906,
+      "total": 2911,
       "passed": 1407,
-      "enriched": 72
+      "enriched": 74
     },
     "kr": {
-      "total": 2038,
-      "passed": 669,
-      "enriched": 61
+      "total": 2060,
+      "passed": 671,
+      "enriched": 62
     },
-    "elapsedSec": 46.5,
+    "elapsedSec": 76.7,
     "errors": 0
   },
   "topSummary": "US Top1 Sezzle Inc. 81.8 (B) · KR Top1 다원넥스뷰 87.4 (A)",
@@ -273,7 +273,7 @@
       "links": [
         {
           "label": "1차 공시",
-          "url": "https://data.sec.gov/submissions/CIK0000914475.json"
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000914475.json"
         },
         {
           "label": "시세·팩터",
@@ -447,7 +447,7 @@
       "band": "B",
       "total": 81.2,
       "url": "https://www.tradingview.com/symbols/NASDAQ-NBIX/",
-      "filing": "https://data.sec.gov/submissions/CIK0000914475.json",
+      "filing": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000914475.json",
       "axes": {
         "growth": 19.3,
         "quality": 17.1,
@@ -470,7 +470,7 @@
       "band": "A",
       "total": 78.7,
       "url": "https://www.tradingview.com/symbols/NASDAQ-PAYS/",
-      "filing": "https://data.sec.gov/submissions/CIK0001496443.json",
+      "filing": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001496443.json",
       "axes": {
         "growth": 20.9,
         "quality": 16.3,
@@ -516,7 +516,7 @@
       "band": "B",
       "total": 76.5,
       "url": "https://www.tradingview.com/symbols/NYSE-RDDT/",
-      "filing": "https://data.sec.gov/submissions/CIK0001713445.json",
+      "filing": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713445.json",
       "axes": {
         "growth": 20.6,
         "quality": 19.7,
@@ -562,7 +562,7 @@
       "band": "B",
       "total": 76.2,
       "url": "https://www.tradingview.com/symbols/NASDAQ-PTGX/",
-      "filing": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001377121.json",
+      "filing": "https://data.sec.gov/submissions/CIK0001377121.json",
       "axes": {
         "growth": 21.8,
         "quality": 13.6,
@@ -587,7 +587,7 @@
       "band": "B",
       "total": 75.9,
       "url": "https://www.tradingview.com/symbols/NASDAQ-STRL/",
-      "filing": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000874238.json",
+      "filing": "https://data.sec.gov/submissions/CIK0000874238.json",
       "axes": {
         "growth": 23.0,
         "quality": 16.9,
@@ -610,7 +610,7 @@
       "band": "B",
       "total": 75.6,
       "url": "https://www.tradingview.com/symbols/NASDAQ-VICR/",
-      "filing": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000751978.json",
+      "filing": "https://data.sec.gov/submissions/CIK0000751978.json",
       "axes": {
         "growth": 19.0,
         "quality": 18.9,
@@ -633,7 +633,7 @@
       "band": "C",
       "total": 75.1,
       "url": "https://www.tradingview.com/symbols/NASDAQ-ALAB/",
-      "filing": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001736297.json",
+      "filing": "https://data.sec.gov/submissions/CIK0001736297.json",
       "axes": {
         "growth": 23.4,
         "quality": 20.5,
@@ -654,7 +654,7 @@
       "rank": 1,
       "ticker": "323350",
       "name": "다원넥스뷰",
-      "mc": "1,146억",
+      "mc": "1,163억",
       "band": "A",
       "total": 87.4,
       "url": "https://www.tradingview.com/symbols/KRX-323350/",
@@ -677,7 +677,7 @@
       "rank": 2,
       "ticker": "005930",
       "name": "삼성전자",
-      "mc": "1,093.8조",
+      "mc": "1,145.0조",
       "band": "C",
       "total": 85.9,
       "url": "https://www.tradingview.com/symbols/KRX-005930/",
@@ -700,7 +700,7 @@
       "rank": 3,
       "ticker": "000660",
       "name": "SK하이닉스",
-      "mc": "742.5조",
+      "mc": "782.7조",
       "band": "C",
       "total": 85.6,
       "url": "https://www.tradingview.com/symbols/KRX-000660/",
@@ -725,7 +725,7 @@
       "rank": 4,
       "ticker": "064850",
       "name": "에프앤가이드",
-      "mc": "1,516억",
+      "mc": "1,563억",
       "band": "A",
       "total": 85.4,
       "url": "https://www.tradingview.com/symbols/KRX-064850/",
@@ -748,15 +748,15 @@
       "rank": 5,
       "ticker": "319660",
       "name": "피에스케이",
-      "mc": "2.2조",
+      "mc": "2.4조",
       "band": "A",
-      "total": 84.8,
+      "total": 84.4,
       "url": "https://www.tradingview.com/symbols/KRX-319660/",
       "filing": "https://m.stock.naver.com/api/stock/319660/finance/annual",
       "axes": {
         "growth": 23.0,
         "quality": 18.2,
-        "value": 17.4,
+        "value": 17.0,
         "balance": 18.0,
         "trend": 8.2
       },
@@ -771,7 +771,7 @@
       "rank": 6,
       "ticker": "098120",
       "name": "마이크로컨텍솔",
-      "mc": "2,481억",
+      "mc": "2,702억",
       "band": "A",
       "total": 83.8,
       "url": "https://www.tradingview.com/symbols/KRX-098120/",
@@ -794,7 +794,7 @@
       "rank": 7,
       "ticker": "005690",
       "name": "파미셀",
-      "mc": "4,877억",
+      "mc": "5,369억",
       "band": "A",
       "total": 83.7,
       "url": "https://www.tradingview.com/symbols/KRX-005690/",
@@ -817,7 +817,7 @@
       "rank": 8,
       "ticker": "425420",
       "name": "티에프이",
-      "mc": "6,330억",
+      "mc": "6,366억",
       "band": "A",
       "total": 83.3,
       "url": "https://www.tradingview.com/symbols/KRX-425420/",
@@ -840,7 +840,7 @@
       "rank": 9,
       "ticker": "068270",
       "name": "셀트리온",
-      "mc": "47.6조",
+      "mc": "48.8조",
       "band": "C",
       "total": 82.3,
       "url": "https://www.tradingview.com/symbols/KRX-068270/",
@@ -863,7 +863,7 @@
       "rank": 10,
       "ticker": "396470",
       "name": "워트",
-      "mc": "846억",
+      "mc": "896억",
       "band": "A",
       "total": 81.6,
       "url": "https://www.tradingview.com/symbols/KRX-396470/",
@@ -885,6 +885,1489 @@
       ]
     }
   ],
+  "usRadar": [
+    {
+      "rank": 1,
+      "ticker": "MNTN",
+      "name": "MNTN, Inc.",
+      "mc": "$378M",
+      "band": "A",
+      "total": 83.0,
+      "url": "https://www.tradingview.com/symbols/NYSE-MNTN/",
+      "filing": "https://data.sec.gov/submissions/CIK0001891027.json",
+      "lens": "표준독점형 후보",
+      "axes": {
+        "discount": 39.0,
+        "economics": 20.5,
+        "survival": 20.0,
+        "insider": 3.5
+      },
+      "dd": -64.0,
+      "evs": 0.4,
+      "gpm": 79.9,
+      "fcfm": 22.6,
+      "ncp": 66.7,
+      "rev": 18.6,
+      "why": [
+        "고점 대비 -64%",
+        "EV/Sales 0.4x",
+        "GPM 80%",
+        "FCF 마진 +22.6%",
+        "순현금 시총 +66.7%"
+      ],
+      "checks": [
+        {
+          "k": "고점 대비 -30% 이상",
+          "ok": true,
+          "v": "-64.0%"
+        },
+        {
+          "k": "EV/Sales ≤8x",
+          "ok": true,
+          "v": "0.4x"
+        },
+        {
+          "k": "GPM ≥45% 또는 FCF 마진 ≥10%",
+          "ok": true,
+          "v": "GPM 79.9% / FCF +22.6%"
+        },
+        {
+          "k": "순현금 또는 FCF 양전",
+          "ok": true,
+          "v": "시총 +66.7%"
+        },
+        {
+          "k": "월가 커버리지 이전(≤12명)",
+          "ok": true,
+          "v": "애널 11명"
+        },
+        {
+          "k": "내부자·대량보유·수급 신호",
+          "ok": false,
+          "v": "Form 4 0건·13D/G 0건"
+        }
+      ],
+      "bear": [
+        "내부자·대량보유·수급 신호 미충족(Form 4 0건·13D/G 0건)"
+      ],
+      "flags": [
+        "short_history"
+      ],
+      "hits": 5
+    },
+    {
+      "rank": 2,
+      "ticker": "LZ",
+      "name": "LegalZoom.com, Inc.",
+      "mc": "$793M",
+      "band": "A",
+      "total": 80.3,
+      "url": "https://www.tradingview.com/symbols/NASDAQ-LZ/",
+      "filing": "https://data.sec.gov/submissions/CIK0001286139.json",
+      "lens": "표준독점형 후보",
+      "axes": {
+        "discount": 32.0,
+        "economics": 20.3,
+        "survival": 20.0,
+        "insider": 8.0
+      },
+      "dd": -54.3,
+      "evs": 0.8,
+      "gpm": 64.2,
+      "fcfm": 17.2,
+      "ncp": 21.1,
+      "rev": 9.6,
+      "why": [
+        "고점 대비 -54%",
+        "EV/Sales 0.8x",
+        "GPM 64%(2년 +2.1pp)",
+        "FCF 마진 +17.2%",
+        "순현금 시총 +21.1%"
+      ],
+      "checks": [
+        {
+          "k": "고점 대비 -30% 이상",
+          "ok": true,
+          "v": "-54.3%"
+        },
+        {
+          "k": "EV/Sales ≤8x",
+          "ok": true,
+          "v": "0.8x"
+        },
+        {
+          "k": "GPM ≥45% 또는 FCF 마진 ≥10%",
+          "ok": true,
+          "v": "GPM 64.2% / FCF +17.2%"
+        },
+        {
+          "k": "순현금 또는 FCF 양전",
+          "ok": true,
+          "v": "시총 +21.1%"
+        },
+        {
+          "k": "월가 커버리지 이전(≤12명)",
+          "ok": true,
+          "v": "애널 7명"
+        },
+        {
+          "k": "내부자·대량보유·수급 신호",
+          "ok": true,
+          "v": "Form 4 4건·13D/G 0건"
+        }
+      ],
+      "bear": [
+        "정량상 치명 흠 없음 — 남은 위험은 '수요 회복이 아니다'일 가능성(병목 오판)"
+      ],
+      "flags": [],
+      "hits": 6
+    },
+    {
+      "rank": 3,
+      "ticker": "COUR",
+      "name": "Coursera, Inc.",
+      "mc": "$963M",
+      "band": "A",
+      "total": 79.3,
+      "url": "https://www.tradingview.com/symbols/NYSE-COUR/",
+      "filing": "https://data.sec.gov/submissions/CIK0001651562.json",
+      "lens": "병목형 후보(사이클 바닥)",
+      "axes": {
+        "discount": 39.0,
+        "economics": 14.3,
+        "survival": 19.0,
+        "insider": 7.0
+      },
+      "dd": -57.3,
+      "evs": 0.2,
+      "gpm": 57.0,
+      "fcfm": -1.0,
+      "ncp": 80.7,
+      "rev": 44.4,
+      "why": [
+        "고점 대비 -57%",
+        "EV/Sales 0.2x",
+        "GPM 57%(2년 +2.7pp)",
+        "FCF 마진 -1.0%",
+        "순현금 시총 +80.7%"
+      ],
+      "checks": [
+        {
+          "k": "고점 대비 -30% 이상",
+          "ok": true,
+          "v": "-57.3%"
+        },
+        {
+          "k": "EV/Sales ≤8x",
+          "ok": true,
+          "v": "0.2x"
+        },
+        {
+          "k": "GPM ≥45% 또는 FCF 마진 ≥10%",
+          "ok": true,
+          "v": "GPM 57.0% / FCF -1.0%"
+        },
+        {
+          "k": "순현금 또는 FCF 양전",
+          "ok": true,
+          "v": "시총 +80.7%"
+        },
+        {
+          "k": "월가 커버리지 이전(≤12명)",
+          "ok": true,
+          "v": "애널 12명"
+        },
+        {
+          "k": "내부자·대량보유·수급 신호",
+          "ok": true,
+          "v": "Form 4 4건·13D/G 0건"
+        }
+      ],
+      "bear": [
+        "FCF 적자 — 현금이 마르면 반등 전에 희석으로 끝난다",
+        "희석 +23.6%/년"
+      ],
+      "flags": [
+        "dilution_watch",
+        "fcf_negative"
+      ],
+      "hits": 6
+    },
+    {
+      "rank": 4,
+      "ticker": "NRDS",
+      "name": "NerdWallet, Inc.",
+      "mc": "$520M",
+      "band": "A",
+      "total": 76.9,
+      "url": "https://www.tradingview.com/symbols/NASDAQ-NRDS/",
+      "filing": "https://data.sec.gov/submissions/CIK0001625278.json",
+      "lens": "표준독점형 후보",
+      "axes": {
+        "discount": 35.0,
+        "economics": 19.4,
+        "survival": 19.0,
+        "insider": 3.5
+      },
+      "dd": -49.4,
+      "evs": 0.5,
+      "gpm": 93.8,
+      "fcfm": 14.8,
+      "ncp": 12.1,
+      "rev": 11.3,
+      "why": [
+        "고점 대비 -49%",
+        "EV/Sales 0.5x",
+        "GPM 94%(2년 +1.4pp)",
+        "FCF 마진 +14.8%",
+        "순현금 시총 +12.1%"
+      ],
+      "checks": [
+        {
+          "k": "고점 대비 -30% 이상",
+          "ok": true,
+          "v": "-49.4%"
+        },
+        {
+          "k": "EV/Sales ≤8x",
+          "ok": true,
+          "v": "0.5x"
+        },
+        {
+          "k": "GPM ≥45% 또는 FCF 마진 ≥10%",
+          "ok": true,
+          "v": "GPM 93.8% / FCF +14.8%"
+        },
+        {
+          "k": "순현금 또는 FCF 양전",
+          "ok": true,
+          "v": "시총 +12.1%"
+        },
+        {
+          "k": "월가 커버리지 이전(≤12명)",
+          "ok": true,
+          "v": "애널 5명"
+        },
+        {
+          "k": "내부자·대량보유·수급 신호",
+          "ok": false,
+          "v": "Form 4 0건·13D/G 0건"
+        }
+      ],
+      "bear": [
+        "내부자·대량보유·수급 신호 미충족(Form 4 0건·13D/G 0건)"
+      ],
+      "flags": [],
+      "hits": 5
+    },
+    {
+      "rank": 5,
+      "ticker": "RDDT",
+      "name": "Reddit, Inc.",
+      "mc": "$18.12B",
+      "band": "B",
+      "total": 76.8,
+      "url": "https://www.tradingview.com/symbols/NYSE-RDDT/",
+      "filing": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713445.json",
+      "lens": "표준독점형 후보",
+      "axes": {
+        "discount": 28.0,
+        "economics": 23.8,
+        "survival": 19.0,
+        "insider": 6.0
+      },
+      "dd": -64.4,
+      "evs": 4.9,
+      "gpm": 91.0,
+      "fcfm": 38.8,
+      "ncp": 16.6,
+      "rev": 62.2,
+      "why": [
+        "고점 대비 -64%",
+        "EV/Sales 4.9x",
+        "GPM 91%(2년 +5.0pp)",
+        "FCF 마진 +38.8%",
+        "순현금 시총 +16.6%"
+      ],
+      "checks": [
+        {
+          "k": "고점 대비 -30% 이상",
+          "ok": true,
+          "v": "-64.4%"
+        },
+        {
+          "k": "EV/Sales ≤8x",
+          "ok": true,
+          "v": "4.9x"
+        },
+        {
+          "k": "GPM ≥45% 또는 FCF 마진 ≥10%",
+          "ok": true,
+          "v": "GPM 91.0% / FCF +38.8%"
+        },
+        {
+          "k": "순현금 또는 FCF 양전",
+          "ok": true,
+          "v": "시총 +16.6%"
+        },
+        {
+          "k": "월가 커버리지 이전(≤12명)",
+          "ok": false,
+          "v": "애널 36명"
+        },
+        {
+          "k": "내부자·대량보유·수급 신호",
+          "ok": true,
+          "v": "Form 4 10건·13D/G 0건"
+        }
+      ],
+      "bear": [
+        "월가 커버리지 이전(≤12명) 미충족(애널 36명)"
+      ],
+      "flags": [],
+      "hits": 5
+    },
+    {
+      "rank": 6,
+      "ticker": "OMDA",
+      "name": "Omada Health, Inc.",
+      "mc": "$760M",
+      "band": "A",
+      "total": 76.5,
+      "url": "https://www.tradingview.com/symbols/NASDAQ-OMDA/",
+      "filing": "https://data.sec.gov/submissions/CIK0001611115.json",
+      "lens": "표준독점형 후보",
+      "axes": {
+        "discount": 28.0,
+        "economics": 22.0,
+        "survival": 20.0,
+        "insider": 6.5
+      },
+      "dd": -51.9,
+      "evs": 1.6,
+      "gpm": 70.6,
+      "fcfm": 8.5,
+      "ncp": 32.0,
+      "rev": 43.3,
+      "why": [
+        "고점 대비 -52%",
+        "EV/Sales 1.6x",
+        "GPM 71%(2년 +8.7pp)",
+        "FCF 마진 +8.5%",
+        "순현금 시총 +32.0%"
+      ],
+      "checks": [
+        {
+          "k": "고점 대비 -30% 이상",
+          "ok": true,
+          "v": "-51.9%"
+        },
+        {
+          "k": "EV/Sales ≤8x",
+          "ok": true,
+          "v": "1.6x"
+        },
+        {
+          "k": "GPM ≥45% 또는 FCF 마진 ≥10%",
+          "ok": true,
+          "v": "GPM 70.6% / FCF +8.5%"
+        },
+        {
+          "k": "순현금 또는 FCF 양전",
+          "ok": true,
+          "v": "시총 +32.0%"
+        },
+        {
+          "k": "월가 커버리지 이전(≤12명)",
+          "ok": true,
+          "v": "애널 12명"
+        },
+        {
+          "k": "내부자·대량보유·수급 신호",
+          "ok": true,
+          "v": "Form 4 1건·13D/G 0건"
+        }
+      ],
+      "bear": [
+        "정량상 치명 흠 없음 — 남은 위험은 '수요 회복이 아니다'일 가능성(병목 오판)"
+      ],
+      "flags": [],
+      "hits": 6
+    },
+    {
+      "rank": 7,
+      "ticker": "STUB",
+      "name": "StubHub Holdings, Inc.",
+      "mc": "$1.80B",
+      "band": "A",
+      "total": 76.4,
+      "url": "https://www.tradingview.com/symbols/NYSE-STUB/",
+      "filing": "https://data.sec.gov/submissions/CIK0001337634.json",
+      "lens": "표준독점형 후보",
+      "axes": {
+        "discount": 39.0,
+        "economics": 19.0,
+        "survival": 10.4,
+        "insider": 8.0
+      },
+      "dd": -71.7,
+      "evs": 1.0,
+      "gpm": 82.1,
+      "fcfm": 11.8,
+      "ncp": -6.4,
+      "rev": 7.7,
+      "why": [
+        "고점 대비 -72%",
+        "EV/Sales 1.0x",
+        "GPM 82%",
+        "FCF 마진 +11.8%",
+        "순현금 시총 -6.4%"
+      ],
+      "checks": [
+        {
+          "k": "고점 대비 -30% 이상",
+          "ok": true,
+          "v": "-71.7%"
+        },
+        {
+          "k": "EV/Sales ≤8x",
+          "ok": true,
+          "v": "1.0x"
+        },
+        {
+          "k": "GPM ≥45% 또는 FCF 마진 ≥10%",
+          "ok": true,
+          "v": "GPM 82.1% / FCF +11.8%"
+        },
+        {
+          "k": "순현금 또는 FCF 양전",
+          "ok": true,
+          "v": "시총 -6.4%"
+        },
+        {
+          "k": "월가 커버리지 이전(≤12명)",
+          "ok": false,
+          "v": "애널 14명"
+        },
+        {
+          "k": "내부자·대량보유·수급 신호",
+          "ok": true,
+          "v": "Form 4 7건·13D/G 0건"
+        }
+      ],
+      "bear": [
+        "월가 커버리지 이전(≤12명) 미충족(애널 14명)",
+        "희석 +13.0%/년"
+      ],
+      "flags": [
+        "dilution_watch"
+      ],
+      "hits": 5
+    },
+    {
+      "rank": 8,
+      "ticker": "INOD",
+      "name": "Innodata Inc.",
+      "mc": "$1.12B",
+      "band": "A",
+      "total": 76.3,
+      "url": "https://www.tradingview.com/symbols/NASDAQ-INOD/",
+      "filing": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000903651.json",
+      "lens": "병목형 후보(하드웨어)",
+      "axes": {
+        "discount": 35.0,
+        "economics": 18.3,
+        "survival": 19.0,
+        "insider": 4.0
+      },
+      "dd": -73.9,
+      "evs": 2.7,
+      "gpm": 41.1,
+      "fcfm": 23.7,
+      "ncp": 14.3,
+      "rev": 46.9,
+      "why": [
+        "고점 대비 -74%",
+        "EV/Sales 2.7x",
+        "GPM 41%(2년 +3.5pp)",
+        "FCF 마진 +23.7%",
+        "순현금 시총 +14.3%"
+      ],
+      "checks": [
+        {
+          "k": "고점 대비 -30% 이상",
+          "ok": true,
+          "v": "-73.9%"
+        },
+        {
+          "k": "EV/Sales ≤8x",
+          "ok": true,
+          "v": "2.7x"
+        },
+        {
+          "k": "GPM ≥45% 또는 FCF 마진 ≥10%",
+          "ok": true,
+          "v": "GPM 41.1% / FCF +23.7%"
+        },
+        {
+          "k": "순현금 또는 FCF 양전",
+          "ok": true,
+          "v": "시총 +14.3%"
+        },
+        {
+          "k": "월가 커버리지 이전(≤12명)",
+          "ok": true,
+          "v": "애널 5명"
+        },
+        {
+          "k": "내부자·대량보유·수급 신호",
+          "ok": true,
+          "v": "Form 4 1건·13D/G 0건"
+        }
+      ],
+      "bear": [
+        "희석 +7.9%/년",
+        "최근 180일 증권신고 2건 — 추가 발행 조건 확인"
+      ],
+      "flags": [
+        "dilution_watch"
+      ],
+      "hits": 6
+    },
+    {
+      "rank": 9,
+      "ticker": "NXDR",
+      "name": "Nextdoor Holdings, Inc.",
+      "mc": "$785M",
+      "band": "A",
+      "total": 76.3,
+      "url": "https://www.tradingview.com/symbols/NASDAQ-NXDR/",
+      "filing": "https://data.sec.gov/submissions/CIK0001846069.json",
+      "lens": "표준독점형 후보",
+      "axes": {
+        "discount": 28.0,
+        "economics": 20.8,
+        "survival": 20.0,
+        "insider": 7.5
+      },
+      "dd": -45.4,
+      "evs": 1.5,
+      "gpm": 83.3,
+      "fcfm": 12.8,
+      "ncp": 45.4,
+      "rev": 12.3,
+      "why": [
+        "고점 대비 -45%",
+        "EV/Sales 1.5x",
+        "GPM 83%(2년 +3.1pp)",
+        "FCF 마진 +12.8%",
+        "순현금 시총 +45.4%"
+      ],
+      "checks": [
+        {
+          "k": "고점 대비 -30% 이상",
+          "ok": true,
+          "v": "-45.4%"
+        },
+        {
+          "k": "EV/Sales ≤8x",
+          "ok": true,
+          "v": "1.5x"
+        },
+        {
+          "k": "GPM ≥45% 또는 FCF 마진 ≥10%",
+          "ok": true,
+          "v": "GPM 83.3% / FCF +12.8%"
+        },
+        {
+          "k": "순현금 또는 FCF 양전",
+          "ok": true,
+          "v": "시총 +45.4%"
+        },
+        {
+          "k": "월가 커버리지 이전(≤12명)",
+          "ok": true,
+          "v": "애널 5명"
+        },
+        {
+          "k": "내부자·대량보유·수급 신호",
+          "ok": true,
+          "v": "Form 4 1건·13D/G 0건"
+        }
+      ],
+      "bear": [
+        "정량상 치명 흠 없음 — 남은 위험은 '수요 회복이 아니다'일 가능성(병목 오판)"
+      ],
+      "flags": [],
+      "hits": 6
+    },
+    {
+      "rank": 10,
+      "ticker": "MNDY",
+      "name": "monday.com Ltd.",
+      "mc": "$3.24B",
+      "band": "A",
+      "total": 74.7,
+      "url": "https://www.tradingview.com/symbols/NASDAQ-MNDY/",
+      "filing": "https://data.sec.gov/submissions/CIK0001845338.json",
+      "lens": "표준독점형 후보",
+      "axes": {
+        "discount": 28.0,
+        "economics": 20.5,
+        "survival": 19.2,
+        "insider": 7.0
+      },
+      "dd": -53.4,
+      "evs": 1.6,
+      "gpm": 88.5,
+      "fcfm": 16.0,
+      "ncp": 27.9,
+      "rev": 22.4,
+      "why": [
+        "고점 대비 -53%",
+        "EV/Sales 1.6x",
+        "GPM 89%",
+        "FCF 마진 +16.0%",
+        "순현금 시총 +27.9%"
+      ],
+      "checks": [
+        {
+          "k": "고점 대비 -30% 이상",
+          "ok": true,
+          "v": "-53.4%"
+        },
+        {
+          "k": "EV/Sales ≤8x",
+          "ok": true,
+          "v": "1.6x"
+        },
+        {
+          "k": "GPM ≥45% 또는 FCF 마진 ≥10%",
+          "ok": true,
+          "v": "GPM 88.5% / FCF +16.0%"
+        },
+        {
+          "k": "순현금 또는 FCF 양전",
+          "ok": true,
+          "v": "시총 +27.9%"
+        },
+        {
+          "k": "월가 커버리지 이전(≤12명)",
+          "ok": false,
+          "v": "애널 26명"
+        },
+        {
+          "k": "내부자·대량보유·수급 신호",
+          "ok": true,
+          "v": "Form 4 6건·13D/G 0건"
+        }
+      ],
+      "bear": [
+        "월가 커버리지 이전(≤12명) 미충족(애널 26명)"
+      ],
+      "flags": [],
+      "hits": 5
+    }
+  ],
+  "krRadar": [
+    {
+      "rank": 1,
+      "ticker": "052400",
+      "name": "코나아이",
+      "mc": "3,956억",
+      "band": "A",
+      "total": 84.2,
+      "url": "https://www.tradingview.com/symbols/KRX-052400/",
+      "filing": "https://m.stock.naver.com/api/stock/052400/finance/annual",
+      "lens": "병목형 후보(사이클 바닥)",
+      "axes": {
+        "discount": 39.0,
+        "economics": 18.0,
+        "survival": 19.2,
+        "insider": 8.0
+      },
+      "dd": -61.3,
+      "evs": 0.5,
+      "gpm": 47.0,
+      "fcfm": 42.1,
+      "ncp": 59.6,
+      "rev": 15.9,
+      "why": [
+        "고점 대비 -61%",
+        "EV/Sales 0.5x",
+        "GPM 47%",
+        "FCF 마진 +42.1%",
+        "순현금 시총 +59.6%"
+      ],
+      "checks": [
+        {
+          "k": "고점 대비 -30% 이상",
+          "ok": true,
+          "v": "-61.3%"
+        },
+        {
+          "k": "EV/Sales ≤8x",
+          "ok": true,
+          "v": "0.5x"
+        },
+        {
+          "k": "GPM ≥45% 또는 FCF 마진 ≥10%",
+          "ok": true,
+          "v": "GPM 47.0% / FCF +42.1%"
+        },
+        {
+          "k": "순현금 또는 FCF 양전",
+          "ok": true,
+          "v": "시총 +59.6%"
+        },
+        {
+          "k": "월가 커버리지 이전(≤12명)",
+          "ok": false,
+          "v": "n/a"
+        },
+        {
+          "k": "내부자·대량보유·수급 신호",
+          "ok": true,
+          "v": "외국인+기관 순매수 10/20일"
+        }
+      ],
+      "bear": [
+        "월가 커버리지 이전(≤12명) 미충족(n/a)"
+      ],
+      "flags": [],
+      "hits": 5
+    },
+    {
+      "rank": 2,
+      "ticker": "439260",
+      "name": "대한조선",
+      "mc": "1.5조",
+      "band": "A",
+      "total": 83.0,
+      "url": "https://www.tradingview.com/symbols/KRX-439260/",
+      "filing": "https://m.stock.naver.com/api/stock/439260/finance/annual",
+      "lens": "병목형 후보(사이클 바닥)",
+      "axes": {
+        "discount": 39.0,
+        "economics": 14.0,
+        "survival": 20.0,
+        "insider": 10.0
+      },
+      "dd": -64.9,
+      "evs": 0.6,
+      "gpm": 28.8,
+      "fcfm": 19.7,
+      "ncp": 44.8,
+      "rev": 19.6,
+      "why": [
+        "고점 대비 -65%",
+        "EV/Sales 0.6x",
+        "GPM 29%",
+        "FCF 마진 +19.7%",
+        "순현금 시총 +44.8%"
+      ],
+      "checks": [
+        {
+          "k": "고점 대비 -30% 이상",
+          "ok": true,
+          "v": "-64.9%"
+        },
+        {
+          "k": "EV/Sales ≤8x",
+          "ok": true,
+          "v": "0.6x"
+        },
+        {
+          "k": "GPM ≥45% 또는 FCF 마진 ≥10%",
+          "ok": true,
+          "v": "GPM 28.8% / FCF +19.7%"
+        },
+        {
+          "k": "순현금 또는 FCF 양전",
+          "ok": true,
+          "v": "시총 +44.8%"
+        },
+        {
+          "k": "월가 커버리지 이전(≤12명)",
+          "ok": true,
+          "v": "애널 3명"
+        },
+        {
+          "k": "내부자·대량보유·수급 신호",
+          "ok": true,
+          "v": "외국인+기관 순매수 14/20일"
+        }
+      ],
+      "bear": [
+        "주식수 이력에 단절(+146%/년) — 희석률로 읽지 말 것"
+      ],
+      "flags": [
+        "share_count_anomaly"
+      ],
+      "hits": 6
+    },
+    {
+      "rank": 3,
+      "ticker": "064350",
+      "name": "현대로템",
+      "mc": "6.8조",
+      "band": "B",
+      "total": 83.0,
+      "url": "https://www.tradingview.com/symbols/KRX-064350/",
+      "filing": "https://m.stock.naver.com/api/stock/064350/finance/annual",
+      "lens": "병목형 후보(사이클 바닥)",
+      "axes": {
+        "discount": 42.0,
+        "economics": 12.0,
+        "survival": 20.0,
+        "insider": 9.0
+      },
+      "dd": -77.8,
+      "evs": 0.8,
+      "gpm": 24.1,
+      "fcfm": 17.1,
+      "ncp": 26.5,
+      "rev": 11.6,
+      "why": [
+        "고점 대비 -78%",
+        "EV/Sales 0.8x",
+        "GPM 24%",
+        "FCF 마진 +17.1%",
+        "순현금 시총 +26.5%"
+      ],
+      "checks": [
+        {
+          "k": "고점 대비 -30% 이상",
+          "ok": true,
+          "v": "-77.8%"
+        },
+        {
+          "k": "EV/Sales ≤8x",
+          "ok": true,
+          "v": "0.8x"
+        },
+        {
+          "k": "GPM ≥45% 또는 FCF 마진 ≥10%",
+          "ok": true,
+          "v": "GPM 24.1% / FCF +17.1%"
+        },
+        {
+          "k": "순현금 또는 FCF 양전",
+          "ok": true,
+          "v": "시총 +26.5%"
+        },
+        {
+          "k": "월가 커버리지 이전(≤12명)",
+          "ok": false,
+          "v": "애널 17명"
+        },
+        {
+          "k": "내부자·대량보유·수급 신호",
+          "ok": true,
+          "v": "외국인+기관 순매수 13/20일"
+        }
+      ],
+      "bear": [
+        "월가 커버리지 이전(≤12명) 미충족(애널 17명)"
+      ],
+      "flags": [],
+      "hits": 5
+    },
+    {
+      "rank": 4,
+      "ticker": "071970",
+      "name": "HD현대마린엔진",
+      "mc": "1.2조",
+      "band": "A",
+      "total": 81.5,
+      "url": "https://www.tradingview.com/symbols/KRX-071970/",
+      "filing": "https://m.stock.naver.com/api/stock/071970/finance/annual",
+      "lens": "병목형 후보(사이클 바닥)",
+      "axes": {
+        "discount": 39.0,
+        "economics": 15.5,
+        "survival": 20.0,
+        "insider": 7.0
+      },
+      "dd": -70.8,
+      "evs": 1.2,
+      "gpm": 35.8,
+      "fcfm": 43.6,
+      "ncp": 41.3,
+      "rev": 53.7,
+      "why": [
+        "고점 대비 -71%",
+        "EV/Sales 1.2x",
+        "GPM 36%",
+        "FCF 마진 +43.6%",
+        "순현금 시총 +41.3%"
+      ],
+      "checks": [
+        {
+          "k": "고점 대비 -30% 이상",
+          "ok": true,
+          "v": "-70.8%"
+        },
+        {
+          "k": "EV/Sales ≤8x",
+          "ok": true,
+          "v": "1.2x"
+        },
+        {
+          "k": "GPM ≥45% 또는 FCF 마진 ≥10%",
+          "ok": true,
+          "v": "GPM 35.8% / FCF +43.6%"
+        },
+        {
+          "k": "순현금 또는 FCF 양전",
+          "ok": true,
+          "v": "시총 +41.3%"
+        },
+        {
+          "k": "월가 커버리지 이전(≤12명)",
+          "ok": true,
+          "v": "애널 7명"
+        },
+        {
+          "k": "내부자·대량보유·수급 신호",
+          "ok": true,
+          "v": "외국인+기관 순매수 10/20일"
+        }
+      ],
+      "bear": [
+        "희석 +10.0%/년"
+      ],
+      "flags": [
+        "dilution_watch"
+      ],
+      "hits": 6
+    },
+    {
+      "rank": 5,
+      "ticker": "263750",
+      "name": "펄어비스",
+      "mc": "1.8조",
+      "band": "A",
+      "total": 81.2,
+      "url": "https://www.tradingview.com/symbols/KRX-263750/",
+      "filing": "https://m.stock.naver.com/api/stock/263750/finance/annual",
+      "lens": "표준독점형 후보",
+      "axes": {
+        "discount": 32.0,
+        "economics": 20.0,
+        "survival": 19.2,
+        "insider": 10.0
+      },
+      "dd": -60.7,
+      "evs": 1.8,
+      "gpm": 66.7,
+      "fcfm": 37.3,
+      "ncp": 27.4,
+      "rev": 96.3,
+      "why": [
+        "고점 대비 -61%",
+        "EV/Sales 1.8x",
+        "GPM 67%",
+        "FCF 마진 +37.3%",
+        "순현금 시총 +27.4%"
+      ],
+      "checks": [
+        {
+          "k": "고점 대비 -30% 이상",
+          "ok": true,
+          "v": "-60.7%"
+        },
+        {
+          "k": "EV/Sales ≤8x",
+          "ok": true,
+          "v": "1.8x"
+        },
+        {
+          "k": "GPM ≥45% 또는 FCF 마진 ≥10%",
+          "ok": true,
+          "v": "GPM 66.7% / FCF +37.3%"
+        },
+        {
+          "k": "순현금 또는 FCF 양전",
+          "ok": true,
+          "v": "시총 +27.4%"
+        },
+        {
+          "k": "월가 커버리지 이전(≤12명)",
+          "ok": true,
+          "v": "애널 10명"
+        },
+        {
+          "k": "내부자·대량보유·수급 신호",
+          "ok": true,
+          "v": "외국인+기관 순매수 16/20일"
+        }
+      ],
+      "bear": [
+        "정량상 치명 흠 없음 — 남은 위험은 '수요 회복이 아니다'일 가능성(병목 오판)"
+      ],
+      "flags": [],
+      "hits": 6
+    },
+    {
+      "rank": 6,
+      "ticker": "000990",
+      "name": "DB하이텍",
+      "mc": "2.8조",
+      "band": "A",
+      "total": 79.2,
+      "url": "https://www.tradingview.com/symbols/KRX-000990/",
+      "filing": "https://m.stock.naver.com/api/stock/000990/finance/annual",
+      "lens": "병목형 후보(사이클 바닥)",
+      "axes": {
+        "discount": 39.0,
+        "economics": 14.0,
+        "survival": 19.2,
+        "insider": 7.0
+      },
+      "dd": -69.4,
+      "evs": 1.3,
+      "gpm": 35.7,
+      "fcfm": 16.5,
+      "ncp": 23.2,
+      "rev": 22.2,
+      "why": [
+        "고점 대비 -69%",
+        "EV/Sales 1.3x",
+        "GPM 36%",
+        "FCF 마진 +16.5%",
+        "순현금 시총 +23.2%"
+      ],
+      "checks": [
+        {
+          "k": "고점 대비 -30% 이상",
+          "ok": true,
+          "v": "-69.4%"
+        },
+        {
+          "k": "EV/Sales ≤8x",
+          "ok": true,
+          "v": "1.3x"
+        },
+        {
+          "k": "GPM ≥45% 또는 FCF 마진 ≥10%",
+          "ok": true,
+          "v": "GPM 35.7% / FCF +16.5%"
+        },
+        {
+          "k": "순현금 또는 FCF 양전",
+          "ok": true,
+          "v": "시총 +23.2%"
+        },
+        {
+          "k": "월가 커버리지 이전(≤12명)",
+          "ok": true,
+          "v": "애널 3명"
+        },
+        {
+          "k": "내부자·대량보유·수급 신호",
+          "ok": true,
+          "v": "외국인+기관 순매수 12/20일"
+        }
+      ],
+      "bear": [
+        "정량상 치명 흠 없음 — 남은 위험은 '수요 회복이 아니다'일 가능성(병목 오판)"
+      ],
+      "flags": [],
+      "hits": 6
+    },
+    {
+      "rank": 7,
+      "ticker": "089970",
+      "name": "브이엠",
+      "mc": "9,451억",
+      "band": "A",
+      "total": 79.0,
+      "url": "https://www.tradingview.com/symbols/KRX-089970/",
+      "filing": "https://m.stock.naver.com/api/stock/089970/finance/annual",
+      "lens": "병목형 후보(하드웨어)",
+      "axes": {
+        "discount": 35.0,
+        "economics": 18.0,
+        "survival": 20.0,
+        "insider": 6.0
+      },
+      "dd": -70.9,
+      "evs": 2.4,
+      "gpm": 41.8,
+      "fcfm": 27.5,
+      "ncp": 23.4,
+      "rev": 134.7,
+      "why": [
+        "고점 대비 -71%",
+        "EV/Sales 2.4x",
+        "GPM 42%",
+        "FCF 마진 +27.5%",
+        "순현금 시총 +23.4%"
+      ],
+      "checks": [
+        {
+          "k": "고점 대비 -30% 이상",
+          "ok": true,
+          "v": "-70.9%"
+        },
+        {
+          "k": "EV/Sales ≤8x",
+          "ok": true,
+          "v": "2.4x"
+        },
+        {
+          "k": "GPM ≥45% 또는 FCF 마진 ≥10%",
+          "ok": true,
+          "v": "GPM 41.8% / FCF +27.5%"
+        },
+        {
+          "k": "순현금 또는 FCF 양전",
+          "ok": true,
+          "v": "시총 +23.4%"
+        },
+        {
+          "k": "월가 커버리지 이전(≤12명)",
+          "ok": true,
+          "v": "애널 2명"
+        },
+        {
+          "k": "내부자·대량보유·수급 신호",
+          "ok": true,
+          "v": "외국인+기관 순매수 10/20일"
+        }
+      ],
+      "bear": [
+        "정량상 치명 흠 없음 — 남은 위험은 '수요 회복이 아니다'일 가능성(병목 오판)"
+      ],
+      "flags": [],
+      "hits": 6
+    },
+    {
+      "rank": 8,
+      "ticker": "329180",
+      "name": "HD현대중공업",
+      "mc": "26.3조",
+      "band": "C",
+      "total": 78.5,
+      "url": "https://www.tradingview.com/symbols/KRX-329180/",
+      "filing": "https://m.stock.naver.com/api/stock/329180/finance/annual",
+      "lens": "병목형 후보(사이클 바닥)",
+      "axes": {
+        "discount": 39.0,
+        "economics": 10.5,
+        "survival": 19.0,
+        "insider": 10.0
+      },
+      "dd": -67.3,
+      "evs": 0.9,
+      "gpm": 19.5,
+      "fcfm": 14.9,
+      "ncp": 19.2,
+      "rev": 41.5,
+      "why": [
+        "고점 대비 -67%",
+        "EV/Sales 0.9x",
+        "GPM 19%",
+        "FCF 마진 +14.9%",
+        "순현금 시총 +19.2%"
+      ],
+      "checks": [
+        {
+          "k": "고점 대비 -30% 이상",
+          "ok": true,
+          "v": "-67.3%"
+        },
+        {
+          "k": "EV/Sales ≤8x",
+          "ok": true,
+          "v": "0.9x"
+        },
+        {
+          "k": "GPM ≥45% 또는 FCF 마진 ≥10%",
+          "ok": true,
+          "v": "GPM 19.5% / FCF +14.9%"
+        },
+        {
+          "k": "순현금 또는 FCF 양전",
+          "ok": true,
+          "v": "시총 +19.2%"
+        },
+        {
+          "k": "월가 커버리지 이전(≤12명)",
+          "ok": false,
+          "v": "애널 22명"
+        },
+        {
+          "k": "내부자·대량보유·수급 신호",
+          "ok": true,
+          "v": "외국인+기관 순매수 15/20일"
+        }
+      ],
+      "bear": [
+        "월가 커버리지 이전(≤12명) 미충족(애널 22명)"
+      ],
+      "flags": [],
+      "hits": 5
+    },
+    {
+      "rank": 9,
+      "ticker": "322000",
+      "name": "HD현대에너지솔루션",
+      "mc": "8,546억",
+      "band": "A",
+      "total": 77.5,
+      "url": "https://www.tradingview.com/symbols/KRX-322000/",
+      "filing": "https://m.stock.naver.com/api/stock/322000/finance/annual",
+      "lens": "병목형 후보(사이클 바닥)",
+      "axes": {
+        "discount": 39.0,
+        "economics": 12.5,
+        "survival": 20.0,
+        "insider": 6.0
+      },
+      "dd": -70.2,
+      "evs": 1.0,
+      "gpm": 26.1,
+      "fcfm": 10.3,
+      "ncp": 23.2,
+      "rev": 39.2,
+      "why": [
+        "고점 대비 -70%",
+        "EV/Sales 1.0x",
+        "GPM 26%",
+        "FCF 마진 +10.3%",
+        "순현금 시총 +23.2%"
+      ],
+      "checks": [
+        {
+          "k": "고점 대비 -30% 이상",
+          "ok": true,
+          "v": "-70.2%"
+        },
+        {
+          "k": "EV/Sales ≤8x",
+          "ok": true,
+          "v": "1.0x"
+        },
+        {
+          "k": "GPM ≥45% 또는 FCF 마진 ≥10%",
+          "ok": true,
+          "v": "GPM 26.1% / FCF +10.3%"
+        },
+        {
+          "k": "순현금 또는 FCF 양전",
+          "ok": true,
+          "v": "시총 +23.2%"
+        },
+        {
+          "k": "월가 커버리지 이전(≤12명)",
+          "ok": true,
+          "v": "애널 3명"
+        },
+        {
+          "k": "내부자·대량보유·수급 신호",
+          "ok": true,
+          "v": "외국인+기관 순매수 10/20일"
+        }
+      ],
+      "bear": [
+        "희석 +12.1%/년"
+      ],
+      "flags": [
+        "dilution_watch"
+      ],
+      "hits": 6
+    },
+    {
+      "rank": 10,
+      "ticker": "222080",
+      "name": "SFA넥셀",
+      "mc": "5,615억",
+      "band": "A",
+      "total": 77.5,
+      "url": "https://www.tradingview.com/symbols/KRX-222080/",
+      "filing": "https://m.stock.naver.com/api/stock/222080/finance/annual",
+      "lens": "병목형 후보(사이클 바닥)",
+      "axes": {
+        "discount": 36.0,
+        "economics": 13.5,
+        "survival": 20.0,
+        "insider": 8.0
+      },
+      "dd": -63.7,
+      "evs": 0.9,
+      "gpm": 19.6,
+      "fcfm": 43.3,
+      "ncp": 50.7,
+      "rev": -43.5,
+      "why": [
+        "고점 대비 -64%",
+        "EV/Sales 0.9x",
+        "GPM 20%",
+        "FCF 마진 +43.3%",
+        "순현금 시총 +50.7%"
+      ],
+      "checks": [
+        {
+          "k": "고점 대비 -30% 이상",
+          "ok": true,
+          "v": "-63.7%"
+        },
+        {
+          "k": "EV/Sales ≤8x",
+          "ok": true,
+          "v": "0.9x"
+        },
+        {
+          "k": "GPM ≥45% 또는 FCF 마진 ≥10%",
+          "ok": true,
+          "v": "GPM 19.6% / FCF +43.3%"
+        },
+        {
+          "k": "순현금 또는 FCF 양전",
+          "ok": true,
+          "v": "시총 +50.7%"
+        },
+        {
+          "k": "월가 커버리지 이전(≤12명)",
+          "ok": false,
+          "v": "n/a"
+        },
+        {
+          "k": "내부자·대량보유·수급 신호",
+          "ok": true,
+          "v": "외국인+기관 순매수 10/20일"
+        }
+      ],
+      "bear": [
+        "월가 커버리지 이전(≤12명) 미충족(n/a)",
+        "매출 역성장 -43.5% — 병목이 풀리면 영원히 싼 채로 남는다(가치함정)",
+        "희석 +7.8%/년"
+      ],
+      "flags": [
+        "dilution_watch",
+        "revenue_declining"
+      ],
+      "hits": 5
+    }
+  ],
+  "radar": {
+    "universePass": {
+      "us": 268,
+      "kr": 160
+    },
+    "gateReasons": {
+      "us": {
+        "radar_model": 710,
+        "radar_no_discount": 356,
+        "radar_survival": 29,
+        "radar_no_mispricing": 36,
+        "radar_mcap": 8
+      },
+      "kr": {
+        "radar_mcap": 187,
+        "radar_model": 265,
+        "radar_survival": 25,
+        "radar_no_discount": 25,
+        "radar_no_mispricing": 9
+      }
+    },
+    "weights": {
+      "discount": 25,
+      "price": 20,
+      "economics": 25,
+      "survival": 20,
+      "insider": 10
+    },
+    "axes": [
+      {
+        "key": "discount",
+        "label": "할인",
+        "max": 45,
+        "desc": "고점 대비 낙폭 + EV/Sales"
+      },
+      {
+        "key": "economics",
+        "label": "경제성",
+        "max": 25,
+        "desc": "GPM 수준·추세 + FCF 마진"
+      },
+      {
+        "key": "survival",
+        "label": "생존력",
+        "max": 20,
+        "desc": "순현금·런웨이·총부채"
+      },
+      {
+        "key": "insider",
+        "label": "내부자",
+        "max": 10,
+        "desc": "Form 4/13D·G/shelf + 과밀 수급"
+      }
+    ],
+    "gates": {
+      "weights": {
+        "discount": 25,
+        "price": 20,
+        "economics": 25,
+        "survival": 20,
+        "insider": 10
+      },
+      "min_dd": -30.0,
+      "ev_sales_max": 8.0,
+      "gpm_floor": 45.0,
+      "mc_range": {
+        "us": [
+          300000000,
+          50000000000
+        ],
+        "kr": [
+          300000000000,
+          50000000000000
+        ]
+      },
+      "shortlist": {
+        "us": 45,
+        "kr": 25
+      }
+    },
+    "replay": {
+      "ticker": "PLTR",
+      "as_of": "2021-12-31",
+      "price_assumed": 18.2,
+      "ok": true,
+      "revenue_fy": 1541889000.0,
+      "rev_growth": 41.11165920636823,
+      "gpm": 77.98777992449521,
+      "gpm_change_2y_pp": 10.628190399140195,
+      "fcf": 321224000.0,
+      "fcf_margin": 20.833146873737345,
+      "net_cash_pct": 7.211766076186592,
+      "market_cap_est": 35009829400.0,
+      "shares": 1923617000.0,
+      "drawdown": -59.555555555555564,
+      "coverage": null,
+      "axes": {
+        "discount": 21,
+        "economics": 23.5,
+        "survival": 16.0,
+        "insider": 5.0
+      },
+      "total": 65.5,
+      "hits": 5,
+      "gate": null,
+      "verdict": "레이더 게이트 통과 — 2021년에도 후보로 살아남았음",
+      "note": "분기 성장률은 FY 말 직전 보고된 3개월 실적으로 계산. 애널 커버리지· 레이팅은 2021년 시점 데이터가 없어 중립 처리했으므로, 실제 점수는 이보다 높을 수 있다."
+    },
+    "limits": [
+      "레이더는 '무엇이 싼가'만 말한다. '왜 싼가가 틀렸는가'는 3대 렌즈 1차 리서치가 판정한다.",
+      "매출 성장 조건이 없다 — 역성장·적자도 통과한다. 그래서 가치함정이 섞인다.",
+      "EV/Sales는 시총+순부채를 TTM 매출로 나눈 근사치다.",
+      "GPM·FCF는 TradingView 추정을 포함한다(한국은 DART 대조 전 확정치 아님).",
+      "자원 로열티·바이오·유틸리티는 GPM이 구조가 아니라 제외했다. 한국·비상장·크립토는 이 레이더 밖이다."
+    ]
+  },
   "tracked": [
     {
       "market": "US",
@@ -915,6 +2398,76 @@
       "gate": null
     },
     {
+      "market": "US",
+      "ticker": "MU",
+      "name": "Micron Technology, Inc.",
+      "total": 79.5,
+      "axes": {
+        "growth": 23.4,
+        "quality": 20.5,
+        "value": 18.0,
+        "balance": 16.0,
+        "trend": 1.6
+      },
+      "gate": null
+    },
+    {
+      "market": "US",
+      "ticker": "REGN",
+      "name": "Regeneron Pharmaceuticals, Inc.",
+      "total": 71.1,
+      "axes": {
+        "growth": 13.5,
+        "quality": 13.0,
+        "value": 13.9,
+        "balance": 17.0,
+        "trend": 13.7
+      },
+      "gate": null
+    },
+    {
+      "market": "KR",
+      "ticker": "005930",
+      "name": "삼성전자",
+      "total": 85.9,
+      "axes": {
+        "growth": 23.0,
+        "quality": 21.1,
+        "value": 18.0,
+        "balance": 18.0,
+        "trend": 5.8
+      },
+      "gate": null
+    },
+    {
+      "market": "KR",
+      "ticker": "000660",
+      "name": "SK하이닉스",
+      "total": 85.6,
+      "axes": {
+        "growth": 24.6,
+        "quality": 22.0,
+        "value": 18.0,
+        "balance": 17.0,
+        "trend": 4.0
+      },
+      "gate": null
+    },
+    {
+      "market": "KR",
+      "ticker": "068270",
+      "name": "셀트리온",
+      "total": 82.3,
+      "axes": {
+        "growth": 21.6,
+        "quality": 14.0,
+        "value": 16.5,
+        "balance": 15.0,
+        "trend": 15.2
+      },
+      "gate": null
+    },
+    {
       "market": "KR",
       "ticker": "083650",
       "name": "비에이치아이",
@@ -941,6 +2494,20 @@
         "trend": 4.7
       },
       "gate": null
+    },
+    {
+      "market": "KR",
+      "ticker": "105560",
+      "name": "KB금융",
+      "total": 59.6,
+      "axes": {
+        "growth": 10.5,
+        "quality": 12.0,
+        "value": 15.8,
+        "balance": 10.5,
+        "trend": 10.8
+      },
+      "gate": "cyclical_spike"
     }
   ],
   "rounds": [

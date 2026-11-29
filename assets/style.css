@@ -780,7 +780,7 @@ details.more[open] summary::before { content: "−"; }
   z-index: 50;
   left: 0; right: 0; bottom: 0;
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(8, 1fr);
   padding: 7px 6px calc(7px + env(safe-area-inset-bottom));
   background: rgba(13, 15, 18, 0.94);
   backdrop-filter: blur(16px) saturate(150%);
@@ -957,3 +957,35 @@ details.research[open] summary::before { content: "−"; }
   .g-v { font-size: 12px; line-height: 1.68; }
 }
 .cand-name .n-price { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); letter-spacing: -.01em; }
+
+
+/* ==========================================================================
+   Action Ticket · Conviction Board (v2.0)
+   ========================================================================== */
+.ticket { border-color: rgba(200, 255, 0, 0.22); }
+.tk-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.tk-q { font-size: clamp(1.05rem, 2.6vw, 1.3rem); font-weight: 700; letter-spacing: -0.02em; margin-top: 6px; }
+.tk-verdict { font-size: 13px; padding: 6px 12px; }
+.tk-rows { display: flex; flex-direction: column; margin-top: 14px; }
+.tk-row { display: grid; grid-template-columns: 74px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.tk-row:first-child { border-top: 0; }
+.tk-kind { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); padding-top: 3px; }
+.tk-row.hot .tk-kind { color: var(--lime); }
+.tk-row.wait .tk-kind { color: var(--amber); }
+.tk-row.drop .tk-kind { color: var(--red); }
+.tk-body b { font-size: 14px; }
+.tk-body p { margin: 5px 0 0; font-size: 12.5px; line-height: 1.65; color: var(--ink-2); }
+
+.cv-card .cv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.cv-block { background: rgba(255, 255, 255, 0.02); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.cv-block h5 { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--ink-4); margin: 0 0 6px; }
+.cv-block p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--ink-2); }
+.cv-ev { margin: 10px 0; }
+.lens-card .cv-oneline { font-weight: 600; color: var(--ink); margin: 6px 0 8px; }
+.lens-row { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.lens-row p { margin: 3px 0 0; color: var(--ink-2); }
+@media (max-width: 640px) {
+  .cv-card .cv-grid { grid-template-columns: 1fr; }
+  .tk-row { grid-template-columns: 62px 1fr; gap: 10px; }
+  .tk-q { font-size: 1rem; }
+}

@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var FILES = ["meta", "briefing", "memos", "ledger", "playbook", "scorecard", "frontier", "screener", "rally"];
+  var FILES = ["meta", "briefing", "memos", "ledger", "playbook", "scorecard", "frontier", "screener", "rally", "conviction"];
   var D = {};
   var app = document.getElementById("app");
   var state = {
@@ -159,6 +159,50 @@
 
   /* -------------------------------------------------------------- overview */
 
+  var TICKET_TONE = { buy: "hot", wait: "wait", warn: "drop" };
+
+  // Action Ticket — 브리핑 최상단. 지수 등락보다 먼저 보여야 하는 세 줄.
+  function actionTicket(b) {
+    var t = b.actionTicket;
+    if (!t) return "";
+    var rows = (t.items || []).map(function (it) {
+      return '<div class="tk-row ' + (TICKET_TONE[it.kind] || "") + '">' +
+        '<span class="tk-kind">' + esc(it.label || it.kind) + "</span>" +
+        '<div class="tk-body"><b>' + rich(it.title || "") + "</b>" +
+        (it.body ? "<p>" + rich(it.body) + "</p>" : "") + "</div></div>";
+    }).join("");
+    return '<section class="sec"><div class="card ticket">' +
+      '<div class="tk-head"><div><span class="mono tiny muted">' + esc(t.label || "") + "</span>" +
+      '<div class="tk-q">' + rich(t.question || "") + "</div></div>" +
+      '<span class="pill ' + esc(t.tone || "wait") + ' dot tk-verdict">' + esc(t.verdict || "—") + "</span></div>" +
+      '<div class="tk-rows">' + rows + "</div>" +
+      (t.note ? '<p class="tiny muted" style="margin:14px 0 0;line-height:1.7">' + rich(t.note) + "</p>" : "") +
+      "</div></section>";
+  }
+
+  // 확신 자산의 실물 선행지표 — 재무제표 이전에 움직이는 것.
+  function leadingIndicators(b) {
+    var L = b.leadingIndicators;
+    if (!L) return "";
+    var tone = function (v) {
+      var s = String(v || "");
+      if (s.indexOf("무효화") >= 0) return "drop";
+      if (s.indexOf("경계") >= 0) return "wait";
+      if (s.indexOf("대기") >= 0 || s.indexOf("관찰") >= 0) return "";
+      return "";
+    };
+    var rows = (L.rows || []).map(function (r) {
+      return "<tr><td>" + rich(r[0]) + '</td><td style="color:var(--ink-2)">' + rich(r[1]) + "</td>" +
+        '<td class="mono" style="font-size:11.5px">' + rich(r[2]) + "</td>" +
+        '<td><span class="pill ' + tone(r[3]) + ' dot">' + esc(r[3]) + "</span></td></tr>";
+    }).join("");
+    return '<section class="sec">' + sectionHead("00b", L.label || "실물 선행지표", L.asof || "") +
+      '<div class="tw"><table><thead><tr>' + (L.columns || []).map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") +
+      "</tr></thead><tbody>" + rows + "</tbody></table>" +
+      (L.note ? '<div class="t-note">' + rich(L.note) + "</div>" : "") + "</div></section>";
+  }
+
+
   function viewOverview() {
     var b = D.briefing, m = D.meta;
     var idx = b.index || {};
@@ -230,6 +274,8 @@
       '<p class="eyebrow">' + esc(b.eyebrow) + "</p>" +
       '<h1 class="display">' + b.headline + "</h1>" +
       '<p class="lede">' + rich(b.lede) + "</p>" +
+      actionTicket(b) +
+      leadingIndicators(b) +
       '<section class="sec"><div class="stats">' + stats + "</div></section>" +
       gaugeTeaser() +
       '<section class="sec">' + idxCard + "</section>" +
@@ -239,6 +285,88 @@
       '<div class="grid g-2">' + watch + "</div></section>" +
       '<section class="sec">' + sectionHead("03", "거시 테이프", b.tape ? b.tape.asof : "") + tape + "</section>" +
       (notes ? '<section class="sec">' + sectionHead("04", "데스크 노트", "Notes") + '<div class="stack">' + notes + "</div></section>" : "") +
+      "</div>";
+  }
+
+  /* ----------------------------------------------------------------- rally */
+
+  /* ------------------------------------------------------------- conviction */
+
+  // 3대 렌즈 보드. 이 사이트의 본체 — 스크리너(레이더)는 아래 보조 탭이다.
+  function convictionCard(c) {
+    var ev = (c.evidence || []).map(function (e) {
+      var mark = e.ok === true ? "✅" : (e.ok === false ? "⬜" : "•");
+      return '<span class="km"><span class="k">' + mark + " " + esc(e.k) + '</span><span class="v">' + esc(e.v) + "</span></span>";
+    }).join("");
+    var inval = (c.invalidation || []).map(function (x) { return "<li>" + rich(x) + "</li>"; }).join("");
+    return '<article class="cand cv-card">' +
+      '<div class="cand-head">' +
+      '<div class="cand-name"><b>' + rich(c.name) + "</b><small>" + esc(c.ticker) + " · " + esc(c.exchange) + " · " + esc(c.lens) + "</small></div>" +
+      '<span class="pill ' + esc(c.tone || "wait") + ' dot">' + esc(c.status) + "</span>" +
+      '<div class="cand-score"><b>' + c.score + "</b><span>확신 / 100</span></div></div>" +
+      '<p class="cand-oneline">' + rich(c.headline) + "</p>" +
+      '<div class="cv-grid">' +
+      '<div class="cv-block"><h5>① 불가역 논리</h5><p>' + rich(c.logic) + "</p></div>" +
+      '<div class="cv-block"><h5>② 월가의 오해</h5><p>' + rich(c.misread) + "</p></div>" +
+      '<div class="cv-block"><h5>③ 하방 방어</h5><p>' + rich(c.downside) + "</p></div>" +
+      '<div class="cv-block"><h5>④ 실물 선행 증거</h5><p class="tiny muted">매출보다 먼저 움직이는 것</p></div>' +
+      "</div>" +
+      '<div class="km-row cv-ev">' + ev + "</div>" +
+      '<div class="res-inval"><h5>무효화(구조)</h5><ul>' + inval + "</ul></div>" +
+      '<p class="cand-verdict"><b>오늘의 판단:</b> ' + rich(c.stance) + "</p>" +
+      (c.price ? '<p class="mono tiny muted" style="margin:8px 0 0">' + esc(c.price) + "</p>" : "") +
+      "</article>";
+  }
+
+  function viewConviction() {
+    var C = D.conviction;
+    if (!C) return '<div class="view"><p class="muted">확신 보드 데이터가 아직 없다.</p></div>';
+    var stats = (C.stats || []).map(function (s) {
+      return '<div class="stat ' + (s.tone || "") + '"><span class="k">' + esc(s.k) + '</span><span class="v">' + rich(s.v) + "</span>" +
+        (s.n ? '<span class="n">' + rich(s.n) + "</span>" : "") + "</div>";
+    }).join("");
+
+    var lenses = (C.lenses || []).map(function (l) {
+      return '<div class="watch lens-card"><span class="tag hot">' + esc(l.n + " · " + l.archetype) + "</span>" +
+        "<h4>" + rich(l.name) + "</h4>" +
+        '<p class="cv-oneline">' + rich(l.oneLiner) + "</p>" +
+        '<p class="tiny" style="color:var(--ink-3);line-height:1.7">' + rich(l.structure) + "</p>" +
+        '<div class="lens-row"><span class="mono tiny muted">시장이 틀린 지점</span><p class="tiny">' + rich(l.marketWrong) + "</p></div>" +
+        '<div class="lens-row"><span class="mono tiny muted">선행 증거</span><p class="tiny">' + l.leading.map(esc).join(" · ") + "</p></div>" +
+        '<div class="lens-row"><span class="mono tiny muted">하방</span><p class="tiny">' + rich(l.downside) + "</p></div></div>";
+    }).join("");
+
+    var cases = '<div class="tw"><table><thead><tr><th>연도</th><th>자산</th><th>그때 재무</th><th>시장의 말</th><th>결과</th><th>시스템 판정</th></tr></thead><tbody>' +
+      (C.cases || []).map(function (c) {
+        return "<tr><td class=\"mono\">" + esc(c.year) + "</td><td><b>" + esc(c.asset) + "</b></td>" +
+          '<td style="font-size:11.5px;color:var(--ink-2)">' + rich(c.then) + "</td>" +
+          '<td style="font-size:11.5px;color:var(--ink-3)">' + rich(c.market) + "</td>" +
+          '<td style="font-size:11.5px">' + rich(c.result) + "</td>" +
+          '<td style="font-size:11.5px;color:var(--ink-2)">' + rich(c.verdict) + "</td></tr>";
+      }).join("") + "</tbody></table><div class=\"t-note\">교훈 — " +
+      (C.cases || []).map(function (c) { return esc(c.year + " " + c.asset + ": " + c.lesson); }).join(" / ") + "</div></div>";
+
+    var board = (C.board || []).map(convictionCard).join("");
+    var excluded = (C.excluded || []).length
+      ? '<div class="callout quiet"><span class="ct">확신 보드에 올리지 않은 것</span><b>' + C.excluded.map(esc).join(" · ") + "</b><br>" + rich(C.excludedNote || "") + "</div>"
+      : "";
+    var policy = (C.policy || []).length
+      ? '<div class="callout"><span class="ct">베팅·청산 규칙</span>' + blockList({ ordered: true, items: C.policy }) + "</div>"
+      : "";
+
+    return '<div class="view">' +
+      '<p class="eyebrow">' + esc(C.eyebrow) + " · " + esc(C.asOf) + "</p>" +
+      '<h1 class="display">' + C.headline + "</h1>" +
+      '<p class="lede">' + rich(C.lede) + "</p>" +
+      '<section class="sec"><div class="stats">' + stats + "</div>" +
+      (C.rule ? '<p class="mono tiny muted" style="margin:10px 0 0">' + esc(C.rule) + "</p>" : "") + "</section>" +
+      '<section class="sec">' + sectionHead("01", "3대 발굴 렌즈", "구조가 먼저 꺾인다") +
+      '<div class="grid g-3">' + lenses + "</div></section>" +
+      '<section class="sec">' + sectionHead("02", "확신 보드", "4요소를 통과한 자산만") +
+      '<div class="stack">' + board + "</div>" + excluded + "</section>" +
+      '<section class="sec">' + sectionHead("03", "사례 복기", "2015 BTC · 2021 PLTR · 2024 SNDK") + cases + "</section>" +
+      '<section class="sec">' + sectionHead("04", "규칙", "Sizing · Exit") + policy + "</section>" +
+      (C.footnote ? '<p class="tiny muted" style="margin-top:18px">' + rich(C.footnote) + "</p>" : "") +
       "</div>";
   }
 
@@ -707,6 +835,57 @@
       "</div></div>";
   }
 
+  var RADAR_AXES = [
+    { key: "discount", label: "할인", max: 45 },
+    { key: "economics", label: "경제성", max: 25 },
+    { key: "survival", label: "생존력", max: 20 },
+    { key: "insider", label: "내부자", max: 10 }
+  ];
+
+  function radarTable(rows) {
+    if (!rows || !rows.length) return '<p class="muted tiny">레이더에 걸린 종목이 없다.</p>';
+    var head = ["#", "종목", "렌즈 추정", "시총", "고점대비", "EV/Sales", "GPM", "FCF마진", "순현금", "레이더"];
+    var body = rows.map(function (r) {
+      var nameCell = r.url
+        ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer"><b>' + rich(r.name) + "</b></a>"
+        : "<b>" + rich(r.name) + "</b>";
+      var flags = (r.flags || []).map(function (f) { return '<span class="flag">' + esc(f) + "</span>"; }).join("");
+      return '<tr><td class="num mono">' + esc(r.rank) + "</td>" +
+        '<td class="nm-cell">' + nameCell + "<small>" + esc(r.ticker) + " · " + esc(r.mc) + "</small>" + flags + "</td>" +
+        '<td style="font-size:11px;color:var(--ink-2)">' + esc(r.lens || "—") + "</td>" +
+        '<td class="num">' + fpct(r.dd, 1, true) + "</td>" +
+        '<td class="num">' + (r.evs === null ? "—" : fnum(r.evs, 1) + "x") + "</td>" +
+        '<td class="num">' + fpct(r.gpm, 0, false) + "</td>" +
+        '<td class="num">' + fpct(r.fcfm, 1, true) + "</td>" +
+        '<td class="num">' + fpct(r.ncp, 0, true) + "</td>" +
+        '<td class="num total">' + fnum(r.total, 1) + "</td></tr>";
+    }).join("");
+    return '<div class="tw screener-table"><table><thead><tr>' +
+      head.map(function (c, i) { return '<th class="' + (i >= 3 ? "num" : "") + '">' + esc(c) + "</th>"; }).join("") +
+      "</tr></thead><tbody>" + body + "</tbody></table>" +
+      '<div class="t-note">레이더 축 — 할인 45(낙폭+EV/Sales) · 경제성 25 · 생존력 20 · 내부자 10. ' +
+      "매출 성장 조건은 없다(역성장·적자 허용). <b>이 점수는 확신이 아니라 1차 리서치 순서표다.</b>" +
+      '<span class="scroll-hint">← 표를 좌우로 넘기면 지표가 모두 보인다</span></div></div>';
+  }
+
+  function radarCard(c) {
+    var checks = (c.checks || []).map(function (k) {
+      return '<span class="km"><span class="k">' + (k.ok ? "✅" : "⬜") + " " + esc(k.k) + '</span><span class="v">' + esc(k.v) + "</span></span>";
+    }).join("");
+    var why = (c.why || []).map(function (w) { return "<li>" + rich(w) + "</li>"; }).join("");
+    var bear = (c.bear || []).map(function (w) { return "<li>" + rich(w) + "</li>"; }).join("");
+    return '<article class="cand">' +
+      '<div class="cand-head"><div class="cand-name"><b>' + rich(c.name) + "</b><small>" + esc(c.ticker) + " · " + esc(c.mc) +
+      ' · <span class="band ' + esc(c.band) + '">' + esc(c.band) + "</span></small></div>" +
+      '<span class="pill wait dot">' + esc(c.lens || "레이더") + "</span>" +
+      '<div class="cand-score"><b>' + fnum(c.total, 1) + "</b><span>레이더 / 100</span></div></div>" +
+      '<div class="res"><h5>레이더가 본 것</h5><ul>' + why + "</ul></div>" +
+      '<div class="km-row">' + checks + "</div>" +
+      '<div class="res-inval"><h5>가치함정 경고</h5><ul>' + bear + "</ul></div>" +
+      '<p class="cand-verdict"><b>다음 단계:</b> 확신 4요소(불가역·오해·하방·선행증거 3개)를 1차 공시로 채워 `convictions.md`에 올린다.</p>' +
+      "</article>";
+  }
+
   function viewScreener() {
     var S = D.screener;
     if (!S) return '<div class="view"><p class="muted">스크리너 데이터가 아직 없다. tools/sync_screener.py --write 로 생성할 것.</p></div>';
@@ -794,15 +973,19 @@
       : "";
 
     return '<div class="view">' +
-      '<p class="eyebrow">Growth Screener · ' + esc(S.roundLabel || "") + " · " + esc(S.dataLabel || "") + "</p>" +
-      '<h1 class="display">성장주는 매일<br><em>기계가 훑고</em> 사람이<br class="sm"> 검증한다</h1>' +
-      '<p class="lede">미국 ' + fint(us.total) + " · 한국 " + fint(kr.total) + '개 상장사를 5축 100점으로 하루 두 번 훑는다. 상위 종목은 1차 공시로 <strong>사업 모델·해자·촉매·자본배분·반대 논리</strong>를 확인한 뒤에만 후보라고 부른다.</p>' +
+      '<p class="eyebrow">Radar · ' + esc(S.roundLabel || "") + " · " + esc(S.dataLabel || "") + "</p>" +
+      '<h1 class="display">후보는 기계가 좁히고<br><em>확신</em>은 렌즈가 만든다</h1>' +
+      '<p class="lede">미국 ' + fint(us.total) + " · 한국 " + fint(kr.total) + '개 상장사를 하루 두 번 훑는다. 아래 <b>Track 1</b>은 이미 증명된 복리주, <b>Track 2</b>는 2021 팔란티어·2024 샌디스크처럼 <b>적자·역성장·고점 대폭락</b>이라 재무 게이트에서 죽는 자산을 살려 두는 역발상 레이더다. 레이더에 올랐다고 후보가 아니다 — 확신은 Conviction 탭의 3대 렌즈가 만든다.</p>' +
       '<section class="sec">' + stats +
       (S.topSummary ? '<p class="mono tiny muted" style="margin:10px 0 0">' + esc(S.topSummary) + "</p>" : "") +
       '</section>' +
       '<section class="sec">' + candSection + "</section>" +
-      '<section class="sec">' + sectionHead("02", "미국 Top 10", "US · SEC XBRL 1차 보강") + screenerTable(S.usTop, "us") + "</section>" +
-      '<section class="sec">' + sectionHead("03", "한국 Top 10", "KR · 네이버 금융 1차 보강") + screenerTable(S.krTop, "kr") + "</section>" +
+      '<section class="sec">' + sectionHead("02", "Track 1 · 미국 복리주 Top 10", "US · SEC XBRL 1차 보강") + screenerTable(S.usTop, "us") + "</section>" +
+      '<section class="sec">' + sectionHead("03", "Track 1 · 한국 복리주 Top 10", "KR · 네이버 금융 1차 보강") + screenerTable(S.krTop, "kr") + "</section>" +
+      '<section class="sec">' + sectionHead("T2", "레이더 — 미국", "역발상·턴어라운드 · 매출 조건 없음") +
+      radarTable(S.usRadar) + ((S.usRadar || []).slice(0, 3).map(radarCard).join("")) + "</section>" +
+      '<section class="sec">' + sectionHead("T2", "레이더 — 한국", "역발상·턴어라운드") +
+      radarTable(S.krRadar) + ((S.krRadar || []).slice(0, 2).map(radarCard).join("")) + "</section>" +
       '<section class="sec">' + sectionHead("04", "추적 종목", "Holdings under review") + tracked + "</section>" +
       '<section class="sec">' + sectionHead("05", "회차 로그", "Run log · notes.md") + next +
       '<div class="rounds" style="margin-top:14px">' + rounds + "</div>" +
@@ -933,7 +1116,7 @@
 
   /* ----------------------------------------------------------------- shell */
 
-  var VIEWS = { overview: viewOverview, rally: viewRally, screener: viewScreener, deepdive: viewDeepDive, frontier: viewFrontier, ledger: viewLedger, system: viewSystem };
+  var VIEWS = { overview: viewOverview, conviction: viewConviction, rally: viewRally, screener: viewScreener, deepdive: viewDeepDive, frontier: viewFrontier, ledger: viewLedger, system: viewSystem };
 
   function currentView() {
     var h = (location.hash || "#overview").replace("#", "");
@@ -948,7 +1131,7 @@
       if (a.getAttribute("data-nav") === state.view) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
-    document.title = "10X Research Desk — " + ({ overview: "Briefing", rally: "2차 랠리 가설", screener: "Growth Screener", deepdive: "Deep-Dive", frontier: "Frontier Lab", ledger: "Idea Ledger", system: "Playbook" })[state.view];
+    document.title = "10X Research Desk — " + ({ overview: "Briefing", conviction: "Conviction", rally: "2차 랠리 가설", screener: "Growth Screener", deepdive: "Deep-Dive", frontier: "Frontier Lab", ledger: "Idea Ledger", system: "Playbook" })[state.view];
   }
 
   app.addEventListener("click", function (e) {

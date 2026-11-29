@@ -33,20 +33,24 @@ KST = dt.timezone(dt.timedelta(hours=9))
 
 REQUIRED = {
     "meta": ["title", "updatedAt", "dataVersion"],
-    "briefing": ["headline", "lede", "stats", "index", "allocation"],
+    "briefing": ["headline", "lede", "stats", "index", "allocation", "actionTicket"],
     "memos": ["memos"],
     "ledger": ["items"],
     "playbook": ["version", "rules"],
     "scorecard": ["criteria", "total", "history"],
     "frontier": ["reports"],
-    "screener": ["updatedAt", "dataLabel", "universe", "topSummary", "verifiedCandidates", "usTop", "krTop", "tracked", "methodology"],
+    "screener": ["updatedAt", "dataLabel", "universe", "topSummary", "verifiedCandidates", "usTop", "krTop",
+                 "usRadar", "krRadar", "radar", "tracked", "methodology"],
     "rally": ["asOf", "lede", "stats", "verdict", "gauges", "stages", "legAllocation", "legs"],
+    "conviction": ["lenses", "board", "cases", "policy"],
 }
 
 STATUS_KEYS = {"active", "wait", "candidate", "watch", "drop", "closed"}
 BLOCK_TYPES = {"section", "table", "kv", "list", "cards", "callout", "prose", "raw"}
 
 SCREENER_AXES = {"growth": 25, "quality": 22, "value": 18, "balance": 18, "trend": 17}
+RADAR_AXES = {"discount": 45, "economics": 25, "survival": 20, "insider": 10}
+TICKET_KINDS = {"buy", "wait", "warn"}
 CANDIDATE_STATUS = {"verified", "complete", "hold", "reject"}
 RESEARCH_KEYS = ("business", "moat", "growth", "capital", "bear", "invalidation")
 BANDS = {"A", "B", "C"}
@@ -175,6 +179,31 @@ def check_structure(store: dict) -> None:
     if idx and not (idx.get("base") is not None and idx.get("target")):
         warnings.append("briefing.index: base/target 누락 — 기준지수 바가 비어 보인다")
 
+    # v2.0 — 브리핑 최상단 Action Ticket은 3줄(살 것/대기/경고)이 모두 있어야 한다.
+    ticket = b.get("actionTicket") or {}
+    if ticket:
+        for k in ("label", "question", "verdict", "items"):
+            if not ticket.get(k):
+                errors.append(f"briefing.actionTicket: '{k}' 누락")
+        items = ticket.get("items") or []
+        if len(items) < 3:
+            errors.append(f"briefing.actionTicket.items: {len(items)}개 — 살 것/대기/경고 3개 필요")
+        kinds = {it.get("kind") for it in items}
+        if not TICKET_KINDS.issubset(kinds):
+            errors.append(f"briefing.actionTicket: kind {sorted(kinds)} — buy/wait/warn 3종이 모두 필요")
+        for it in items:
+            if not it.get("label") or not it.get("title"):
+                errors.append("briefing.actionTicket: label/title 누락 항목")
+
+    li = b.get("leadingIndicators") or {}
+    if li:
+        for k in ("label", "columns", "rows"):
+            if not li.get(k):
+                warnings.append(f"briefing.leadingIndicators: '{k}' 누락 — 상단 표가 빈다")
+        for r in li.get("rows") or []:
+            if len(r) != len(li.get("columns") or []):
+                errors.append(f"briefing.leadingIndicators: 열 수 불일치 — {r[0] if r else '?'}")
+
     memos = (store.get("memos") or {}).get("memos") or []
     seen = set()
     for m in memos:
@@ -254,6 +283,48 @@ def check_structure(store: dict) -> None:
 
     check_screener(store.get("screener") or {})
     check_rally(store.get("rally") or {})
+    check_conviction(store.get("conviction") or {})
+
+
+def check_conviction(con: dict) -> None:
+    """data/conviction.json — 3대 렌즈 · 확신 보드(4요소) · 사례 복기."""
+    if not con:
+        return
+    lenses = con.get("lenses") or []
+    if len(lenses) != 3:
+        errors.append(f"conviction.lenses: {len(lenses)}개 — 3대 렌즈여야 함")
+    for l in lenses:
+        for k in ("n", "name", "archetype", "oneLiner", "structure", "marketWrong", "leading", "downside"):
+            if not l.get(k):
+                errors.append(f"conviction.lenses[{l.get('n')}]: '{k}' 누락")
+        if len(l.get("leading") or []) < 2:
+            warnings.append(f"conviction.lenses[{l.get('n')}]: 선행 증거가 2개 미만")
+
+    board = con.get("board") or []
+    if len(board) < 3:
+        errors.append(f"conviction.board: {len(board)}개 — 최소 3개 필요")
+    seen = set()
+    for c in board:
+        tag = c.get("ticker") or "?"
+        if tag in seen:
+            errors.append(f"conviction.board: 중복 티커 {tag}")
+        seen.add(tag)
+        for k in ("ticker", "name", "lens", "score", "status", "headline", "logic", "misread", "downside", "stance"):
+            if not c.get(k):
+                errors.append(f"conviction[{tag}]: '{k}' 누락")
+        sc = c.get("score")
+        if not isinstance(sc, int) or not (0 <= sc <= 100):
+            errors.append(f"conviction[{tag}]: score {sc} — 0~100 정수")
+        if len(c.get("evidence") or []) < 3:
+            errors.append(f"conviction[{tag}]: 실물 선행 증거 3개 필요")
+        if not c.get("invalidation"):
+            errors.append(f"conviction[{tag}]: 무효화 조건 누락")
+
+    cases = con.get("cases") or []
+    for c in cases:
+        for k in ("year", "asset", "then", "market", "result", "verdict"):
+            if not c.get(k):
+                errors.append(f"conviction.cases[{c.get('year')}]: '{k}' 누락")
 
 
 def check_rally(ral: dict) -> None:
@@ -393,6 +464,32 @@ def check_screener(scr: dict) -> None:
             if not s.get("label") or not s.get("url"):
                 errors.append(f"screener[{tag}].sources: label/url 누락")
 
+    # Track 2 — 역발상 레이더 (점수는 확신이 아니다. 축 한계만 검증)
+    for listname in ("usRadar", "krRadar"):
+        rows = scr.get(listname) or []
+        for r in rows:
+            tag = r.get("ticker") or "?"
+            if not r.get("name"):
+                errors.append(f"screener.{listname}[{tag}]: name 누락")
+            total = r.get("total")
+            if not isinstance(total, (int, float)) or not (0 <= total <= 100):
+                errors.append(f"screener.{listname}[{tag}]: total 숫자 아님/범위 밖 ({total})")
+            axes = r.get("axes") or {}
+            for key, mx in RADAR_AXES.items():
+                v = axes.get(key)
+                if v is None:
+                    continue
+                if not isinstance(v, (int, float)) or v < 0 or v > mx + 0.01:
+                    errors.append(f"screener.{listname}[{tag}].axes.{key}: {v} (0~{mx})")
+            if not r.get("lens"):
+                warnings.append(f"screener.{listname}[{tag}]: lens_hint 없음")
+    radar = scr.get("radar") or {}
+    for k in ("axes", "weights", "limits"):
+        if not radar.get(k):
+            errors.append(f"screener.radar.{k} 누락")
+    if radar.get("weights") and sum(radar["weights"].values()) != 100:
+        errors.append(f"screener.radar.weights 합계 {sum(radar['weights'].values())} (100이어야 함)")
+
     tracked = scr.get("tracked") or []
     if len(tracked) < 4:
         warnings.append(f"screener.tracked: {len(tracked)}개 — 추적 4종목이 기대값")
@@ -462,8 +559,11 @@ def main() -> int:
     ideas = len(((store.get("ledger") or {}).get("items")) or [])
     reports = len(((store.get("frontier") or {}).get("reports")) or [])
     cands = len(((store.get("screener") or {}).get("verifiedCandidates")) or [])
+    radar_n = len(((store.get("screener") or {}).get("usRadar")) or []) + len(((store.get("screener") or {}).get("krRadar")) or [])
+    conv_n = len(((store.get("conviction") or {}).get("board")) or [])
     gauges = len(((store.get("rally") or {}).get("gauges")) or [])
-    print(f"✓ data OK — memo {memos} · ledger {ideas} · frontier {reports} · screener {cands} · gauge {gauges} · 경고 {len(warnings)}")
+    print(f"✓ data OK — memo {memos} · ledger {ideas} · frontier {reports} · screener {cands} · radar {radar_n} · "
+          f"conviction {conv_n} · gauge {gauges} · 경고 {len(warnings)}")
 
     if "--stamp" in sys.argv:
         stamp()

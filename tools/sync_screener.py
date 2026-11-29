@@ -51,6 +51,14 @@ AXES = [
     ("trend", "추세", 17, "52주 고점 근접·상대강도·수급·내부자"),
 ]
 
+# Track 2 「역발상·턴어라운드 병목 레이더」 — 확신이 아니라 '어디를 1차 리서치할지' 순서표
+RADAR_AXES = [
+    ("discount", "할인", 45, "고점 대비 낙폭 + EV/Sales"),
+    ("economics", "경제성", 25, "GPM 수준·추세 + FCF 마진"),
+    ("survival", "생존력", 20, "순현금·런웨이·총부채"),
+    ("insider", "내부자", 10, "Form 4/13D·G/shelf + 과밀 수급"),
+]
+
 BANDS = [
     ("A", "$300M–$5B", "3,000억–5조", "5년 10배 수학이 성립하는 핵심 탐색대"),
     ("B", "$5B–$20B", "5조–20조", "2~5배 고확률 복리 후보"),
@@ -301,6 +309,40 @@ def build_candidates(research: dict, items: dict, rounds: list, warnings: list) 
     return out
 
 
+def build_radar(rows: list, market: str) -> list:
+    """Track 2 레이더 행 — 점수는 screener_latest.json에서, 해석은 lens_hint/why로."""
+    out = []
+    for it in rows:
+        axes = it.get("axes") or {}
+        met = it.get("metrics") or {}
+        urls = it.get("source_urls") or {}
+        out.append({
+            "rank": it.get("rank"),
+            "ticker": it.get("ticker"),
+            "name": it.get("name"),
+            "mc": market_cap_label(it.get("market_cap"), market),
+            "band": it.get("band"),
+            "total": round(float(it.get("total") or 0), 1),
+            "url": urls.get("quote_and_factors") or "",
+            "filing": urls.get("primary") or "",
+            "lens": it.get("lens_hint") or "",
+            "axes": {k: (round(float(axes.get(k)), 1) if axes.get(k) is not None else None)
+                     for k, _, _, _ in RADAR_AXES},
+            "dd": None if met.get("high_52w_dist") is None else round(float(met["high_52w_dist"]), 1),
+            "evs": None if met.get("ev_sales") is None else round(float(met["ev_sales"]), 1),
+            "gpm": None if met.get("gpm") is None else round(float(met["gpm"]), 1),
+            "fcfm": None if met.get("fcf_margin") is None else round(float(met["fcf_margin"]), 1),
+            "ncp": None if met.get("net_cash_pct") is None else round(float(met["net_cash_pct"]), 1),
+            "rev": None if met.get("rev_growth_ttm") is None else round(float(met["rev_growth_ttm"]), 1),
+            "why": it.get("why_radar") or [],
+            "checks": [{"k": c.get("k"), "ok": bool(c.get("ok")), "v": c.get("v")} for c in (it.get("checks") or [])],
+            "bear": it.get("bear") or [],
+            "flags": it.get("flags") or [],
+            "hits": it.get("radar_hits"),
+        })
+    return out
+
+
 def build_tracked(sc: dict) -> list:
     out = []
     for mk in ("us", "kr"):
@@ -338,6 +380,8 @@ def build() -> dict:
 
     us_top = build_top(us.get("top") or [], "us")
     kr_top = build_top(kr.get("top") or [], "kr")
+    us_radar = build_radar((us.get("radar") or {}).get("top") or [], "us")
+    kr_radar = build_radar((kr.get("radar") or {}).get("top") or [], "kr")
 
     def top1(rows):
         if not rows:
@@ -361,6 +405,25 @@ def build() -> dict:
         "verifiedCandidates": build_candidates(research, items, rounds, warnings),
         "usTop": us_top,
         "krTop": kr_top,
+        "usRadar": us_radar,
+        "krRadar": kr_radar,
+        "radar": {
+            "universePass": {mk: ((sc.get("markets") or {}).get(mk, {}).get("radar") or {}).get("universe_pass")
+                             for mk in ("us", "kr")},
+            "gateReasons": {mk: ((sc.get("markets") or {}).get(mk, {}).get("radar") or {}).get("gate_reasons")
+                            for mk in ("us", "kr")},
+            "weights": (sc.get("config") or {}).get("radar", {}).get("weights") or {k: w for k, _, w, _ in RADAR_AXES},
+            "axes": [{"key": k, "label": lab, "max": w, "desc": desc} for k, lab, w, desc in RADAR_AXES],
+            "gates": (sc.get("config") or {}).get("radar", {}),
+            "replay": sc.get("radar_replay") or {},
+            "limits": [
+                "레이더는 '무엇이 싼가'만 말한다. '왜 싼가가 틀렸는가'는 3대 렌즈 1차 리서치가 판정한다.",
+                "매출 성장 조건이 없다 — 역성장·적자도 통과한다. 그래서 가치함정이 섞인다.",
+                "EV/Sales는 시총+순부채를 TTM 매출로 나눈 근사치다.",
+                "GPM·FCF는 TradingView 추정을 포함한다(한국은 DART 대조 전 확정치 아님).",
+                "자원 로열티·바이오·유틸리티는 GPM이 구조가 아니라 제외했다. 한국·비상장·크립토는 이 레이더 밖이다.",
+            ],
+        },
         "tracked": build_tracked(sc),
         "rounds": rounds,
         "banned": latest.get("banned") or "",
