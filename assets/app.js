@@ -354,7 +354,7 @@
       '<div class="cv-block"><h5>③ 4요소</h5><p><b>불가역</b> — ' + rich(f.logic) + "</p><p><b>오해</b> — " + rich(f.misread) + "</p><p><b>하방</b> — " + rich(f.downside) + "</p></div>" +
       '<div class="cv-block"><h5>④ T+18개월</h5><p>' + rich(c.cells.t18) + "</p><h5 style=\"margin-top:10px\">⑤ 10년 도달점</h5><p>" + rich(c.cells.decade) + "</p></div>" +
       "</div>" +
-      '<div class="res"><h5>⑥ 반대논리 3개 — 숫자 반증</h5>' + bearTable(c.cells.bear) + "</div>" +
+      '<div class="res"><h5>⑥ Red Team 3개 — 숫자 반증</h5>' + bearTable(c.cells.bear) + "</div>" +
       '<div class="res"><h5>선행증거 (날짜·수치 없으면 빈칸)</h5>' +
       table(["지표", "최근값", "날짜", "상태"], ev, ["l", "l", "l", "l"],
         "관측 " + (c.evidence || []).filter(function (x) { return x.state === "관측"; }).length + " / 3") + "</div>" +
