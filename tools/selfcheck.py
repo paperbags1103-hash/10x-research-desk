@@ -38,13 +38,14 @@ REQUIRED = {
     "thesis": ["asOf", "eyebrow", "headline", "lede", "stats", "theses", "reading", "liquidity", "watch"],
     "radar": ["asOf", "eyebrow", "headline", "lede", "stats", "radars", "highlights", "industries", "filings", "method"],
     "conviction": ["asOf", "eyebrow", "headline", "lede", "stats", "grades", "board", "riskRules", "ticket"],
-    "journal": ["asOf", "eyebrow", "headline", "lede", "stats", "format", "rubric", "backfill", "entries", "monthly", "calendar", "ledger"],
+    "journal": ["asOf", "eyebrow", "headline", "lede", "stats", "format", "rubric", "backfill", "entries", "monthly", "calendar", "ledger", "portfolio"],
     "training": ["asOf", "eyebrow", "headline", "lede", "stats", "today", "rhythm", "principles", "archive"],
 }
 
 TABS = ["thesis", "radar", "conviction", "journal", "training"]
 GRADES = {"A", "B", "C", "X"}
 STATES = {"관측", "부분", "미관측"}
+RED_TEAM_STATUS = {"통과", "부분", "미반증"}
 SIGNALS = {"drought", "normal", "ignition", "unknown"}
 
 PRIVACY = [
@@ -366,6 +367,30 @@ def check_conviction(c: dict) -> None:
         if g == "X" and not item.get("xReason"):
             warnings.append(f"conviction[{tag}]: X인데 사유(xReason) 없음")
 
+        # Red Team 게이트 — A/B는 숏 논리 3개와 1차 데이터 반증이 필수다.
+        rt = item.get("red_team") or {}
+        lines = rt.get("lines") or []
+        if g in ("A", "B"):
+            if len(lines) != 3:
+                errors.append(f"conviction[{tag}]: {g}인데 red_team 3개가 아니다({len(lines)})")
+            passed = 0
+            for i, line in enumerate(lines, 1):
+                for k in ("n", "short", "refute", "status"):
+                    if not line.get(k):
+                        errors.append(f"conviction[{tag}].red_team[{i}]: '{k}' 누락")
+                if line.get("status") not in RED_TEAM_STATUS:
+                    errors.append(f"conviction[{tag}].red_team[{i}]: status '{line.get('status')}'")
+                if line.get("status") == "통과":
+                    passed += 1
+            if g == "A" and passed < 3:
+                errors.append(f"conviction[{tag}]: A인데 Red Team 통과 {passed}/3")
+            if g == "B" and passed < 2:
+                errors.append(f"conviction[{tag}]: B인데 Red Team 통과 {passed}/3 — 2개 이상 필요")
+            if not rt.get("verdict"):
+                errors.append(f"conviction[{tag}].red_team: verdict 누락")
+        elif lines and len(lines) != 3:
+            warnings.append(f"conviction[{tag}]: red_team {len(lines)}개 — 3개 권장")
+
     for g in grades:
         if isinstance(g.get("count"), int) and g["grade"] in counted and g["count"] != counted[g["grade"]]:
             errors.append(f"conviction.grades[{g['grade']}].count {g['count']} ≠ 보드 실제 {counted[g['grade']]}")
@@ -424,6 +449,8 @@ def check_journal(j: dict) -> None:
     if not m.get("total"):
         errors.append("journal.monthly.total 누락")
 
+    check_portfolio(j.get("portfolio") or {})
+
     led = j.get("ledger") or {}
     items = led.get("items") or []
     if len(items) != 11:
@@ -432,6 +459,54 @@ def check_journal(j: dict) -> None:
         for k in ("id", "date", "name", "ticker", "status"):
             if not i.get(k):
                 errors.append(f"journal.ledger[{i.get('id')}]: '{k}' 누락")
+
+
+def check_portfolio(p: dict) -> None:
+    """실전 계좌 — 비중(%)·현금·잔여 생존 버퍼만. 금액·3종목 초과는 거부한다."""
+    if not p:
+        return
+    for k in ("asOf", "label", "note", "investedPct", "cashPct", "positions", "slots", "buffer", "scenarios"):
+        if k not in p:
+            errors.append(f"journal.portfolio: '{k}' 누락")
+    try:
+        total = float(p.get("investedPct", 0)) + float(p.get("cashPct", 0))
+        if abs(total - 100) > 0.01:
+            errors.append(f"journal.portfolio: 투입 {p.get('investedPct')} + 현금 {p.get('cashPct')} ≠ 100")
+    except (TypeError, ValueError):
+        errors.append("journal.portfolio: investedPct/cashPct 숫자 아님")
+
+    slots = p.get("slots") or {}
+    if slots.get("max") != 3:
+        errors.append(f"journal.portfolio.slots.max: {slots.get('max')} — 집중 3종목 원칙은 3")
+    pos = p.get("positions") or []
+    if len(pos) > 3:
+        errors.append(f"journal.portfolio.positions: {len(pos)}종목 — 최대 3")
+    weight = 0.0
+    for x in pos:
+        for k in ("ticker", "weightPct"):
+            if x.get(k) in (None, ""):
+                errors.append(f"journal.portfolio.positions: '{k}' 누락")
+        try:
+            weight += float(x.get("weightPct") or 0)
+        except (TypeError, ValueError):
+            errors.append("journal.portfolio.positions: weightPct 숫자 아님")
+    if pos and abs(weight - float(p.get("investedPct", 0))) > 0.1:
+        errors.append(f"journal.portfolio: 포지션 비중합 {weight} ≠ 투입 비중 {p.get('investedPct')}")
+
+    buf = p.get("buffer") or {}
+    if "drawdownPct" not in buf:
+        errors.append("journal.portfolio.buffer: drawdownPct 누락")
+    if len(p.get("scenarios") or []) < 3:
+        errors.append("journal.portfolio.scenarios: 3행 이상 필요")
+    for i, s in enumerate(p.get("scenarios") or [], 1):
+        for k in ("invested", "loss", "cash", "buffer"):
+            if s.get(k) in (None, ""):
+                errors.append(f"journal.portfolio.scenarios[{i}]: '{k}' 누락")
+
+    blob = json.dumps(p, ensure_ascii=False)
+    for bad in ("amountKrw", "investedKrw", "totalKrw", "seedKrw", "balanceKrw"):
+        if bad in blob:
+            errors.append(f"journal.portfolio: 금액 필드 '{bad}' — 웹에는 비중(%)만 올린다")
 
 
 def check_training(t: dict) -> None:
