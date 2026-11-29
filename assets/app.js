@@ -928,7 +928,7 @@
           }).join("") +
           '<td class="mono" style="font-size:11px">' + (t.gate ? '<span class="flag">' + esc(t.gate) + "</span>" : "통과") + "</td></tr>";
       }).join("") + "</tbody></table>" +
-      '<div class="t-note">보유·검토 중인 4종목. 점수는 신규 후보와 같은 5축 100점 기준이므로 순위 비교에 쓸 수 있다.</div></div>';
+      '<div class="t-note">보유·검토 중인 ' + (S.tracked || []).length + '종목. 점수는 신규 후보와 같은 5축 100점 기준이므로 순위 비교에 쓸 수 있다.</div></div>';
 
     var rounds = (S.rounds || []).map(function (r) {
       var rows = (r.lines || []).map(function (l) {
@@ -1131,7 +1131,7 @@
       if (a.getAttribute("data-nav") === state.view) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
-    document.title = "10X Research Desk — " + ({ overview: "Briefing", conviction: "Conviction", rally: "2차 랠리 가설", screener: "Growth Screener", deepdive: "Deep-Dive", frontier: "Frontier Lab", ledger: "Idea Ledger", system: "Playbook" })[state.view];
+    document.title = "10X Research Desk — " + ({ overview: "Briefing", conviction: "Conviction", rally: "2차 랠리 가설", screener: "Radar", deepdive: "Deep-Dive", frontier: "Frontier Lab", ledger: "Idea Ledger", system: "Playbook" })[state.view];
   }
 
   app.addEventListener("click", function (e) {
