@@ -303,16 +303,17 @@
     return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + rich(label) + "</a>" : rich(label);
   }
 
-  function wvBucket(title, tone, rows, emptyText) {
+  function wvBucket(title, tone, kindLabel, rows, emptyText) {
     var body = rows.length
       ? rows.map(function (r) {
-          return '<div class="tk-row ' + esc(tone) + '"><div class="tk-body"><b>' + rich(r[0]) + "</b>" +
+          return '<div class="tk-row ' + esc(tone) + '"><span class="tk-kind">' + esc(kindLabel) +
+            '</span><div class="tk-body"><b>' + rich(r[0]) + "</b>" +
             (r[1] ? "<p>" + rich(r[1]) + "</p>" : "") + (r[2] ? '<p class="tiny muted">' + rich(r[2]) + "</p>" : "") +
             "</div></div>";
         }).join("")
       : '<p class="tiny muted">' + esc(emptyText) + "</p>";
     return '<div class="card" style="margin-bottom:14px"><span class="mono tiny muted">' + esc(title) +
-      '</span><div class="tk-rows" style="margin-top:8px">' + body + "</div></div>";
+      '</span><div class="tk-rows">' + body + "</div></div>";
   }
 
   function worldviewSection(W) {
@@ -382,10 +383,10 @@
       '<div style="margin-top:14px">' + table(["GitHub 테마", "창", "저장소", "최상위", "★"], ghRows, ["l", "r", "r", "l", "r"], T.githubNote) + "</div>" +
       "</div>" +
       '<div style="margin-top:18px">' + secHead("d", "투자 연결 필터", "후보 " + esc(c.candidate) + " · 기반영 " + esc(c.reflected) + " · 교양 " + esc(c.culture)) +
-      wvBucket("✅ 투자 연결 후보", "hot", cands, "없음 — 후보가 없는 주는 후보가 없다고 쓴다.") +
-      wvBucket("⚠️ 리스크 축소 신호", "warn", risks, "없음") +
-      wvBucket("⛔ 기반영 — 가격에 이미 있거나 방향 정보가 없음", "", refl, "없음") +
-      wvBucket("📚 교양 참고용 — 투자 배제", "", cult, "없음") +
+      wvBucket("✅ 투자 연결 후보", "hot", "후보", cands, "없음 — 후보가 없는 주는 후보가 없다고 쓴다.") +
+      wvBucket("⚠️ 리스크 축소 신호", "wait", "경계", risks, "없음") +
+      wvBucket("⛔ 기반영 — 가격에 이미 있거나 방향 정보가 없음", "drop", "배제", refl, "없음") +
+      wvBucket("📚 교양 참고용 — 투자 배제", "", "교양", cult, "없음") +
       "</div>" +
       '<div style="margin-top:14px">' + table(["판정 규칙", "내용"], (W.method || []).map(function (m) { return [m[0], m[1]]; }), ["l", "l"]) +
       '<div class="src-group" style="margin-top:14px"><div class="src-list">' +

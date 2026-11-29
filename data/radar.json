@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-29 22:49 KST",
+  "asOf": "2026-11-29 22:53 KST",
   "eyebrow": "L1 · 원천 · Radar",
   "headline": "가격이 아니라<br><em>물리</em>에서 시작한다",
   "lede": "6개 레이더 중 지금 숫자로 돌아가는 것은 ①자본주기와 아래 **05절 비뉴스 레이더**(FRED 유동성·Federal Register 제도·arXiv/GitHub 기술)다. **SEC XBRL 실측 27종목**의 CAPEX/D&A와 총자산을 매일 갱신하고, 나머지 레이더는 수동·예정 상태를 정직하게 표시한다. 숫자가 없는 레이더를 있는 것처럼 보이게 하지 않는다.",
@@ -30,7 +30,7 @@
     }
   ],
   "worldview": {
-    "asOf": "2026-11-29 22:49 KST",
+    "asOf": "2026-11-29 22:53 KST",
     "eyebrow": "W1~W6 · 비뉴스 1차 원천",
     "verdict": {
       "label": "중립",
@@ -492,7 +492,7 @@
           "window": 7,
           "top": {
             "repo": "alesha-pro/llm.asm",
-            "stars": 3420,
+            "stars": 3421,
             "lang": "Assembly",
             "desc": "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x",
             "url": "https://github.com/alesha-pro/llm.asm",
@@ -561,14 +561,14 @@
           "thesis": "T1·T2",
           "horizon": "3~24개월",
           "why": "시행일 2026-11-19 — 이미 시행 중인 제약이다(D+10). 이미 강제되는 제약이므로, 원문에서 대상 품목·국가를 읽고 수혜·피해 노드를 정해야 한다(시행 전에 반영됐을 수 있어 가격 확인이 먼저).",
-          "check": "원문 확인: https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors"
+          "check": "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors"
         },
         {
           "signal": "Additions to the Entity List (Commerce Department · 2026-11-25)",
           "thesis": "T1·T2",
           "horizon": "3~24개월",
           "why": "시행일 2026-11-23 — 이미 시행 중인 제약이다(D+6). 이미 강제되는 제약이므로, 원문에서 대상 품목·국가를 읽고 수혜·피해 노드를 정해야 한다(시행 전에 반영됐을 수 있어 가격 확인이 먼저).",
-          "check": "원문 확인: https://www.federalregister.gov/documents/2026/11/25/2026-23999/additions-to-the-entity-list"
+          "check": "https://www.federalregister.gov/documents/2026/11/25/2026-23999/additions-to-the-entity-list"
         },
         {
           "signal": "GitHub 신규 '반도체·EDA' 53건 (28일) · 최상위 hevangel/computer_architecture_a_quantitative_approach",
@@ -703,7 +703,7 @@
       ]
     ],
     "report": "research/investment-desk/reports/worldview_latest.md",
-    "generated": "2026-11-29T22:49:25+0900"
+    "generated": "2026-11-29T22:53:34+0900"
   },
   "radars": [
     {
