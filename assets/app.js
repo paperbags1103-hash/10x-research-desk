@@ -161,7 +161,7 @@
       '<div class="grid g-3">' + cards + "</div>" +
       '<div class="grid g-2" style="margin-top:14px">' +
       '<div class="card">' + flow + "</div>" +
-      callout("운영 규칙", R.rule + "<br><br>" + R.output, "quiet") +
+      callout("운영 규칙", R.rule + "\n\n" + R.output, "quiet") +
       "</div></section>";
   }
 
@@ -238,10 +238,12 @@
       "</div></article>";
   }
 
+  var SIG = { ignition: "점화", normal: "정상", drought: "가뭄", unknown: "미확인" };
+
   function industryCard(ind) {
     var rows = (ind.members || []).map(function (m) {
       return ["<b>" + esc(m.ticker) + "</b>", num(m.ratio), num(m.prev), num(m.base) + " (" + esc(m.baseFy === null || m.baseFy === undefined ? "—" : m.baseFy) + ")",
-        pct(m.assetGrowth), m.signal];
+        pct(m.assetGrowth), SIG[m.signal] || m.signal];
     });
     var c = ind.counts || {};
     return '<div class="card" style="margin-bottom:14px">' +
@@ -361,6 +363,12 @@
       '<div class="tk-rows">' + rows + "</div></div>";
   }
 
+  function boardAside(C) {
+    var n = { A: 0, B: 0, C: 0, X: 0 };
+    (C.board || []).forEach(function (b) { if (n[b.grade] !== undefined) n[b.grade] += 1; });
+    return (C.board || []).length + "종 · A " + n.A + " · B " + n.B + " · C " + n.C + (n.X ? " · X " + n.X : "");
+  }
+
   function viewConviction() {
     var C = D.conviction;
     var grades = (C.grades || []).map(function (g) {
@@ -381,7 +389,7 @@
       '<section class="sec">' + secHead("00", "Action Ticket", "11/30 월요일") + ticket(C.ticket) + "</section>" +
       '<section class="sec">' + secHead("01", "등급 규칙", "A/B/C/X") +
       '<div class="grid g-4">' + grades + "</div></section>" +
-      '<section class="sec">' + secHead("02", "확신 원장", "8종 · A 0 · B 3 · C 5") +
+      '<section class="sec">' + secHead("02", "확신 원장", boardAside(C)) +
       '<div class="stack">' + board + "</div>" +
       callout("보드에 올리지 않은 것", "<b>" + (C.excluded || []).join(" · ") + "</b><br>" + rich(C.excludedNote || ""), "quiet") +
       "</section>" +
