@@ -1062,3 +1062,13 @@ details.research[open] summary::before { content: "−"; }
 .src-mini { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px; }
 .src-mini li { font-family: var(--mono); font-size: 9.5px; letter-spacing: .02em; color: var(--ink-3); border: 1px solid var(--line); border-radius: 4px; padding: 2px 5px; }
 .w-card .foot { font-size: 11px; line-height: 1.6; color: var(--ink-4); }
+
+/* 보드 헤더 3줄 */
+.ct-band { border-color: rgba(245, 181, 68, 0.35); }
+.ct-line { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); margin-top: 6px; }
+.ct-line:first-of-type { border-top: 0; }
+.ct-k { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--ink-3); padding-top: 3px; }
+.ct-line.hot .ct-k { color: var(--lime); }
+.ct-v { font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
+.pass-note { margin: 12px 0 0; font-size: 11.5px; color: var(--ink-3); border-left: 2px solid var(--line-strong); padding-left: 10px; }
+@media (max-width: 640px) { .ct-line { grid-template-columns: 1fr; gap: 3px; } }

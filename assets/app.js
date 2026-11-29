@@ -194,7 +194,10 @@
       '<section class="sec">' + stats(T.stats) + "</section>" +
       callout("L0 규칙", T.changeRule, "quiet") +
       '<section class="sec">' + secHead("01", "5대 테제", "물리적 제약 → 병목 → 수혜") +
-      '<div class="stack">' + theses + "</div></section>" +
+      '<div class="stack">' + theses + "</div>" +
+      ((T.parked || []).length ? '<div class="card" style="margin-top:14px"><span class="mono tiny muted">보류 테제 풀 — 테제가 아니라 관측 항목</span>' +
+        table(["#", "보류 사유", "상태"], (T.parked || []).map(function (x) { return [x.n + " · " + x.title, x.reason, x.status]; }), ["l", "l", "l"]) + "</div>" : "") +
+      "</section>" +
       readingSection(T.reading) +
       '<section class="sec">' + secHead("03", L.title || "유동성·신용", esc(L.asOf || "")) +
       '<div class="card">' +
@@ -291,7 +294,7 @@
       '<section class="sec">' + stats(R.stats) + "</section>" +
       '<section class="sec">' + secHead("01", "6개 레이더의 상태", "정직한 가동률") +
       '<div class="grid g-3">' + radarCards + "</div></section>" +
-      '<section class="sec">' + secHead("02", "자본주기 발견", "SEC XBRL 실측") +
+      '<section class="sec">' + secHead("02", "자본주기 발견", "SEC XBRL · 후행 3~12개월") +
       '<div class="grid g-2">' + hl + "</div></section>" +
       '<section class="sec">' + secHead("03", "산업별 실측", "6 산업 · 27 종목") + inds + "</section>" +
       '<section class="sec">' + secHead("04", "SEC 공시 감시", "EDGAR · " + esc(R.filings.asOf)) + filingsTable(R.filings) + "</section>" +
@@ -311,6 +314,18 @@
       return [b.claim, b.refute, b.ok === true ? "숫자 반증" : "미반증"];
     });
     return table(["Bear", "숫자 반증", "판정"], rows, ["l", "l", "l"]);
+  }
+
+  function contradictionBand(ct) {
+    if (!ct) return "";
+    var rows = (ct.lines || []).map(function (l, i) {
+      return '<div class="ct-line' + (i === 0 ? " hot" : "") + '"><span class="ct-k">' + esc(l.k) + "</span>" +
+        '<div class="ct-v">' + rich(l.v) + "</div></div>";
+    }).join("");
+    return '<section class="sec"><div class="card ticket ct-band">' +
+      '<span class="mono tiny muted">' + esc(ct.label || "") + "</span>" + rows +
+      (ct.note ? '<p class="tiny muted" style="margin:10px 0 0">' + rich(ct.note) + "</p>" : "") +
+      "</div></section>";
   }
 
   function convictionCard(c) {
@@ -384,6 +399,7 @@
       '<p class="eyebrow">' + esc(C.eyebrow) + " · " + esc(C.asOf) + "</p>" +
       '<h1 class="display">' + C.headline + "</h1>" +
       '<p class="lede">' + rich(C.lede) + "</p>" +
+      contradictionBand(C.contradiction) +
       '<section class="sec">' + stats(C.stats) +
       '<p class="mono tiny muted" style="margin:10px 0 0">' + esc(C.rule) + "</p></section>" +
       '<section class="sec">' + secHead("00", "Action Ticket", "11/30 월요일") + ticket(C.ticket) + "</section>" +
@@ -391,6 +407,11 @@
       '<div class="grid g-4">' + grades + "</div></section>" +
       '<section class="sec">' + secHead("02", "확신 원장", boardAside(C)) +
       '<div class="stack">' + board + "</div>" +
+      ((C.watchPool || []).length ? '<div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between;align-items:baseline;margin-bottom:8px;flex-wrap:wrap"><b style="font-size:15px">관찰 풀</b>' +
+        '<span class="mono tiny muted">보드에서 내려온 것 — 삭제하지 않는다</span></div>' +
+        table(["자산", "등급", "왜 내려왔나", "다시 올라오는 조건"],
+          (C.watchPool || []).map(function (w) { return [w.name + " · " + w.ticker, w.grade, w.why, w.return]; }),
+          ["l", "l", "l", "l"]) + "</div>" : "") +
       callout("보드에 올리지 않은 것", "<b>" + (C.excluded || []).join(" · ") + "</b><br>" + rich(C.excludedNote || ""), "quiet") +
       "</section>" +
       '<section class="sec">' + secHead("03", "리스크 규칙", "Sizing · Exit") +
@@ -497,6 +518,7 @@
       '<ul class="clean sig" style="margin-top:10px">' + sig + "</ul>" +
       "</div>" +
       '<div class="card" style="margin-top:14px">' + qs +
+      (t.passNote ? '<p class="pass-note">' + rich(t.passNote) + "</p>" : "") +
       '<details class="more" style="margin-top:14px"><summary>' + esc(t.reveal.label) + "</summary>" +
       '<div style="margin-top:10px">' + reveal + "</div>" +
       '<p class="tiny muted" style="margin:10px 0 0">' + rich(t.answerRule) + "</p></details>" +

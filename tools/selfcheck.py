@@ -157,8 +157,12 @@ def check_thesis(t: dict) -> None:
     if not t:
         return
     theses = t.get("theses") or []
-    if not (3 <= len(theses) <= 5):
-        errors.append(f"thesis.theses: {len(theses)}개 — 3~5개여야 함(최대 5)")
+    if len(theses) > 3:
+        errors.append(f"thesis.theses: {len(theses)}개 — 최대 3개(가지치기 규율). 넘으면 가장 약한 1개를 보류 풀로")
+    if len(theses) < 2:
+        errors.append(f"thesis.theses: {len(theses)}개 — 최소 2개 필요")
+    if not t.get("parked"):
+        warnings.append("thesis.parked: 보류 테제 풀 없음")
     seen = set()
     for th in theses:
         n = th.get("n") or "?"
@@ -270,6 +274,8 @@ def check_radar(r: dict) -> None:
     md = r.get("method") or {}
     if not md.get("rows"):
         errors.append("radar.method.rows 누락")
+    elif not any("후행" in str(row[0]) + str(row[1]) for row in md["rows"]):
+        errors.append("radar.method: XBRL 후행성(3~12개월) 교차 규칙 행이 필요")
 
 
 def check_conviction(c: dict) -> None:
@@ -286,8 +292,12 @@ def check_conviction(c: dict) -> None:
             errors.append(f"conviction.grades[{g.get('grade')}].count 숫자 아님")
 
     board = c.get("board") or []
-    if len(board) < 5:
-        errors.append(f"conviction.board: {len(board)}개 — 최소 5개 필요")
+    if len(board) > 3:
+        errors.append(f"conviction.board: {len(board)}개 — 실전 후보 최대 3개. 넘으면 가장 약한 1개를 관찰 풀로")
+    if len(board) < 2:
+        errors.append(f"conviction.board: {len(board)}개 — 최소 2개 필요")
+    if len(c.get("watchPool") or []) < 3:
+        errors.append("conviction.watchPool: 관찰 풀 3종 이상 필요(내려온 후보는 삭제하지 않는다)")
     seen = set()
     counted = {"A": 0, "B": 0, "C": 0, "X": 0}
     for item in board:
@@ -360,6 +370,13 @@ def check_conviction(c: dict) -> None:
         if isinstance(g.get("count"), int) and g["grade"] in counted and g["count"] != counted[g["grade"]]:
             errors.append(f"conviction.grades[{g['grade']}].count {g['count']} ≠ 보드 실제 {counted[g['grade']]}")
 
+    ct = c.get("contradiction") or {}
+    if len(ct.get("lines") or []) != 3:
+        errors.append("conviction.contradiction.lines: 결정적 모순 / Red Team / 무효화 3줄 필요")
+    for l in ct.get("lines") or []:
+        if not l.get("k") or not l.get("v"):
+            errors.append("conviction.contradiction.lines: k/v 누락")
+
     ticket = c.get("ticket") or {}
     for k in ("label", "question", "verdict", "items"):
         if not ticket.get(k):
@@ -426,8 +443,10 @@ def check_training(t: dict) -> None:
             errors.append(f"training.today: '{k}' 누락")
     if len(today.get("signal") or []) < 2:
         errors.append("training.today.signal: 2줄 이상 필요")
-    if len(today.get("questions") or []) != 3:
-        errors.append("training.today.questions: 질문 3개여야 함(더 많으면 읽지 않는다)")
+    if len(today.get("questions") or []) != 1:
+        errors.append("training.today.questions: 질문은 1개여야 함(경량화)")
+    if not today.get("passNote"):
+        errors.append("training.today.passNote: 무응답 허용 문구 필요")
     for q in today.get("questions") or []:
         if not q.get("q") or not q.get("hint"):
             errors.append(f"training.today.questions[{q.get('n')}]: q/hint 누락")
