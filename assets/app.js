@@ -193,7 +193,7 @@
       '<p class="lede">' + rich(T.lede) + "</p>" +
       '<section class="sec">' + stats(T.stats) + "</section>" +
       callout("L0 규칙", T.changeRule, "quiet") +
-      '<section class="sec">' + secHead("01", "5대 테제", "물리적 제약 → 병목 → 수혜") +
+      '<section class="sec">' + secHead("01", (T.theses || []).length + "대 테제", "물리적 제약 → 병목 → 수혜") +
       '<div class="stack">' + theses + "</div>" +
       ((T.parked || []).length ? '<div class="card" style="margin-top:14px"><span class="mono tiny muted">보류 테제 풀 — 테제가 아니라 관측 항목</span>' +
         table(["#", "보류 사유", "상태"], (T.parked || []).map(function (x) { return [x.n + " · " + x.title, x.reason, x.status]; }), ["l", "l", "l"]) + "</div>" : "") +
