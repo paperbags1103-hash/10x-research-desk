@@ -316,6 +316,22 @@
     return table(["Bear", "숫자 반증", "판정"], rows, ["l", "l", "l"]);
   }
 
+  /* 악마의 변호인 — 숏 쪽 최선의 논리 3개와 1차 데이터 반증. 접힘 기본. */
+  function redTeam(rt) {
+    if (!rt || !(rt.lines || []).length) return "";
+    var tone = { "통과": "active", "부분": "wait", "미반증": "drop" };
+    var rows = rt.lines.map(function (l) {
+      return ["<b>" + esc(l.n + ". " + (l.kind || "")) + "</b><br><span class=\"tiny muted\">" + rich(l.short || "") + "</span>",
+        rich(l.trade || "—"), rich(l.refute || "—"),
+        '<span class="pill ' + (tone[l.status] || "") + ' dot">' + esc(l.status || "—") + "</span>"];
+    });
+    return '<details class="more rt"><summary>Red Team — 악마의 변호인 · ' + esc(rt.verdict || "") + "</summary>" +
+      '<p class="tiny muted" style="margin:10px 0 0">' + rich(rt.gate || "") + "</p>" +
+      table(["숏 논리", "숏의 거래", "1차 데이터 반증", "판정"], rows, ["l", "l", "l", "l"]) +
+      (rt.nextCheck ? '<p class="tiny muted" style="margin:8px 0 0">다음 반증 — ' + rich(rt.nextCheck) + "</p>" : "") +
+      "</details>";
+  }
+
   function contradictionBand(ct) {
     if (!ct) return "";
     var rows = (ct.lines || []).map(function (l, i) {
@@ -355,6 +371,7 @@
       '<div class="cv-block"><h5>④ T+18개월</h5><p>' + rich(c.cells.t18) + "</p><h5 style=\"margin-top:10px\">⑤ 10년 도달점</h5><p>" + rich(c.cells.decade) + "</p></div>" +
       "</div>" +
       '<div class="res"><h5>⑥ Red Team 3개 — 숫자 반증</h5>' + bearTable(c.cells.bear) + "</div>" +
+      redTeam(c.red_team) +
       '<div class="res"><h5>선행증거 (날짜·수치 없으면 빈칸)</h5>' +
       table(["지표", "최근값", "날짜", "상태"], ev, ["l", "l", "l", "l"],
         "관측 " + (c.evidence || []).filter(function (x) { return x.state === "관측"; }).length + " / 3") + "</div>" +
@@ -441,6 +458,36 @@
       '<ul class="round-next"><li>결과: ' + rich(e.result) + "</li></ul></article>";
   }
 
+  function portfolioBlock(P) {
+    if (!P) return "";
+    var slots = P.slots || {};
+    var buf = P.buffer || {};
+    var rows = (P.scenarios || []).map(function (r) {
+      return [r.invested, r.loss, r.cash, r.buffer];
+    });
+    var kpi = '<div class="grid g-3" style="margin-top:14px">' +
+      '<div class="card" style="padding:14px"><span class="mono tiny muted">실전 투입 비중</span>' +
+      '<div style="font-size:26px;font-weight:800;letter-spacing:-0.02em;margin-top:4px">' + num(P.investedPct, 1) + "%</div></div>" +
+      '<div class="card" style="padding:14px"><span class="mono tiny muted">현금 비중</span>' +
+      '<div style="font-size:26px;font-weight:800;letter-spacing:-0.02em;margin-top:4px">' + num(P.cashPct, 1) + "%</div></div>" +
+      '<div class="card" style="padding:14px"><span class="mono tiny muted">집중 슬롯</span>' +
+      '<div style="font-size:26px;font-weight:800;letter-spacing:-0.02em;margin-top:4px">' + esc((slots.used || 0) + " / " + (slots.max || 3)) + "</div></div></div>";
+
+    return '<div class="card">' +
+      '<div class="row" style="justify-content:space-between;align-items:baseline;flex-wrap:wrap">' +
+      '<b style="font-size:15px">' + esc(P.label) + "</b>" +
+      '<span class="mono tiny muted">' + esc(P.asOf) + "</span></div>" +
+      '<p class="tiny muted" style="margin:8px 0 0;line-height:1.7">' + rich(P.note) + "</p>" +
+      kpi +
+      (slots.rule ? '<p class="tiny muted" style="margin:12px 0 0;line-height:1.7">' + rich(slots.rule) + "</p>" : "") +
+      '<div style="margin-top:14px">' + table(["투입 비중", "-50% 시 계좌 손실", "남은 현금 비중", "생존 버퍼(현금/주식)"], rows, ["l", "r", "r", "r"], buf.note) + "</div>" +
+      '<p class="tiny muted" style="margin:10px 0 0;line-height:1.7">' +
+      ((P.positions || []).length ? "보유 " + P.positions.length + "종목" : "보유 0종목 — 첫 체결이 들어오는 날 표가 채워진다(체결 기록 원본은 로컬 `portfolio.md`).") +
+      "</p>" +
+      (P.rules ? '<div style="margin-top:12px">' + list(P.rules, true) + "</div>" : "") +
+      "</div>";
+  }
+
   function viewJournal() {
     var J = D.journal;
     var B = J.backfill || {};
@@ -475,9 +522,11 @@
       '<section class="sec">' + secHead("04", M.label, "total " + (M.total || "")) +
       table(["항목", "점수", "근거"], (M.rows || []).map(function (r) { return [r.item, r.score + " / " + r.max, r.note]; }), ["l", "r", "l"], M.target) +
       callout("이번 달의 정직한 자기 지적", list(M.critique, true), "quiet") + "</section>" +
-      '<section class="sec">' + secHead("05", "만기·검토 달력", "Chronological") +
+      '<section class="sec">' + secHead("05", (J.portfolio || {}).label || "실전 계좌 원장", "집행 0건 · 현금 100%") +
+      portfolioBlock(J.portfolio) + "</section>" +
+      '<section class="sec">' + secHead("06", "만기·검토 달력", "Chronological") +
       '<div class="tl">' + cal + "</div></section>" +
-      '<section class="sec">' + secHead("06", L.label, "기록 보존") +
+      '<section class="sec">' + secHead("07", L.label, "기록 보존") +
       '<p class="tiny muted" style="margin:0 0 12px;line-height:1.7">' + rich(L.note) + "</p>" +
       table(["ID", "제시일", "자산", "구분", "진입가", "상태", "핵심 가설"], ledgerRows, ["l", "l", "l", "l", "r", "l", "l"]) +
       "</section></div>";
