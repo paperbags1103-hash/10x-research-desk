@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>10X Research Desk — 5Y Multi-Bagger</title>
-<meta name="description" content="A private, editorial investment research desk. Three structural lenses (supply bottleneck · standard monopoly · paradigm), a conviction board, a beaten-down radar, deep-dive memos and a self-scoring playbook.">
+<title>10X Research Desk — Thesis</title>
+<meta name="description" content="A private research desk built on physical signals: 5 theses (L0), 6 radars (L1), graded conviction A/B/C/X with six cells (L2), a decision journal that scores process (L3), and a daily training card (L4).">
 <meta name="theme-color" content="#0A0B0D">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
-<meta property="og:title" content="10X Research Desk">
-<meta property="og:description" content="Conviction · Radar · Deep-Dive · Frontier Lab · Ledger. A research system built to catch the next Palantir, Bitcoin or SanDisk.">
+<meta property="og:title" content="10X Research Desk — Insight System">
+<meta property="og:description" content="Thesis · Radar · Conviction · Journal · Training. Price is the last thing we look at.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261129k">
+<link rel="stylesheet" href="assets/style.css?v=20261129m">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0B0D'/%3E%3Cpath d='M8 22V10h4.2v8.2H20V10h4v12h-4v-2.4h-3.6V22z' fill='%23C8FF00'/%3E%3C/svg%3E">
 <script>
   // Runtime error collector — used for post-deploy verification.
@@ -33,23 +33,20 @@
 <div class="aurora" aria-hidden="true"></div>
 
 <header class="site-head">
-  <a class="brand" href="#overview" aria-label="10X Research Desk — Overview">
+  <a class="brand" href="#thesis" aria-label="10X Research Desk — Thesis">
     <span class="brand-mark" aria-hidden="true">10X</span>
     <span class="brand-text">
       <b>Research Desk</b>
-      <small>5Y Multi-Bagger</small>
+      <small>Insight System · L0–L4</small>
     </span>
   </a>
 
   <nav class="topnav" aria-label="Sections">
-    <a href="#overview" data-nav="overview">Overview</a>
+    <a href="#thesis" data-nav="thesis">Thesis</a>
+    <a href="#radar" data-nav="radar">Radar</a>
     <a href="#conviction" data-nav="conviction">Conviction</a>
-    <a href="#rally" data-nav="rally">Rally</a>
-    <a href="#screener" data-nav="screener">Radar</a>
-    <a href="#deepdive" data-nav="deepdive">Deep-Dive</a>
-    <a href="#frontier" data-nav="frontier">Frontier Lab</a>
-    <a href="#ledger" data-nav="ledger">Ledger</a>
-    <a href="#system" data-nav="system">Playbook</a>
+    <a href="#journal" data-nav="journal">Journal</a>
+    <a href="#training" data-nav="training">Training</a>
   </nav>
 
   <div class="head-meta">
@@ -66,45 +63,33 @@
 </main>
 
 <nav class="tabbar" aria-label="Sections">
-  <a href="#overview" data-nav="overview">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z"/></svg>
-    <span>Briefing</span>
+  <a href="#thesis" data-nav="thesis">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M3 12.5 12 17l9-4.5"/></svg>
+    <span>Thesis</span>
+  </a>
+  <a href="#radar" data-nav="radar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 12 18 6"/></svg>
+    <span>Radar</span>
   </a>
   <a href="#conviction" data-nav="conviction">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v6c0 4.4 3.2 7.4 8 8 4.8-.6 8-3.6 8-8V7l-8-4Z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
     <span>Conviction</span>
   </a>
-  <a href="#rally" data-nav="rally">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></svg>
-    <span>Rally</span>
+  <a href="#journal" data-nav="journal">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5V4Z"/><path d="M8 11h8M8 15h6"/></svg>
+    <span>Journal</span>
   </a>
-  <a href="#screener" data-nav="screener">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8.2V20l-4 1.5v-8.3L3 5Z"/></svg>
-    <span>Radar</span>
-  </a>
-  <a href="#deepdive" data-nav="deepdive">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5V3Zm8 1.5V9h4.5"/><path d="M8 13h8M8 17h6"/></svg>
-    <span>Memo</span>
-  </a>
-  <a href="#frontier" data-nav="frontier">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5M10.5 3v5.4L6.8 16.5A3 3 0 0 0 9.5 21h5a3 3 0 0 0 2.7-4.5L13.5 8.4V3"/><path d="M7.9 14.5h8.2"/></svg>
-    <span>Frontier</span>
-  </a>
-  <a href="#ledger" data-nav="ledger">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>
-    <span>Ledger</span>
-  </a>
-  <a href="#system" data-nav="system">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
-    <span>Playbook</span>
+  <a href="#training" data-nav="training">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>
+    <span>Training</span>
   </a>
 </nav>
 
 <footer class="site-foot">
   <p><b>10X Research Desk</b> — 개인 리서치 노트. 공개 정보(공시·실적·시세) 기반이며 투자 권유나 자문이 아니다. 모든 배분은 비중(%)과 기준지수로만 표기한다.</p>
-  <p class="foot-mono">Not investment advice · Data as of the memo date · <span id="foot-version">—</span></p>
+  <p class="foot-mono">Not investment advice · Price is the last thing we look at · <span id="foot-version">—</span></p>
 </footer>
 
-<script src="assets/app.js?v=20261129k"></script>
+<script src="assets/app.js?v=20261129m"></script>
 </body>
 </html>

@@ -1,0 +1,1498 @@
+{
+  "asOf": "2026-11-29 22:21 KST",
+  "eyebrow": "L1 · 원천 · Radar",
+  "headline": "가격이 아니라<br><em>물리</em>에서 시작한다",
+  "lede": "6개 레이더 중 지금 숫자로 돌아가는 것은 ①자본주기 하나다. **SEC XBRL 실측 27종목**의 CAPEX/D&A와 총자산을 매일 갱신하고, 나머지 레이더는 수동·예정 상태를 정직하게 표시한다. 숫자가 없는 레이더를 있는 것처럼 보이게 하지 않는다.",
+  "stats": [
+    {
+      "k": "산업",
+      "v": "6개",
+      "n": "자본주기 실측",
+      "tone": "hot"
+    },
+    {
+      "k": "종목",
+      "v": "27",
+      "n": "미국 10-K/20-F · 한국 2종 미수집",
+      "tone": ""
+    },
+    {
+      "k": "점화 / 가뭄",
+      "v": "10 / 2",
+      "n": "CAPEX/D&A >1.5 / <0.9",
+      "tone": ""
+    },
+    {
+      "k": "신규 공시",
+      "v": "0건",
+      "n": "EDGAR 2026-11-29 21:59",
+      "tone": "green"
+    }
+  ],
+  "radars": [
+    {
+      "n": "①",
+      "name": "자본주기",
+      "question": "이 산업에 자본이 들어오나, 나가나?",
+      "status": "live",
+      "statusLabel": "v0.1 실측",
+      "tone": "active",
+      "note": "SEC XBRL CAPEX/D&A. 한국 DART·유상증자·CB는 Phase 1."
+    },
+    {
+      "n": "②",
+      "name": "병목",
+      "question": "어느 노드에서 공급이 막히나?",
+      "status": "manual",
+      "statusLabel": "Phase 2 · 수동",
+      "tone": "wait",
+      "note": "계약가·리드타임·재고일수. 지금은 보도·실적 콜로 손으로 센다."
+    },
+    {
+      "n": "③",
+      "name": "기술 임계",
+      "question": "실험실 → 양산 임계점은 언제인가?",
+      "status": "planned",
+      "statusLabel": "Phase 4 · 예정",
+      "tone": "",
+      "note": "arXiv·특허·임상·조달. 프론티어 랩을 흡수한다."
+    },
+    {
+      "n": "④",
+      "name": "제도·자본흐름",
+      "question": "법·규제가 어디로 강제로 흐르나?",
+      "status": "partial",
+      "statusLabel": "부분 가동",
+      "tone": "wait",
+      "note": "SEC 8-K/Form 4/424B4 감시. 규제 캘린더·13F·DART는 미구현."
+    },
+    {
+      "n": "⑤",
+      "name": "현장",
+      "question": "밖에서 보면 어떤가?",
+      "status": "human",
+      "statusLabel": "사람 수행",
+      "tone": "",
+      "note": "5접점 스캔은 자동화하지 않는다. 시스템은 질문만 던진다."
+    },
+    {
+      "n": "⑥",
+      "name": "가격 내재 기대",
+      "question": "가격은 무엇을 요구하나?",
+      "status": "manual",
+      "statusLabel": "Phase 2 · 수동",
+      "tone": "wait",
+      "note": "PIE 역산을 손으로 한다. 단일 숫자 금지, 범위로만."
+    }
+  ],
+  "highlights": [
+    {
+      "ticker": "MU",
+      "tone": "hot",
+      "title": "메모리 가뭄의 끝 — 역사상 최대 증설",
+      "body": "2023년 0.99(감가상각보다 적게 투자)가 2024~25 메모리 급등을 만들었다. 지금 3.23은 그 반대 국면이다. 총자산 증가율 +136.6%는 원문 10-K 대조 대상 1호.",
+      "ratio": 3.23,
+      "prev": 1.9,
+      "base": 0.99,
+      "baseFy": 2023,
+      "latestFy": 2026,
+      "assetGrowth": 136.6,
+      "series": {
+        "2018": 1.87,
+        "2019": 1.8,
+        "2020": 1.46,
+        "2021": 1.61,
+        "2022": 1.7,
+        "2023": 0.99,
+        "2024": 1.08,
+        "2025": 1.9,
+        "2026": 3.23
+      }
+    },
+    {
+      "ticker": "ALB",
+      "tone": "wait",
+      "title": "다음 리튬 가뭄의 씨앗",
+      "body": "2023년 5.00(붐 정점) → 2025년 0.90. 투자가 멈춘 산업은 2~3년 뒤 공급 가뭄이 된다. 단, 수요(EV·ESS)가 살아 있어야 렌즈 1이다.",
+      "ratio": 0.9,
+      "prev": 2.86,
+      "base": 4.19,
+      "baseFy": 2022,
+      "latestFy": 2025,
+      "assetGrowth": -1.4,
+      "series": {
+        "2017": 1.61,
+        "2018": 3.49,
+        "2019": 3.99,
+        "2020": 3.67,
+        "2021": 3.75,
+        "2022": 4.19,
+        "2023": 5.0,
+        "2024": 2.86,
+        "2025": 0.9
+      }
+    },
+    {
+      "ticker": "WDC",
+      "tone": "green",
+      "title": "과거의 가뭄이 지금의 가격을 만든다",
+      "body": "2015~20년 내내 0.41~0.55로 감가상각의 절반만 재투자 → HDD/NAND 공급 기반이 녹슬었다. 지금 1.11로 반등.",
+      "ratio": 1.11,
+      "prev": 0.91,
+      "base": 0.86,
+      "baseFy": 2023,
+      "latestFy": 2026,
+      "assetGrowth": -1.0,
+      "series": {
+        "2016": 0.51,
+        "2017": 0.41,
+        "2018": 0.48,
+        "2020": 0.41,
+        "2021": 0.95,
+        "2022": 1.21,
+        "2023": 0.86,
+        "2024": 0.91,
+        "2026": 1.11
+      }
+    },
+    {
+      "ticker": "STX",
+      "tone": "wait",
+      "title": "HDD 증설 재개",
+      "body": "0.96(2023) → 2.06(FY26). 니어라인 수요가 실제라면 리드타임·계약가가 먼저 움직인다 — 아직 미확인.",
+      "ratio": 2.06,
+      "prev": 1.06,
+      "base": 0.96,
+      "baseFy": 2023,
+      "latestFy": 2026,
+      "assetGrowth": 24.3,
+      "series": {
+        "2016": 0.72,
+        "2017": 0.61,
+        "2018": 1.11,
+        "2020": 1.54,
+        "2021": 1.25,
+        "2022": 0.84,
+        "2023": 0.96,
+        "2024": 1.06,
+        "2026": 2.06
+      }
+    },
+    {
+      "ticker": "AMAT",
+      "tone": "hot",
+      "title": "장비 발주 점화의 최전선",
+      "body": "5.20은 27종목 중 최고. 장비사 매출은 팹 증설의 6~12개월 선행이다.",
+      "ratio": 5.2,
+      "prev": 3.04,
+      "base": 1.77,
+      "baseFy": 2022,
+      "latestFy": 2025,
+      "assetGrowth": 5.5,
+      "series": {
+        "2017": 0.85,
+        "2018": 1.36,
+        "2019": 1.21,
+        "2020": 1.12,
+        "2021": 1.7,
+        "2022": 1.77,
+        "2023": 2.15,
+        "2024": 3.04,
+        "2025": 5.2
+      }
+    },
+    {
+      "ticker": "ACLS",
+      "tone": "drop",
+      "title": "같은 산업 안의 반대 신호",
+      "body": "0.64 — 감가상각의 3분의 2만 재투자. 반도체 장비 전체를 한 방향으로 묶으면 틀린다.",
+      "ratio": 0.64,
+      "prev": 0.77,
+      "base": 0.92,
+      "baseFy": 2022,
+      "latestFy": 2025,
+      "assetGrowth": 0.9,
+      "series": {
+        "2017": 1.46,
+        "2018": 0.82,
+        "2019": 1.52,
+        "2020": 0.75,
+        "2021": 0.81,
+        "2022": 0.92,
+        "2023": 1.58,
+        "2024": 0.77,
+        "2025": 0.64
+      }
+    }
+  ],
+  "industries": [
+    {
+      "key": "memory",
+      "name": "메모리",
+      "question": "AI 메모리 수요가 공급 가뭄을 끝냈고, 지금은 증설이 시작됐다",
+      "median": 1.62,
+      "counts": {
+        "drought": 0,
+        "normal": 2,
+        "ignition": 2,
+        "unknown": 0
+      },
+      "members": [
+        {
+          "ticker": "MU",
+          "ratio": 3.23,
+          "prev": 1.9,
+          "base": 0.99,
+          "baseFy": 2023,
+          "latestFy": 2026,
+          "signal": "ignition",
+          "note": "설비투자가 감가상각을 크게 앞선다 → 증설 진행",
+          "assetGrowth": 136.6,
+          "series": {
+            "2018": 1.87,
+            "2019": 1.8,
+            "2020": 1.46,
+            "2021": 1.61,
+            "2022": 1.7,
+            "2023": 0.99,
+            "2024": 1.08,
+            "2025": 1.9,
+            "2026": 3.23
+          }
+        },
+        {
+          "ticker": "STX",
+          "ratio": 2.06,
+          "prev": 1.06,
+          "base": 0.96,
+          "baseFy": 2023,
+          "latestFy": 2026,
+          "signal": "ignition",
+          "note": "설비투자가 감가상각을 크게 앞선다 → 증설 진행",
+          "assetGrowth": 24.3,
+          "series": {
+            "2016": 0.72,
+            "2017": 0.61,
+            "2018": 1.11,
+            "2020": 1.54,
+            "2021": 1.25,
+            "2022": 0.84,
+            "2023": 0.96,
+            "2024": 1.06,
+            "2026": 2.06
+          }
+        },
+        {
+          "ticker": "SNDK",
+          "ratio": 1.19,
+          "prev": 1.25,
+          "base": 0.74,
+          "baseFy": 2023,
+          "latestFy": 2026,
+          "signal": "normal",
+          "note": "",
+          "assetGrowth": 73.3,
+          "series": {
+            "2022": 0.49,
+            "2023": 0.74,
+            "2024": 1.25,
+            "2026": 1.19
+          }
+        },
+        {
+          "ticker": "WDC",
+          "ratio": 1.11,
+          "prev": 0.91,
+          "base": 0.86,
+          "baseFy": 2023,
+          "latestFy": 2026,
+          "signal": "normal",
+          "note": "",
+          "assetGrowth": -1.0,
+          "series": {
+            "2016": 0.51,
+            "2017": 0.41,
+            "2018": 0.48,
+            "2020": 0.41,
+            "2021": 0.95,
+            "2022": 1.21,
+            "2023": 0.86,
+            "2024": 0.91,
+            "2026": 1.11
+          }
+        }
+      ]
+    },
+    {
+      "key": "semicap",
+      "name": "반도체 장비",
+      "question": "장비 발주가 다시 점화 — 2027 캐파의 선행 신호",
+      "median": 1.45,
+      "counts": {
+        "drought": 1,
+        "normal": 3,
+        "ignition": 2,
+        "unknown": 0
+      },
+      "members": [
+        {
+          "ticker": "AMAT",
+          "ratio": 5.2,
+          "prev": 3.04,
+          "base": 1.77,
+          "baseFy": 2022,
+          "latestFy": 2025,
+          "signal": "ignition",
+          "note": "설비투자가 감가상각을 크게 앞선다 → 증설 진행",
+          "assetGrowth": 5.5,
+          "series": {
+            "2017": 0.85,
+            "2018": 1.36,
+            "2019": 1.21,
+            "2020": 1.12,
+            "2021": 1.7,
+            "2022": 1.77,
+            "2023": 2.15,
+            "2024": 3.04,
+            "2025": 5.2
+          }
+        },
+        {
+          "ticker": "LRCX",
+          "ratio": 2.19,
+          "prev": 1.97,
+          "base": 1.46,
+          "baseFy": 2022,
+          "latestFy": 2025,
+          "signal": "ignition",
+          "note": "설비투자가 감가상각을 크게 앞선다 → 증설 진행",
+          "assetGrowth": 10.2,
+          "series": {
+            "2017": 0.84,
+            "2018": 0.98,
+            "2019": 0.76,
+            "2020": 1.14,
+            "2021": 1.64,
+            "2022": 1.46,
+            "2023": 1.1,
+            "2024": 1.97,
+            "2025": 2.19
+          }
+        },
+        {
+          "ticker": "ASML",
+          "ratio": 1.53,
+          "prev": 2.25,
+          "base": 2.2,
+          "baseFy": 2022,
+          "latestFy": 2025,
+          "signal": "normal",
+          "note": "",
+          "assetGrowth": 4.1,
+          "series": {
+            "2017": 0.81,
+            "2018": 1.36,
+            "2019": 1.71,
+            "2020": 1.96,
+            "2021": 1.91,
+            "2022": 2.2,
+            "2023": 2.91,
+            "2024": 2.25,
+            "2025": 1.53
+          }
+        },
+        {
+          "ticker": "ONTO",
+          "ratio": 1.36,
+          "prev": 2.48,
+          "base": 1.96,
+          "baseFy": 2022,
+          "latestFy": 2025,
+          "signal": "normal",
+          "note": "",
+          "assetGrowth": 11.8,
+          "series": {
+            "2017": 0.75,
+            "2018": 1.09,
+            "2019": 1.14,
+            "2020": 0.28,
+            "2021": 0.83,
+            "2022": 1.96,
+            "2023": 1.82,
+            "2024": 2.48,
+            "2025": 1.36
+          }
+        },
+        {
+          "ticker": "KLAC",
+          "ratio": 0.95,
+          "prev": 0.85,
+          "base": 0.82,
+          "baseFy": 2022,
+          "latestFy": 2025,
+          "signal": "normal",
+          "note": "",
+          "assetGrowth": 11.7,
+          "series": {
+            "2017": 1.07,
+            "2018": 0.56,
+            "2019": 0.44,
+            "2020": 0.69,
+            "2021": 0.85,
+            "2022": 0.82,
+            "2023": 0.69,
+            "2024": 0.85,
+            "2025": 0.95
+          }
+        },
+        {
+          "ticker": "ACLS",
+          "ratio": 0.64,
+          "prev": 0.77,
+          "base": 0.92,
+          "baseFy": 2022,
+          "latestFy": 2025,
+          "signal": "drought",
+          "note": "설비투자가 감가상각을 밑돈다 → 공급 축소",
+          "assetGrowth": 0.9,
+          "series": {
+            "2017": 1.46,
+            "2018": 0.82,
+            "2019": 1.52,
+            "2020": 0.75,
+            "2021": 0.81,
+            "2022": 0.92,
+            "2023": 1.58,
+            "2024": 0.77,
+            "2025": 0.64
+          }
+        }
+      ]
+    },
+    {
+      "key": "foundry",
+      "name": "파운드리",
+      "question": "파운드리 증설은 아직 데이터 공백 (TSM·GFS 태그 미수집)",
+      "median": 1.36,
+      "counts": {
+        "drought": 0,
+        "normal": 1,
+        "ignition": 0,
+        "unknown": 2
+      },
+      "members": [
+        {
+          "ticker": "INTC",
+          "ratio": 1.36,
+          "prev": 2.41,
+          "base": 2.23,
+          "baseFy": 2022,
+          "latestFy": 2025,
+          "signal": "normal",
+          "note": "",
+          "assetGrowth": 7.6,
+          "series": {
+            "2017": 66.54,
+            "2018": 75.91,
+            "2019": 81.06,
+            "2020": 1.36,
+            "2021": 1.88,
+            "2022": 2.23,
+            "2023": 3.28,
+            "2024": 2.41,
+            "2025": 1.36
+          }
+        },
+        {
+          "ticker": "TSM",
+          "ratio": null,
+          "prev": null,
+          "base": null,
+          "baseFy": null,
+          "latestFy": null,
+          "signal": "unknown",
+          "note": "",
+          "assetGrowth": 13.0,
+          "series": {}
+        },
+        {
+          "ticker": "GFS",
+          "ratio": null,
+          "prev": null,
+          "base": null,
+          "baseFy": null,
+          "latestFy": null,
+          "signal": "unknown",
+          "note": "",
+          "assetGrowth": 2.0,
+          "series": {}
+        }
+      ]
+    },
+    {
+      "key": "optical",
+      "name": "광모듈",
+      "question": "AI 데이터센터 광모듈 증설이 가장 뜨겁다",
+      "median": 2.8,
+      "counts": {
+        "drought": 0,
+        "normal": 1,
+        "ignition": 3,
+        "unknown": 0
+      },
+      "members": [
+        {
+          "ticker": "AAOI",
+          "ratio": 6.47,
+          "prev": 2.1,
+          "base": 0.14,
+          "baseFy": 2022,
+          "latestFy": 2025,
+          "signal": "ignition",
+          "note": "설비투자가 감가상각을 크게 앞선다 → 증설 진행",
+          "assetGrowth": 113.6,
+          "series": {
+            "2017": 3.29,
+            "2018": 2.42,
+            "2019": 1.2,
+            "2020": 0.64,
+            "2021": 0.31,
+            "2022": 0.14,
+            "2023": 0.44,
+            "2024": 2.1,
+            "2025": 6.47
+          }
+        },
+        {
+          "ticker": "LITE",
+          "ratio": 3.5,
+          "prev": 2.21,
+          "base": 1.12,
+          "baseFy": 2022,
+          "latestFy": 2025,
+          "signal": "ignition",
+          "note": "설비투자가 감가상각을 크게 앞선다 → 증설 진행",
+          "assetGrowth": 73.2,
+          "series": {
+            "2016": 1.73,
+            "2017": 2.55,
+            "2018": 1.61,
+            "2019": 0.76,
+            "2021": 0.93,
+            "2022": 1.12,
+            "2023": 1.21,
+            "2024": 2.21,
+            "2025": 3.5
+          }
+        },
+        {
+          "ticker": "COHR",
+          "ratio": 2.11,
+          "prev": 0.8,
+          "base": 0.64,
+          "baseFy": 2022,
+          "latestFy": 2025,
+          "signal": "ignition",
+          "note": "설비투자가 감가상각을 크게 앞선다 → 증설 진행",
+          "assetGrowth": 22.7,
+          "series": {
+            "2017": 1.9,
+            "2018": 1.48,
+            "2019": 0.62,
+            "2020": 0.54,
+            "2021": 1.1,
+            "2022": 0.64,
+            "2023": 0.62,
+            "2024": 0.8,
+            "2025": 2.11
+          }
+        },
+        {
+          "ticker": "CIEN",
+          "ratio": 1.35,
+          "prev": 1.47,
+          "base": 0.95,
+          "baseFy": 2022,
+          "latestFy": 2025,
+          "signal": "normal",
+          "note": "",
+          "assetGrowth": 4.0,
+          "series": {
+            "2017": 1.23,
+            "2018": 0.8,
+            "2019": 0.71,
+            "2020": 0.88,
+            "2021": 0.83,
+            "2022": 0.95,
+            "2023": 1.15,
+            "2024": 1.47,
+            "2025": 1.35
+          }
+        }
+      ]
+    },
+    {
+      "key": "power_grid",
+      "name": "전력기기·그리드",
+      "question": "전력기기는 가뭄/점화가 갈린다 — 밸류체인 안에서도 온도차",
+      "median": 0.91,
+      "counts": {
+        "drought": 1,
+        "normal": 3,
+        "ignition": 1,
+        "unknown": 0
+      },
+      "members": [
+        {
+          "ticker": "GEV",
+          "ratio": 2.08,
+          "prev": 0.99,
+          "base": 0.66,
+          "baseFy": 2022,
+          "latestFy": 2025,
+          "signal": "ignition",
+          "note": "설비투자가 감가상각을 크게 앞선다 → 증설 진행",
+          "assetGrowth": 22.4,
+          "series": {
+            "2022": 0.66,
+            "2023": 1.03,
+            "2024": 0.99,
+            "2025": 2.08
+          }
+        },
+        {
+          "ticker": "PWR",
+          "ratio": 1.48,
+          "prev": 1.68,
+          "base": 1.47,
+          "baseFy": 2022,
+          "latestFy": 2025,
+          "signal": "normal",
+          "note": "",
+          "assetGrowth": 33.4,
+          "series": {
+            "2017": 1.33,
+            "2018": 1.45,
+            "2019": 1.2,
+            "2020": 1.15,
+            "2021": 1.51,
+            "2022": 1.47,
+            "2023": 1.34,
+            "2024": 1.68,
+            "2025": 1.48
+          }
+        },
+        {
+          "ticker": "ETN",
+          "ratio": 0.91,
+          "prev": 0.88,
+          "base": 0.63,
+          "baseFy": 2022,
+          "latestFy": 2025,
+          "signal": "normal",
+          "note": "",
+          "assetGrowth": 7.5,
+          "series": {
+            "2017": 0.57,
+            "2018": 0.63,
+            "2019": 0.66,
+            "2020": 0.48,
+            "2021": 0.62,
+            "2022": 0.63,
+            "2023": 0.82,
+            "2024": 0.88,
+            "2025": 0.91
+          }
+        },
+        {
+          "ticker": "VRT",
+          "ratio": 0.71,
+          "prev": 0.6,
+          "base": 0.33,
+          "baseFy": 2022,
+          "latestFy": 2025,
+          "signal": "normal",
+          "note": "",
+          "assetGrowth": 33.7,
+          "series": {
+            "2018": 0.3,
+            "2019": 0.23,
+            "2020": 0.22,
+            "2021": 0.32,
+            "2022": 0.33,
+            "2023": 0.47,
+            "2024": 0.6,
+            "2025": 0.71
+          }
+        },
+        {
+          "ticker": "EMR",
+          "ratio": 0.3,
+          "prev": 0.28,
+          "base": 0.35,
+          "baseFy": 2023,
+          "latestFy": 2026,
+          "signal": "drought",
+          "note": "설비투자가 감가상각을 밑돈다 → 공급 축소",
+          "assetGrowth": -0.4,
+          "series": {
+            "2018": 0.81,
+            "2019": 0.72,
+            "2020": 0.63,
+            "2021": 0.6,
+            "2022": 0.51,
+            "2023": 0.35,
+            "2024": 0.25,
+            "2025": 0.28,
+            "2026": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "key": "mining_materials",
+      "name": "광물·소재",
+      "question": "리튬 가뭄(ALB 0.90)과 구리 점화(FCX 2.00)가 동시에",
+      "median": 1.53,
+      "counts": {
+        "drought": 0,
+        "normal": 3,
+        "ignition": 2,
+        "unknown": 0
+      },
+      "members": [
+        {
+          "ticker": "FCX",
+          "ratio": 2.0,
+          "prev": 2.15,
+          "base": 1.72,
+          "baseFy": 2022,
+          "latestFy": 2025,
+          "signal": "ignition",
+          "note": "설비투자가 감가상각을 크게 앞선다 → 증설 진행",
+          "assetGrowth": 6.1,
+          "series": {
+            "2017": 0.82,
+            "2018": 1.12,
+            "2019": 1.88,
+            "2020": 1.28,
+            "2021": 1.06,
+            "2022": 1.72,
+            "2023": 2.33,
+            "2024": 2.15,
+            "2025": 2.0
+          }
+        },
+        {
+          "ticker": "MP",
+          "ratio": 1.93,
+          "prev": 2.39,
+          "base": 17.79,
+          "baseFy": 2022,
+          "latestFy": 2025,
+          "signal": "normal",
+          "note": "",
+          "assetGrowth": 65.6,
+          "series": {
+            "2019": 0.49,
+            "2020": 3.23,
+            "2021": 5.08,
+            "2022": 17.79,
+            "2023": 4.7,
+            "2024": 2.39,
+            "2025": 1.93
+          }
+        },
+        {
+          "ticker": "SCCO",
+          "ratio": 1.53,
+          "prev": 1.21,
+          "base": 1.19,
+          "baseFy": 2022,
+          "latestFy": 2025,
+          "signal": "ignition",
+          "note": "설비투자가 감가상각을 크게 앞선다 → 증설 진행",
+          "assetGrowth": 14.3,
+          "series": {
+            "2017": 1.53,
+            "2018": 1.66,
+            "2019": 0.93,
+            "2020": 0.76,
+            "2021": 1.11,
+            "2022": 1.19,
+            "2023": 1.21,
+            "2024": 1.21,
+            "2025": 1.53
+          }
+        },
+        {
+          "ticker": "NEM",
+          "ratio": 1.2,
+          "prev": 1.32,
+          "base": 0.98,
+          "baseFy": 2022,
+          "latestFy": 2025,
+          "signal": "normal",
+          "note": "",
+          "assetGrowth": 1.4,
+          "series": {
+            "2017": 0.69,
+            "2018": 0.85,
+            "2019": 0.75,
+            "2020": 0.57,
+            "2021": 0.71,
+            "2022": 0.98,
+            "2023": 1.26,
+            "2024": 1.32,
+            "2025": 1.2
+          }
+        },
+        {
+          "ticker": "ALB",
+          "ratio": 0.9,
+          "prev": 2.86,
+          "base": 4.19,
+          "baseFy": 2022,
+          "latestFy": 2025,
+          "signal": "normal",
+          "note": "",
+          "assetGrowth": -1.4,
+          "series": {
+            "2017": 1.61,
+            "2018": 3.49,
+            "2019": 3.99,
+            "2020": 3.67,
+            "2021": 3.75,
+            "2022": 4.19,
+            "2023": 5.0,
+            "2024": 2.86,
+            "2025": 0.9
+          }
+        }
+      ]
+    },
+    {
+      "key": "memory_kr",
+      "name": "메모리(한국)",
+      "question": "SK하이닉스·삼성은 CIK 미수집 — 수동 입력 대상",
+      "median": null,
+      "counts": {
+        "drought": 0,
+        "normal": 0,
+        "ignition": 0,
+        "unknown": 0
+      },
+      "members": []
+    }
+  ],
+  "filings": {
+    "asOf": "2026-11-29 21:59",
+    "tracked": 14,
+    "newTotal": 0,
+    "rows": [
+      {
+        "ticker": "EROC",
+        "name": "ERock, Inc.",
+        "exchange": "NYSE",
+        "newCount": 0,
+        "form4": 0,
+        "filings": [
+          {
+            "form": "10-Q",
+            "filed": "2026-11-12",
+            "title": "10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/2110029/000119312526458698/eroc-20260930.htm",
+            "ageDays": 17,
+            "isNew": false
+          },
+          {
+            "form": "8-K",
+            "filed": "2026-11-12",
+            "title": "2.02 실적·재무상태(어닝스) · 9.01 재무제표·첨부",
+            "url": "https://www.sec.gov/Archives/edgar/data/2110029/000119312526456998/eroc-20261112.htm",
+            "ageDays": 17,
+            "isNew": false
+          },
+          {
+            "form": "4",
+            "filed": "2026-09-04",
+            "title": "4",
+            "url": "https://www.sec.gov/Archives/edgar/data/2110029/000149315226041632/xslF345X06/ownership.xml",
+            "ageDays": 86,
+            "isNew": false
+          },
+          {
+            "form": "424B4",
+            "filed": "2026-06-10",
+            "title": "424B4",
+            "url": "https://www.sec.gov/Archives/edgar/data/2110029/000119312526265898/d12401d424b4.htm",
+            "ageDays": 172,
+            "isNew": false
+          }
+        ],
+        "browse": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2110029&type=&dateb=&owner=include&count=40"
+      },
+      {
+        "ticker": "ALM",
+        "name": "Almonty Industries Inc.",
+        "exchange": "Nasdaq",
+        "newCount": 0,
+        "form4": 0,
+        "filings": [
+          {
+            "form": "6-K",
+            "filed": "2026-11-17",
+            "title": "6-K",
+            "url": "https://www.sec.gov/Archives/edgar/data/1670061/000149315226052705/form6-k.htm",
+            "ageDays": 12,
+            "isNew": false
+          },
+          {
+            "form": "144",
+            "filed": "2026-03-23",
+            "title": "144",
+            "url": "https://www.sec.gov/Archives/edgar/data/1670061/000149315226012214/xsl144X01/primary_doc.xml",
+            "ageDays": 251,
+            "isNew": false
+          }
+        ],
+        "browse": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1670061&type=&dateb=&owner=include&count=40"
+      },
+      {
+        "ticker": "MU",
+        "name": "MICRON TECHNOLOGY INC",
+        "exchange": "Nasdaq",
+        "newCount": 0,
+        "form4": 0,
+        "filings": [
+          {
+            "form": "10-K",
+            "filed": "2026-10-09",
+            "title": "10-K",
+            "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
+            "ageDays": 51,
+            "isNew": false
+          },
+          {
+            "form": "10-Q",
+            "filed": "2026-06-25",
+            "title": "10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000015/mu-20260528.htm",
+            "ageDays": 157,
+            "isNew": false
+          },
+          {
+            "form": "8-K",
+            "filed": "2026-11-05",
+            "title": "FORM 8-K",
+            "url": "https://www.sec.gov/Archives/edgar/data/723125/000110465926123389/tm2629062d1_8k.htm",
+            "ageDays": 24,
+            "isNew": false
+          },
+          {
+            "form": "144",
+            "filed": "2026-11-12",
+            "title": "144",
+            "url": "https://www.sec.gov/Archives/edgar/data/723125/000195004726011002/xsl144X01/primary_doc.xml",
+            "ageDays": 17,
+            "isNew": false
+          }
+        ],
+        "browse": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=723125&type=&dateb=&owner=include&count=40"
+      },
+      {
+        "ticker": "RDDT",
+        "name": "Reddit, Inc.",
+        "exchange": "NYSE",
+        "newCount": 0,
+        "form4": 10,
+        "filings": [
+          {
+            "form": "10-Q",
+            "filed": "2026-10-30",
+            "title": "10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/1713445/000171344526000116/rddt-20260930.htm",
+            "ageDays": 30,
+            "isNew": false
+          },
+          {
+            "form": "8-K",
+            "filed": "2026-10-29",
+            "title": "2.02 실적·재무상태(어닝스) · 9.01 재무제표·첨부",
+            "url": "https://www.sec.gov/Archives/edgar/data/1713445/000171344526000114/rddt-20261029.htm",
+            "ageDays": 31,
+            "isNew": false
+          },
+          {
+            "form": "144",
+            "filed": "2026-11-25",
+            "title": "144",
+            "url": "https://www.sec.gov/Archives/edgar/data/1713445/000195004726011534/xsl144X01/primary_doc.xml",
+            "ageDays": 4,
+            "isNew": false
+          },
+          {
+            "form": "4",
+            "filed": "2026-11-27",
+            "title": "FORM 4",
+            "url": "https://www.sec.gov/Archives/edgar/data/1713445/000171344526000130/xslF345X06/wk-form4_1795820523.xml",
+            "ageDays": 2,
+            "isNew": false
+          }
+        ],
+        "browse": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1713445&type=&dateb=&owner=include&count=40"
+      },
+      {
+        "ticker": "REGN",
+        "name": "REGENERON PHARMACEUTICALS, INC.",
+        "exchange": "Nasdaq",
+        "newCount": 0,
+        "form4": 15,
+        "filings": [
+          {
+            "form": "10-Q",
+            "filed": "2026-10-30",
+            "title": "10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/regn-20260930.htm",
+            "ageDays": 30,
+            "isNew": false
+          },
+          {
+            "form": "8-K",
+            "filed": "2026-10-30",
+            "title": "2.02 실적·재무상태(어닝스) · 9.01 재무제표·첨부",
+            "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000032/regn-20261030.htm",
+            "ageDays": 30,
+            "isNew": false
+          },
+          {
+            "form": "144",
+            "filed": "2026-11-27",
+            "title": "144",
+            "url": "https://www.sec.gov/Archives/edgar/data/872589/000195004726011561/xsl144X01/primary_doc.xml",
+            "ageDays": 2,
+            "isNew": false
+          },
+          {
+            "form": "4",
+            "filed": "2026-11-24",
+            "title": "PRIMARY DOCUMENT",
+            "url": "https://www.sec.gov/Archives/edgar/data/872589/000122669026000004/xslF345X06/edgardoc.xml",
+            "ageDays": 5,
+            "isNew": false
+          }
+        ],
+        "browse": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=872589&type=&dateb=&owner=include&count=40"
+      },
+      {
+        "ticker": "MNDY",
+        "name": "monday.com Ltd.",
+        "exchange": "Nasdaq",
+        "newCount": 0,
+        "form4": 6,
+        "filings": [
+          {
+            "form": "6-K",
+            "filed": "2026-11-09",
+            "title": "6-K",
+            "url": "https://www.sec.gov/Archives/edgar/data/1845338/000117891326005085/zk2636355.htm",
+            "ageDays": 20,
+            "isNew": false
+          },
+          {
+            "form": "144",
+            "filed": "2026-11-12",
+            "title": "144",
+            "url": "https://www.sec.gov/Archives/edgar/data/1845338/000195004726011036/xsl144X01/primary_doc.xml",
+            "ageDays": 17,
+            "isNew": false
+          },
+          {
+            "form": "4",
+            "filed": "2026-11-19",
+            "title": "FORM 4",
+            "url": "https://www.sec.gov/Archives/edgar/data/1845338/000089914026001393/xslF345X06/form4.xml",
+            "ageDays": 10,
+            "isNew": false
+          }
+        ],
+        "browse": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1845338&type=&dateb=&owner=include&count=40"
+      },
+      {
+        "ticker": "LZ",
+        "name": "LEGALZOOM.COM, INC.",
+        "exchange": "Nasdaq",
+        "newCount": 0,
+        "form4": 4,
+        "filings": [
+          {
+            "form": "10-K",
+            "filed": "2026-02-23",
+            "title": "10-K",
+            "url": "https://www.sec.gov/Archives/edgar/data/1286139/000128613926000012/lz-20251231.htm",
+            "ageDays": 279,
+            "isNew": false
+          },
+          {
+            "form": "10-Q",
+            "filed": "2026-11-04",
+            "title": "10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/1286139/000128613926000036/lz-20260930.htm",
+            "ageDays": 25,
+            "isNew": false
+          },
+          {
+            "form": "8-K",
+            "filed": "2026-11-04",
+            "title": "2.02 실적·재무상태(어닝스) · 7.01 Reg FD 공시 · 9.01 재무제표·첨부",
+            "url": "https://www.sec.gov/Archives/edgar/data/1286139/000128613926000035/lz-20261104.htm",
+            "ageDays": 25,
+            "isNew": false
+          },
+          {
+            "form": "144",
+            "filed": "2026-11-17",
+            "title": "144",
+            "url": "https://www.sec.gov/Archives/edgar/data/1286139/000195917326008082/xsl144X01/primary_doc.xml",
+            "ageDays": 12,
+            "isNew": false
+          }
+        ],
+        "browse": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1286139&type=&dateb=&owner=include&count=40"
+      },
+      {
+        "ticker": "COUR",
+        "name": "Coursera, Inc.",
+        "exchange": "NYSE",
+        "newCount": 0,
+        "form4": 4,
+        "filings": [
+          {
+            "form": "10-Q",
+            "filed": "2026-11-05",
+            "title": "10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/1651562/000165156226000072/cour-20260930.htm",
+            "ageDays": 24,
+            "isNew": false
+          },
+          {
+            "form": "8-K",
+            "filed": "2026-11-10",
+            "title": "2.05 구조조정 비용",
+            "url": "https://www.sec.gov/Archives/edgar/data/1651562/000165156226000075/cour-20261109.htm",
+            "ageDays": 19,
+            "isNew": false
+          },
+          {
+            "form": "144",
+            "filed": "2026-11-16",
+            "title": "144",
+            "url": "https://www.sec.gov/Archives/edgar/data/1651562/000195917326008027/xsl144X01/primary_doc.xml",
+            "ageDays": 13,
+            "isNew": false
+          },
+          {
+            "form": "4",
+            "filed": "2026-11-17",
+            "title": "4",
+            "url": "https://www.sec.gov/Archives/edgar/data/1651562/000119312526465617/xslF345X06/ownership.xml",
+            "ageDays": 12,
+            "isNew": false
+          }
+        ],
+        "browse": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1651562&type=&dateb=&owner=include&count=40"
+      },
+      {
+        "ticker": "NRDS",
+        "name": "NERDWALLET, INC.",
+        "exchange": "Nasdaq",
+        "newCount": 0,
+        "form4": 0,
+        "filings": [
+          {
+            "form": "10-Q",
+            "filed": "2026-11-05",
+            "title": "10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/1625278/000162527826000068/nrds-20260930.htm",
+            "ageDays": 24,
+            "isNew": false
+          },
+          {
+            "form": "8-K",
+            "filed": "2026-11-05",
+            "title": "2.02 실적·재무상태(어닝스) · 7.01 Reg FD 공시 · 9.01 재무제표·첨부",
+            "url": "https://www.sec.gov/Archives/edgar/data/1625278/000162527826000069/nrds-20261105.htm",
+            "ageDays": 24,
+            "isNew": false
+          },
+          {
+            "form": "144",
+            "filed": "2026-07-02",
+            "title": "144",
+            "url": "https://www.sec.gov/Archives/edgar/data/1625278/000195917326005066/xsl144X01/primary_doc.xml",
+            "ageDays": 150,
+            "isNew": false
+          },
+          {
+            "form": "4",
+            "filed": "2026-09-03",
+            "title": "FORM 4",
+            "url": "https://www.sec.gov/Archives/edgar/data/1625278/000162828026060553/xslF345X06/wk-form4_1788472495.xml",
+            "ageDays": 87,
+            "isNew": false
+          }
+        ],
+        "browse": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1625278&type=&dateb=&owner=include&count=40"
+      },
+      {
+        "ticker": "OMDA",
+        "name": "Omada Health, Inc.",
+        "exchange": "Nasdaq",
+        "newCount": 0,
+        "form4": 1,
+        "filings": [
+          {
+            "form": "10-Q",
+            "filed": "2026-11-06",
+            "title": "10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/1611115/000162828026071654/omda-20260930.htm",
+            "ageDays": 23,
+            "isNew": false
+          },
+          {
+            "form": "8-K",
+            "filed": "2026-11-23",
+            "title": "5.02 경영진·이사 변동",
+            "url": "https://www.sec.gov/Archives/edgar/data/1611115/000162828026075491/omda-20261117.htm",
+            "ageDays": 6,
+            "isNew": false
+          },
+          {
+            "form": "144",
+            "filed": "2026-11-04",
+            "title": "144",
+            "url": "https://www.sec.gov/Archives/edgar/data/1611115/000195004726010680/xsl144X01/primary_doc.xml",
+            "ageDays": 25,
+            "isNew": false
+          },
+          {
+            "form": "4",
+            "filed": "2026-11-06",
+            "title": "FORM 4",
+            "url": "https://www.sec.gov/Archives/edgar/data/1611115/000161071726000446/xslF345X06/form4.xml",
+            "ageDays": 23,
+            "isNew": false
+          }
+        ],
+        "browse": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1611115&type=&dateb=&owner=include&count=40"
+      },
+      {
+        "ticker": "STUB",
+        "name": "StubHub Holdings, Inc.",
+        "exchange": "NYSE",
+        "newCount": 0,
+        "form4": 7,
+        "filings": [
+          {
+            "form": "10-Q",
+            "filed": "2026-11-12",
+            "title": "10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/1337634/000162828026072878/stub-20260930.htm",
+            "ageDays": 17,
+            "isNew": false
+          },
+          {
+            "form": "8-K",
+            "filed": "2026-11-10",
+            "title": "2.02 실적·재무상태(어닝스) · 5.02 경영진·이사 변동 · 7.01 Reg FD 공시 · 9.01 재무제표·첨부",
+            "url": "https://www.sec.gov/Archives/edgar/data/1337634/000162828026072769/stub-20261110.htm",
+            "ageDays": 19,
+            "isNew": false
+          },
+          {
+            "form": "144",
+            "filed": "2026-11-18",
+            "title": "144",
+            "url": "https://www.sec.gov/Archives/edgar/data/1337634/000196858226001156/xsl144X01/primary_doc.xml",
+            "ageDays": 11,
+            "isNew": false
+          },
+          {
+            "form": "4",
+            "filed": "2026-11-27",
+            "title": "FORM 4",
+            "url": "https://www.sec.gov/Archives/edgar/data/1337634/000162828026076088/xslF345X06/wk-form4_1795816029.xml",
+            "ageDays": 2,
+            "isNew": false
+          }
+        ],
+        "browse": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1337634&type=&dateb=&owner=include&count=40"
+      },
+      {
+        "ticker": "INOD",
+        "name": "INNODATA INC",
+        "exchange": "Nasdaq",
+        "newCount": 0,
+        "form4": 1,
+        "filings": [
+          {
+            "form": "10-Q",
+            "filed": "2026-11-05",
+            "title": "10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/903651/000110465926123437/inod-20260930x10q.htm",
+            "ageDays": 24,
+            "isNew": false
+          },
+          {
+            "form": "8-K",
+            "filed": "2026-11-05",
+            "title": "FORM 8-K",
+            "url": "https://www.sec.gov/Archives/edgar/data/903651/000110465926123324/tm2628333d1_8k.htm",
+            "ageDays": 24,
+            "isNew": false
+          },
+          {
+            "form": "144",
+            "filed": "2026-09-14",
+            "title": "144",
+            "url": "https://www.sec.gov/Archives/edgar/data/903651/000195004726009388/xsl144X01/primary_doc.xml",
+            "ageDays": 76,
+            "isNew": false
+          },
+          {
+            "form": "4",
+            "filed": "2026-11-20",
+            "title": "OWNERSHIP DOCUMENT",
+            "url": "https://www.sec.gov/Archives/edgar/data/903651/000110465926130596/xslF345X06/tm2630302-1_4seq1.xml",
+            "ageDays": 9,
+            "isNew": false
+          }
+        ],
+        "browse": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=903651&type=&dateb=&owner=include&count=40"
+      },
+      {
+        "ticker": "NXDR",
+        "name": "Nextdoor Holdings, Inc.",
+        "exchange": "Nasdaq",
+        "newCount": 0,
+        "form4": 1,
+        "filings": [
+          {
+            "form": "10-Q",
+            "filed": "2026-11-05",
+            "title": "10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/1846069/000184606926000197/nxdr-20260930.htm",
+            "ageDays": 24,
+            "isNew": false
+          },
+          {
+            "form": "8-K",
+            "filed": "2026-11-05",
+            "title": "2.02 실적·재무상태(어닝스) · 9.01 재무제표·첨부",
+            "url": "https://www.sec.gov/Archives/edgar/data/1846069/000184606926000195/nxdr-20261105.htm",
+            "ageDays": 24,
+            "isNew": false
+          },
+          {
+            "form": "144",
+            "filed": "2026-11-13",
+            "title": "144",
+            "url": "https://www.sec.gov/Archives/edgar/data/1846069/000195004726011084/xsl144X01/primary_doc.xml",
+            "ageDays": 16,
+            "isNew": false
+          },
+          {
+            "form": "4",
+            "filed": "2026-11-17",
+            "title": "FORM 4",
+            "url": "https://www.sec.gov/Archives/edgar/data/1846069/000155046526000004/xslF345X06/wk-form4_1794949215.xml",
+            "ageDays": 12,
+            "isNew": false
+          }
+        ],
+        "browse": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1846069&type=&dateb=&owner=include&count=40"
+      },
+      {
+        "ticker": "MNTN",
+        "name": "MNTN, Inc.",
+        "exchange": "NYSE",
+        "newCount": 0,
+        "form4": 0,
+        "filings": [
+          {
+            "form": "10-K",
+            "filed": "2026-02-19",
+            "title": "FORM 10-K",
+            "url": "https://www.sec.gov/Archives/edgar/data/1891027/000189102726000019/mntn-20251231.htm",
+            "ageDays": 283,
+            "isNew": false
+          },
+          {
+            "form": "10-Q",
+            "filed": "2026-11-10",
+            "title": "FORM 10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/1891027/000189102726000103/mntn-20260930.htm",
+            "ageDays": 19,
+            "isNew": false
+          },
+          {
+            "form": "8-K",
+            "filed": "2026-11-04",
+            "title": "FORM 8-K",
+            "url": "https://www.sec.gov/Archives/edgar/data/1891027/000189102726000100/mntn-20261101.htm",
+            "ageDays": 25,
+            "isNew": false
+          },
+          {
+            "form": "144",
+            "filed": "2026-02-19",
+            "title": "144",
+            "url": "https://www.sec.gov/Archives/edgar/data/1891027/000110465926017446/xsl144X01/primary_doc.xml",
+            "ageDays": 283,
+            "isNew": false
+          }
+        ],
+        "browse": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1891027&type=&dateb=&owner=include&count=40"
+      }
+    ],
+    "note": "SEC EDGAR submissions. 보유·후보뿐 아니라 공급자·경쟁자·규제기관까지 확장하는 것이 Phase 1 과제다(filings_watcher.py)."
+  },
+  "method": {
+    "title": "판정 규칙",
+    "rows": [
+      [
+        "CAPEX / D&A",
+        "<0.9 & 하락 = 가뭄(공급 축소) · >1.5 & 상승 = 점화(증설 진행) · 그 외 정상"
+      ],
+      [
+        "자산 증가율",
+        "1년 +100% 초과는 인수·합병·회계 재작성 가능성 → 원문 10-K 대조"
+      ],
+      [
+        "신호의 의미",
+        "비율은 '공급 의도'이지 '공급 도착'이 아니다. 가동률·출하·계약가로 도착을 확인한다"
+      ],
+      [
+        "시차",
+        "팹 건설·램프 18~30개월. HBM 전환은 같은 웨이퍼에 더 많은 다이 → 비트 공급을 줄인다"
+      ]
+    ]
+  },
+  "source": {
+    "label": "1차 소스",
+    "items": [
+      [
+        "SEC XBRL companyfacts",
+        "https://data.sec.gov/api/xbrl/companyfacts/"
+      ],
+      [
+        "SEC EDGAR submissions",
+        "https://data.sec.gov/submissions/"
+      ],
+      [
+        "capex_cycle.py v0.1",
+        "research/investment-desk/tools/capex_cycle.py"
+      ]
+    ]
+  }
+}

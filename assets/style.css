@@ -989,3 +989,76 @@ details.research[open] summary::before { content: "−"; }
   .tk-row { grid-template-columns: 62px 1fr; gap: 10px; }
   .tk-q { font-size: 1rem; }
 }
+
+/* ==========================================================================
+   v3.0 — Insight System (Thesis / Radar / Conviction / Journal / Training)
+   ========================================================================== */
+
+/* grade badge A/B/C/X */
+.grade {
+  display: inline-grid; place-items: center;
+  width: 34px; height: 28px; border-radius: 7px;
+  font-family: var(--mono); font-size: 15px; font-weight: 800;
+  letter-spacing: 0; border: 1px solid var(--line-strong);
+  color: var(--ink-2); background: rgba(255,255,255,.04);
+  flex: 0 0 auto;
+}
+.grade.A { color: var(--lime); border-color: rgba(200,255,0,.45); background: var(--lime-dim); }
+.grade.B { color: var(--amber); border-color: rgba(245,181,68,.42); background: rgba(245,181,68,.09); }
+.grade.C { color: var(--ink-3); }
+.grade.X { color: #ff8080; border-color: rgba(255,92,92,.35); background: var(--red-dim); }
+.cand-head .grade { margin-left: 4px; }
+.grade-card .foot { margin-top: 6px; }
+
+/* cv-block 내부 리스트 */
+.cv-block ul.clean { gap: 6px; }
+.cv-block ul.clean li { font-size: 12px; line-height: 1.6; color: var(--ink-2); padding-left: 14px; }
+.cv-block ol.clean li { font-size: 12px; line-height: 1.6; color: var(--ink-2); padding-left: 22px; }
+.cv-block .kpi-list { margin-top: 2px; }
+.cv-block .kpi { padding: 8px 0; background: transparent; }
+.cv-block .kpi .k { font-size: 10.5px; color: var(--ink-4); }
+.cv-block .kpi .v { font-size: 11.5px; font-weight: 600; }
+
+/* sparkline */
+.spark { display: flex; align-items: flex-end; gap: 3px; height: 42px; margin-top: 10px; }
+.spark i { flex: 1 1 0; background: rgba(255,255,255,.16); border-radius: 2px 2px 0 0; min-height: 6px; }
+.spark i.hot { background: var(--lime); }
+.spark i.cold { background: rgba(255,92,92,.6); }
+.spark-x { display: flex; justify-content: space-between; margin-top: 4px; font-size: 9.5px; }
+.hl-card .cand-score b { font-size: 26px; }
+.thesis-card .cand-name b { font-size: 15px; }
+.chips-line { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px; }
+
+/* training card */
+.sig { gap: 10px; }
+.sig li { font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
+.q-item { border-top: 1px solid var(--line); padding: 14px 0; }
+.q-item:first-of-type { border-top: 0; padding-top: 6px; }
+.q-head { display: flex; align-items: baseline; gap: 10px; }
+.q-head b { font-size: 14px; }
+.q-n { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--lime); flex: 0 0 auto; }
+.q-opts { display: grid; gap: 6px; margin-top: 10px; }
+.q-opt { display: block; border: 1px dashed var(--line-strong); border-radius: 8px; padding: 8px 11px; font-size: 12.5px; color: var(--ink-2); }
+.q-opt b { font-family: var(--mono); color: var(--lime); margin-right: 6px; }
+.q-line { margin-top: 10px; border-bottom: 1px dashed var(--line-strong); height: 22px; }
+.more summary { cursor: pointer; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: " +"; color: var(--ink-4); }
+
+/* journal ledger table readability */
+.round .kpi-list { border-radius: 10px; }
+.round .kpi { padding: 10px 12px; }
+.round .kpi .k { font-size: 11px; }
+.round .kpi .v { font-size: 12.5px; font-weight: 500; text-align: left; max-width: 78%; }
+@media (max-width: 640px) {
+  .cand-head .grade { order: -1; }
+  .spark { height: 34px; }
+}
+
+/* L0-b 세상 읽기 */
+.small-lede { font-size: 13.5px; color: var(--ink-2); line-height: 1.75; margin: 0 0 16px; max-width: 68ch; }
+.w-card h4 { margin: 8px 0 4px; }
+.w-card .cv-oneline { font-size: 12.5px; font-weight: 600; margin: 0 0 6px; color: var(--ink); }
+.src-mini { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px; }
+.src-mini li { font-family: var(--mono); font-size: 9.5px; letter-spacing: .02em; color: var(--ink-3); border: 1px solid var(--line); border-radius: 4px; padding: 2px 5px; }
+.w-card .foot { font-size: 11px; line-height: 1.6; color: var(--ink-4); }
