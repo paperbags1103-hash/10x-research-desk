@@ -496,6 +496,18 @@ def check_portfolio(p: dict) -> None:
     buf = p.get("buffer") or {}
     if "drawdownPct" not in buf:
         errors.append("journal.portfolio.buffer: drawdownPct 누락")
+
+    stage = p.get("stage") or {}
+    if not stage:
+        errors.append("journal.portfolio.stage: 단계(Stage) 표기 누락")
+    else:
+        for k in ("id", "label", "singleCapPct", "cashBufferPct", "leverage", "transition"):
+            if stage.get(k) in (None, ""):
+                errors.append(f"journal.portfolio.stage: '{k}' 누락")
+        if isinstance(stage.get("singleCapPct"), (int, float)) and stage["singleCapPct"] > 35:
+            errors.append(f"journal.portfolio.stage.singleCapPct {stage['singleCapPct']}% — Stage 1 상한은 35%")
+        if "레버리지" not in str(stage.get("leverage", "")):
+            errors.append("journal.portfolio.stage.leverage: 무레버리지 원칙 명시 필요")
     if len(p.get("scenarios") or []) < 3:
         errors.append("journal.portfolio.scenarios: 3행 이상 필요")
     for i, s in enumerate(p.get("scenarios") or [], 1):
@@ -507,6 +519,8 @@ def check_portfolio(p: dict) -> None:
     for bad in ("amountKrw", "investedKrw", "totalKrw", "seedKrw", "balanceKrw"):
         if bad in blob:
             errors.append(f"journal.portfolio: 금액 필드 '{bad}' — 웹에는 비중(%)만 올린다")
+    if re.search(r"\d[\d,]*\s*(?:억|만)\s*원?", blob):
+        errors.append("journal.portfolio: 원화 금액 표현 — 웹에는 비중(%)만 올린다")
 
 
 def check_training(t: dict) -> None:

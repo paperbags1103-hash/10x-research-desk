@@ -14,7 +14,7 @@ GitHub Pages(`gh-pages` 브랜치)로 서비스된다.
 | **Thesis** | L0 세계관 | **3대 테제**(물리적 제약·병목·수혜 노드·무효화·남은 시간) + 보류 테제 풀, **세상 읽기 6대 비뉴스 레이더**(예산·법적 마감·유동성 배관·인재 이동·현장·모순), 유동성·신용 계기판, 다음 확인 지점 | `data/thesis.json` |
 | **Radar** | L1 원천 | 6개 레이더의 정직한 가동률, **SEC XBRL 실측 자본주기**(6산업 27종목 CAPEX/D&A 시계열·가뭄/정상/점화), 발견 하이라이트(MU 0.99→3.23·ALB 5.00→0.90), SEC 공시 감시 | `data/radar.json` (자동 생성) |
 | **Conviction** | L2 판정 | 100점제 폐지. **3줄 헤더**(결정적 모순·Red Team·무효화) + **등급 A/B/C/X** + 6칸 + 선행증거 날짜·수치. **실전 후보 3개** + 관찰 풀 + Action Ticket | `data/conviction.json` |
-| **Journal** | L3 결단 | 판단 일지(집행 전 4문장), **과정 채점 4항목**, 월간 점수, **실전 계좌 원장(집중 3슬롯·현금 비중·-50% 생존 버퍼, 비중 %만)**, 만기 달력, 아이디어 원장 001~011 보관 | `data/journal.json` |
+| **Journal** | L3 결단 | 판단 일지(집행 전 4문장), **과정 채점 4항목**, 월간 점수, **실전 계좌 원장(Stage 1 ×10 · 상한 35% · 현금 버퍼 · 집중 3슬롯 · -50% 생존 버퍼, 비중 %만)**, 만기 달력, 아이디어 원장 001~011 보관 | `data/journal.json` |
 | **Training** | L4 훈련 | **오늘의 1장**(실물 신호 1개 + **질문 1개** · 무응답 허용, 데스크 3줄은 답 뒤에), 주간 결단/월간 리뷰 리듬, 카드 보관함 | `data/training.json` |
 
 ## 파일 구조
@@ -39,7 +39,7 @@ publish.sh            레이더 재생성 → 검증 → 커밋 → 푸시
 ### Red Team · 실전 계좌 (v3.1)
 
 - **Red Team**: `conviction.json`의 각 후보 `red_team.lines[]` — 숏 논리(`short`)·숏의 거래(`trade`)·1차 반증(`refute`)·판정(`status`=통과/부분/미반증). 카드에서 **접힌 채** 노출되고, 펼치면 3개가 보인다. 게이트: 통과 3/3 → A, 2/3 → B 상한, 1 이하 → C.
-- **실전 계좌**: `journal.json.portfolio` — `investedPct`·`cashPct`(합 100), `slots.max=3`, `positions[].weightPct`, `buffer.drawdownPct`, `scenarios[]`. **금액·실명은 넣지 않는다**(원천은 로컬 `../investment-desk/portfolio.md`).
+- **실전 계좌**: `journal.json.portfolio` — `stage`(id·label·singleCapPct 35·cashBufferPct·leverage 0·transition), `investedPct`·`cashPct`(합 100), `slots.max=3`, `positions[].weightPct`, `buffer.drawdownPct`, `scenarios[]`. **금액·실명은 넣지 않는다**(원천은 로컬 `../investment-desk/portfolio.md`).
 
 ## 검증
 
@@ -50,7 +50,7 @@ publish.sh            레이더 재생성 → 검증 → 커밋 → 푸시
    (A: 관측 3/3 + 숫자 반증 3/3, B: 관측 2/3 + 숫자 반증 2/3).
 3. **페이지 계약** — `index.html` 내비 · `app.js` FILES/VIEWS · data 파일이 같은 5탭을 가리킨다.
 4. **Red Team 게이트** — A/B 후보는 `red_team` 3줄 + 통과 수(A 3/3, B 2/3)가 등급과 일치해야 한다.
-5. **실전 계좌** — 투입+현금 = 100, 슬롯 최대 3, 보유 3종목 이하, 비중 합 = 투입 비중, 금액 필드 금지.
+5. **실전 계좌** — 투입+현금 = 100, 슬롯 최대 3, 보유 3종목 이하, 비중 합 = 투입 비중, Stage 1 상한 35%·무레버리지 표기, 금액(원화) 금지.
 6. **프라이버시** — 실명·휴대폰·이메일·원화 계좌 금액·시드 표현 0건 (공개 저장소이므로 평문 이름 대신 해시 차단 목록).
 
 ## 배포

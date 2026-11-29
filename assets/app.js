@@ -491,9 +491,17 @@
     if (!P) return "";
     var slots = P.slots || {};
     var buf = P.buffer || {};
+    var st = P.stage || {};
     var rows = (P.scenarios || []).map(function (r) {
       return [r.invested, r.loss, r.cash, r.buffer];
     });
+    var stage = st.id ? '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px">' +
+      '<span class="pill active dot">' + esc(st.label || ("Stage " + st.id)) + "</span>" +
+      '<span class="pill wait">단일 상한 ' + esc(num(st.singleCapPct, 0)) + "%</span>" +
+      '<span class="pill wait">현금 버퍼 ' + esc(st.cashBufferPct || "20~30%") + "</span>" +
+      '<span class="pill drop">' + esc(st.leverage || "레버리지 0") + "</span></div>" +
+      (st.transition ? '<p class="tiny muted" style="margin:8px 0 0;line-height:1.7">' + rich(st.transition) + "</p>" : "") : "";
+
     var kpi = '<div class="grid g-3" style="margin-top:14px">' +
       '<div class="card" style="padding:14px"><span class="mono tiny muted">실전 투입 비중</span>' +
       '<div style="font-size:26px;font-weight:800;letter-spacing:-0.02em;margin-top:4px">' + num(P.investedPct, 1) + "%</div></div>" +
@@ -507,6 +515,7 @@
       '<b style="font-size:15px">' + esc(P.label) + "</b>" +
       '<span class="mono tiny muted">' + esc(P.asOf) + "</span></div>" +
       '<p class="tiny muted" style="margin:8px 0 0;line-height:1.7">' + rich(P.note) + "</p>" +
+      stage +
       kpi +
       (slots.rule ? '<p class="tiny muted" style="margin:12px 0 0;line-height:1.7">' + rich(slots.rule) + "</p>" : "") +
       '<div style="margin-top:14px">' + table(["투입 비중", "-50% 시 계좌 손실", "남은 현금 비중", "생존 버퍼(현금/주식)"], rows, ["l", "r", "r", "r"], buf.note) + "</div>" +
