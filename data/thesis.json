@@ -59,8 +59,7 @@
         }
       ],
       "candidates": [
-        "EROC",
-        "WDC"
+        "EROC"
       ]
     },
     {
@@ -91,8 +90,7 @@
         }
       ],
       "candidates": [
-        "MU",
-        "000660"
+        "MU"
       ]
     },
     {
@@ -123,8 +121,7 @@
         }
       ],
       "candidates": [
-        "ALM",
-        "ALB"
+        "ALM"
       ]
     }
   ],
