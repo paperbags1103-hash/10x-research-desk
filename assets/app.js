@@ -394,14 +394,6 @@
       '<div class="cv-block"><h5>④ T+18개월</h5><p>' + rich(c.cells.t18) + "</p><h5 style=\"margin-top:10px\">⑤ 10년 도달점</h5><p>" + rich(c.cells.decade) + "</p></div>" +
       "</div>" +
       '<div class="res"><h5>⑥ Red Team 3개 — 숫자 반증</h5>' + bearTable(c.cells.bear) + "</div>" +
-      (c.red_team && (c.red_team.lines || []).length
-        ? '<details class="more rt"><summary>Red Team 게이트 — 숏 논리 3개 · 1차 반증 (펼치기)</summary>' +
-          '<div style="margin-top:10px">' +
-          table(["#", "숏 논리", "숏의 거래", "1차 반증", "판정"],
-            c.red_team.lines.map(function (l) { return [String(l.n), l.short, l.trade, l.refute, l.status]; }),
-            ["l", "l", "l", "l", "l"], c.red_team.nextCheck ? "다음 확인 — " + c.red_team.nextCheck : "") +
-          "</div></details>"
-        : "") +
       redTeam(c.red_team) +
       '<div class="res"><h5>선행증거 (날짜·수치 없으면 빈칸)</h5>' +
       table(["지표", "최근값", "날짜", "상태"], ev, ["l", "l", "l", "l"],
@@ -469,27 +461,6 @@
   }
 
   /* -------------------------------------------------------------- journal */
-
-  function portfolioSection(P) {
-    if (!P) return "";
-    var head = '<div class="row" style="justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px">' +
-      '<span class="mono tiny muted">' + esc(P.asOf || "") + "</span>" +
-      '<span class="pill ' + (P.investedPct > 0 ? "active" : "wait") + ' dot">투입 ' + num(P.investedPct, 1) + "% · 현금 " + num(P.cashPct, 1) + "%</span></div>";
-    var slots = P.slots || {};
-    var buf = P.buffer || {};
-    var posRows = (P.positions || []).length
-      ? P.positions.map(function (x) { return [x.name || x.ticker, x.ticker, num(x.weightPct, 1) + "%", x.note || "—"]; })
-      : [["보유 없음", "—", "0%", "실전 집행 0건"]];
-    var scn = (P.scenarios || []).map(function (x) { return [x.invested, x.loss, x.cash, x.buffer]; });
-    return '<section class="sec">' + secHead("07", P.label || "실전 계좌 원장", "비중 %만") +
-      '<div class="card">' + head +
-      '<p class="tiny" style="color:var(--ink-3);line-height:1.7;margin:0 0 12px">' + rich(P.note || "") + "</p>" +
-      table(["보유", "티커", "비중", "메모"], posRows, ["l", "l", "r", "l"],
-        "슬롯 " + (slots.used === undefined ? "—" : slots.used) + " / " + (slots.max === undefined ? "—" : slots.max) + " — " + (slots.rule || "")) +
-      (scn.length ? '<div style="margin-top:12px">' + table(["-50% 시나리오", "계좌 손실", "현금", "버퍼"], scn, ["l", "r", "r", "r"], buf.note) + "</div>" : "") +
-      ((P.rules || []).length ? '<div style="margin-top:12px">' + list(P.rules) + "</div>" : "") +
-      "</div></section>";
-  }
 
   function journalEntry(e) {
     var rows = kpiList([
