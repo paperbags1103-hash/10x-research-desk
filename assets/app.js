@@ -491,9 +491,11 @@
     });
     var stage = st.id ? '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px">' +
       '<span class="pill active dot">' + esc(st.label || ("Stage " + st.id)) + "</span>" +
+      (st.totalMultiple ? '<span class="pill wait">' + esc(st.totalMultiple) + "</span>" : "") +
       '<span class="pill wait">단일 상한 ' + esc(num(st.singleCapPct, 0)) + "%</span>" +
       '<span class="pill wait">현금 버퍼 ' + esc(st.cashBufferPct || "20~30%") + "</span>" +
-      '<span class="pill drop">' + esc(st.leverage || "레버리지 0") + "</span></div>" +
+      '<span class="pill drop">' + esc(st.leverage || "레버리지 0") + "</span>" +
+      (st.noBlowUp ? '<span class="pill drop">' + esc(st.noBlowUp) + "</span>" : "") + "</div>" +
       (st.transition ? '<p class="tiny muted" style="margin:8px 0 0;line-height:1.7">' + rich(st.transition) + "</p>" : "") : "";
 
     var kpi = '<div class="grid g-3" style="margin-top:14px">' +

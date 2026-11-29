@@ -511,7 +511,7 @@ def check_portfolio(p: dict) -> None:
     if not stage:
         errors.append("journal.portfolio.stage: 단계(Stage) 표기 누락")
     else:
-        for k in ("id", "label", "singleCapPct", "cashBufferPct", "leverage", "transition"):
+        for k in ("id", "label", "totalMultiple", "singleCapPct", "cashBufferPct", "leverage", "noBlowUp", "transition"):
             if stage.get(k) in (None, ""):
                 errors.append(f"journal.portfolio.stage: '{k}' 누락")
         if isinstance(stage.get("singleCapPct"), (int, float)) and stage["singleCapPct"] > 35:
