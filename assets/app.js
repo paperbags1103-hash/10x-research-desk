@@ -112,6 +112,28 @@
 
   /* --------------------------------------------------------------- thesis */
 
+  function missionBand(M) {
+    if (!M) return "";
+    var cards = (M.stages || []).map(function (s) {
+      var on = s.stage === M.current;
+      return '<div class="mission-stage' + (on ? " on" : "") + '">' +
+        '<div class="row" style="justify-content:space-between;align-items:baseline"><span class="mono tiny muted">' + esc(s.stage) + "</span>" +
+        (on ? '<span class="pill active dot">현재</span>' : "") + "</div>" +
+        '<div class="ms-x">' + esc(s.multiple) + "</div>" +
+        '<div class="ms-f">' + esc(s.focus) + "</div>" +
+        '<p class="tiny">' + rich(s.rule) + "</p>" +
+        '<span class="foot">' + esc(s.ban) + "</span></div>";
+    }).join("");
+    return '<section class="sec"><div class="card mission">' +
+      '<div class="row" style="justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px">' +
+      '<span class="mono tiny muted">' + esc(M.label) + "</span>" +
+      '<b style="font-size:15px;letter-spacing:-.02em">' + rich(M.headline) + "</b></div>" +
+      '<div class="grid g-3" style="margin:12px 0 14px">' + cards + "</div>" +
+      '<p class="tiny" style="color:var(--ink-3);line-height:1.7;margin:0">' + rich(M.rule) + "</p>" +
+      '<p class="tiny muted" style="margin:8px 0 0">' + rich(M.switchRule) + "</p>" +
+      "</div></section>";
+  }
+
   function thesisCard(t) {
     var ev = (t.evidence || []).map(function (e) {
       return '<span class="km"><span class="k">' + esc(e.k) + '</span><span class="v">' + esc(e.v) +
@@ -191,6 +213,7 @@
       '<p class="eyebrow">' + esc(T.eyebrow) + " · " + esc(T.asOf) + "</p>" +
       '<h1 class="display">' + T.headline + "</h1>" +
       '<p class="lede">' + rich(T.lede) + "</p>" +
+      missionBand(T.mission) +
       '<section class="sec">' + stats(T.stats) + "</section>" +
       callout("L0 규칙", T.changeRule, "quiet") +
       '<section class="sec">' + secHead("01", (T.theses || []).length + "대 테제", "물리적 제약 → 병목 → 수혜") +
@@ -598,6 +621,7 @@
       '<p class="eyebrow">' + esc(T.eyebrow) + " · " + esc(T.asOf) + "</p>" +
       '<h1 class="display">' + T.headline + "</h1>" +
       '<p class="lede">' + rich(T.lede) + "</p>" +
+      missionBand(T.mission) +
       '<section class="sec">' + stats(T.stats) + "</section>" +
       '<section class="sec">' + secHead("CARD #" + t.no, t.title, t.date + " · " + t.ticker) +
       '<div class="card ticket">' +

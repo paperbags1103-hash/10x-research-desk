@@ -199,6 +199,16 @@ def check_thesis(t: dict) -> None:
     if not rd.get("output"):
         errors.append("thesis.reading.output 누락")
 
+    ms = t.get("mission") or {}
+    if len(ms.get("stages") or []) != 3:
+        errors.append("thesis.mission.stages: 3단계 경로 필요")
+    for st in ms.get("stages") or []:
+        for k in ("stage", "multiple", "focus", "rule", "ban"):
+            if not st.get(k):
+                errors.append(f"thesis.mission[{st.get('stage')}]: '{k}' 누락")
+    if not ms.get("rule") or not ms.get("current"):
+        errors.append("thesis.mission: rule/current 누락")
+
     liq = t.get("liquidity") or {}
     v = liq.get("verdict") or {}
     for k in ("broken", "warn", "hold"):

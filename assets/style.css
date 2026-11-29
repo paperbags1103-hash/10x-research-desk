@@ -1072,3 +1072,12 @@ details.research[open] summary::before { content: "−"; }
 .ct-v { font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
 .pass-note { margin: 12px 0 0; font-size: 11.5px; color: var(--ink-3); border-left: 2px solid var(--line-strong); padding-left: 10px; }
 @media (max-width: 640px) { .ct-line { grid-template-columns: 1fr; gap: 3px; } }
+
+/* 지상과제 */
+.mission { border-color: rgba(200,255,0,.22); }
+.mission-stage { border: 1px solid var(--line); border-radius: 10px; padding: 12px 12px 10px; background: rgba(255,255,255,.015); }
+.mission-stage.on { border-color: rgba(200,255,0,.4); background: linear-gradient(170deg, rgba(200,255,0,.06), transparent); }
+.ms-x { font-family: var(--mono); font-size: 22px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); margin: 6px 0 2px; }
+.mission-stage.on .ms-x { color: var(--lime); }
+.ms-f { font-size: 11.5px; color: var(--ink-3); margin-bottom: 8px; }
+.mission-stage p.tiny { margin: 0 0 8px; color: var(--ink-2); line-height: 1.6; }
