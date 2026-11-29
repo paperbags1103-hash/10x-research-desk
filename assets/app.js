@@ -447,6 +447,27 @@
 
   /* -------------------------------------------------------------- journal */
 
+  function portfolioSection(P) {
+    if (!P) return "";
+    var head = '<div class="row" style="justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px">' +
+      '<span class="mono tiny muted">' + esc(P.asOf || "") + "</span>" +
+      '<span class="pill ' + (P.investedPct > 0 ? "active" : "wait") + ' dot">투입 ' + num(P.investedPct, 1) + "% · 현금 " + num(P.cashPct, 1) + "%</span></div>";
+    var slots = P.slots || {};
+    var buf = P.buffer || {};
+    var posRows = (P.positions || []).length
+      ? P.positions.map(function (x) { return [x.name || x.ticker, x.ticker, num(x.weightPct, 1) + "%", x.note || "—"]; })
+      : [["보유 없음", "—", "0%", "실전 집행 0건"]];
+    var scn = (P.scenarios || []).map(function (x) { return [x.invested, x.loss, x.cash, x.buffer]; });
+    return '<section class="sec">' + secHead("07", P.label || "실전 계좌 원장", "비중 %만") +
+      '<div class="card">' + head +
+      '<p class="tiny" style="color:var(--ink-3);line-height:1.7;margin:0 0 12px">' + rich(P.note || "") + "</p>" +
+      table(["보유", "티커", "비중", "메모"], posRows, ["l", "l", "r", "l"],
+        "슬롯 " + (slots.used === undefined ? "—" : slots.used) + " / " + (slots.max === undefined ? "—" : slots.max) + " — " + (slots.rule || "")) +
+      (scn.length ? '<div style="margin-top:12px">' + table(["-50% 시나리오", "계좌 손실", "현금", "버퍼"], scn, ["l", "r", "r", "r"], buf.note) + "</div>" : "") +
+      ((P.rules || []).length ? '<div style="margin-top:12px">' + list(P.rules) + "</div>" : "") +
+      "</div></section>";
+  }
+
   function journalEntry(e) {
     var rows = kpiList([
       ["본 예상", e.hypothesis],
