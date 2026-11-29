@@ -625,12 +625,12 @@
     "stage": {
       "id": 1,
       "label": "Stage 1 · ×10 (5년)",
-      "totalMultiple": "총 1,250배 · 3단계",
+      "totalMultiple": "3단계 (×10 · ×10 · ×12.5)",
       "singleCapPct": 35,
       "cashBufferPct": "20~30%",
       "leverage": "레버리지 0 (절대)",
       "noBlowUp": "-80% 한 번도 금지 — 무효화선 엄수가 수익률보다 위",
-      "transition": "Stage 1 ×10 → Stage 2(상한 20~25%) ×10 → Stage 3 ×12.5. 잔고가 목표에 도달했을 때만, 현금 비중을 먼저 올린 뒤 전환",
+      "transition": "Stage 1 ×10 → Stage 2(상한 20~25%) ×10 → Stage 3 ×12.5. 이전 단계의 목표 배수에 도달했을 때만, 현금 비중을 먼저 올린 뒤 전환",
       "note": "단계는 평가액 기준으로만 판정한다. 이 페이지에는 단계·배수·상한·버퍼(%)만 올린다."
     }
   }

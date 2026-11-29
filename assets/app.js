@@ -530,6 +530,45 @@
     return (C.board || []).length + "종 · A " + n.A + " · B " + n.B + " · C " + n.C + (n.X ? " · X " + n.X : "");
   }
 
+  /* 수익 티어 — 10x / 5x / 2x. 숫자는 data/tier_candidates.json 에서 sync_v3.py 가 옮긴다. */
+
+  function tierBlock(t) {
+    var rows = (t.rows || []).map(function (r) {
+      var role = r.role
+        ? '<br><span class="pill ' + (String(r.role).indexOf("실전") === 0 ? "active" : "wait") + '" style="margin-top:4px">' + esc(r.role) + "</span>"
+        : "";
+      var head = "<b>" + esc(r.name) + '</b><br><span class="tiny muted">' + esc(r.ticker) + " · " + esc(r.exchange) + "</span>" + role;
+      var price = "<b>" + esc(r.price) + '</b><br><span class="tiny muted">' + esc(r.mcap) + " · " + esc(r.dd) + "</span>";
+      var math = '<b>' + esc(r.base) + '</b> / <span class="muted">' + esc(r.bull) + '</span><br><span class="tiny muted">' + rich(r.math) + "</span>";
+      return [head, price, rich(r.contradiction), math, rich(r.invalidation), grade(r.grade)];
+    });
+    return '<div class="card" style="margin-bottom:14px">' +
+      '<div class="row" style="justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px">' +
+      '<div><span style="font-size:17px;font-weight:800;letter-spacing:-.02em">' + esc(t.mark) + " " + esc(t.name) + "</span>" +
+      ' <span class="pill wait">' + esc(t.range) + "</span></div>" +
+      '<span class="mono tiny muted">' + esc(t.count) + "종</span></div>" +
+      (t.frame ? '<p class="tiny" style="margin:0 0 12px;color:var(--ink-3);line-height:1.7">' + rich(t.frame) + "</p>" : "") +
+      table(["종목", "가격 · 시총", "핵심 모순", "Base / Bull", "무효화선", "등급"], rows, ["l", "l", "l", "l", "l", "l"]) +
+      (t.note ? '<p class="tiny muted" style="margin:10px 0 0;line-height:1.7">' + rich(t.note) + "</p>" : "") +
+      "</div>";
+  }
+
+  function tierSection(T) {
+    if (!T || !(T.tiers || []).length) return "";
+    var blocks = T.tiers.map(tierBlock).join("");
+    var legend = (T.legend || []).map(function (l) { return "<li>" + rich(l) + "</li>"; }).join("");
+    var ex = (T.excluded || []).map(function (x) {
+      return "<li><b>" + esc(x.ticker) + "</b> — " + rich(x.why) + "</li>";
+    }).join("");
+    return '<section class="sec">' + secHead("01", "수익 티어 — 10x / 5x / 2x", esc(T.as_of || "")) +
+      '<p class="small-lede">' + rich(T.rule) + "</p>" +
+      blocks +
+      (legend ? '<div class="card" style="margin-bottom:14px">' + list(T.legend) + "</div>" : "") +
+      (ex ? '<details class="more"><summary>산수 미달로 컷한 종목 · ' + (T.excluded || []).length + "</summary>" +
+        '<ul class="clean tiny" style="margin-top:10px;line-height:1.9">' + ex + "</ul></details>" : "") +
+      "</section>";
+  }
+
   function viewConviction() {
     var C = D.conviction;
     var grades = (C.grades || []).map(function (g) {
@@ -549,8 +588,7 @@
       '<section class="sec">' + stats(C.stats) +
       '<p class="mono tiny muted" style="margin:10px 0 0">' + esc(C.rule) + "</p></section>" +
       '<section class="sec">' + secHead("00", "Action Ticket", "11/30 월요일") + ticket(C.ticket) + "</section>" +
-      '<section class="sec">' + secHead("01", "등급 규칙", "A/B/C/X") +
-      '<div class="grid g-4">' + grades + "</div></section>" +
+      tierSection(C.tiers) +
       '<section class="sec">' + secHead("02", "확신 원장", boardAside(C)) +
       '<div class="stack">' + board + "</div>" +
       ((C.watchPool || []).length ? '<div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between;align-items:baseline;margin-bottom:8px;flex-wrap:wrap"><b style="font-size:15px">관찰 풀</b>' +
@@ -560,7 +598,9 @@
           ["l", "l", "l", "l"]) + "</div>" : "") +
       callout("보드에 올리지 않은 것", "<b>" + (C.excluded || []).join(" · ") + "</b><br>" + rich(C.excludedNote || ""), "quiet") +
       "</section>" +
-      '<section class="sec">' + secHead("03", "리스크 규칙", "Sizing · Exit") +
+      '<section class="sec">' + secHead("03", "등급 규칙", "A/B/C/X · 게이트 v2.2") +
+      '<div class="grid g-4">' + grades + "</div></section>" +
+      '<section class="sec">' + secHead("04", "리스크 규칙", "Sizing · Exit") +
       callout("v3.0", list(C.riskRules, true), "") + "</section>" +
       '<p class="tiny muted" style="margin-top:18px">' + rich(C.footnote) + "</p>" +
       "</div>";

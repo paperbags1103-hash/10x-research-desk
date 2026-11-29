@@ -6,12 +6,19 @@ Run before every publish. It does four jobs:
   1. Schema/contract check   — every data/*.json parses and carries the keys the
                                v3.0 renderer (assets/app.js) expects:
                                thesis(L0) · radar(L1) · conviction(L2) · journal(L3) · training(L4)
-  2. Grade discipline        — A/B/C/X + 6 cells. Score fields are rejected, leading
-                               evidence must carry a state (관측/부분/미관측), and a
-                               grade must not be better than its evidence allows.
-  3. Page contract           — index.html nav, app.js FILES and VIEWS all agree on
+  2. Grade discipline        — A/B/C/X + 6 cells + gate v2.2. Score fields are rejected,
+                               leading evidence must carry a state (관측/부분/미관측), and a
+                               grade must not be better than its evidence allows:
+                                 A = 증거 3/3 + Red Team 3/3 통과
+                                 B = 증거 2/3 이상 + 줄마다 1차 접촉(통과+부분 ≥2)
+                                     + 미반증 중 무효화선 미승격 0
+                                 C = 그 외
+  3. Tier discipline         — 10x/5x/2x 수익 티어는 데스크 원본(data/tier_candidates.json)을
+                               sync_v3.py가 옮긴 것이어야 하고, 각 행에 가격·산수·무효화·등급이
+                               있어야 한다.
+  4. Page contract           — index.html nav, app.js FILES and VIEWS all agree on
                                the same five tabs.
-  4. Privacy lint            — the site is a PUBLIC GitHub Pages page: no real name,
+  5. Privacy lint            — the site is a PUBLIC GitHub Pages page: no real name,
                                phone, e-mail, account size or seed amount may land in
                                a data file. Weights are %, performance is Base 100.
 
@@ -55,7 +62,19 @@ PRIVACY = [
     (re.compile(r"\d[\d,]*\s*만\s*원"), "원화 금액(계좌 규모 노출)"),
     (re.compile(r"\d[\d,]*\s*억\s*원(?!\s*(?:규모|이상|이하|대))"), "원화 금액(계좌 규모 노출)"),
     (re.compile(r"시드\s*(?:금액|자금)"), "시드 금액 표현"),
+    # --- 개인 재무·시드 관련 차단 (2026-11-30 지시: 웹에는 순수 리서치만) ---
+    (re.compile(r"(?<![\d,])(?:4,?000)\s*만"), "시드 금액 표현(4,000만)"),
+    (re.compile(r"(?<![\d,])(?:4|40)\s*억\s*(?:원|목표|자산|계좌|규모|대)"), "목표 금액 표현(4억·40억)"),
+    (re.compile(r"(?<![\d,])500\s*억\s*(?:원|목표|자산|계좌|규모|대)"), "목표 금액 표현(500억)"),
+    (re.compile(r"1,?250\s*배"), "복리 목표 표현(1,250배)"),
+    (re.compile(r"계좌\s*잔고"), "계좌 잔고 표현"),
+    (re.compile(r"(?:^|[^가-힣])시드(?![가-힣])"), "시드 표현"),
+    (re.compile(r"(?:목표|최종)\s*자산\s*(?:[\d,]|억|조)"), "목표 자산 금액"),
 ]
+
+TIER_KEYS = ["10x", "5x", "2x"]
+TIER_ROW_FIELDS = ("ticker", "name", "price", "mcap", "dd", "contradiction",
+                   "math", "base", "bull", "invalidation", "grade")
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -150,6 +169,7 @@ def check_structure(store: dict) -> None:
     check_thesis(store.get("thesis") or {})
     check_radar(store.get("radar") or {})
     check_conviction(store.get("conviction") or {})
+    check_tiers(store.get("conviction") or {})
     check_journal(store.get("journal") or {})
     check_training(store.get("training") or {})
 
@@ -367,13 +387,12 @@ def check_conviction(c: dict) -> None:
         if not item.get("invalidation"):
             errors.append(f"conviction[{tag}]: 무효화 조건 누락")
 
-        # 등급-증거 정합성: 등급이 증거보다 좋을 수 없다.
+        # 등급-증거 정합성 (게이트 v2.2): 등급이 증거보다 좋을 수 없다.
         if g == "A" and (observed < 3 or refuted < 3):
             errors.append(f"conviction[{tag}]: A인데 관측 {observed}/3 · 숫자반증 {refuted}/3")
         if g == "B" and observed < 2:
             errors.append(f"conviction[{tag}]: B인데 관측 {observed}/3 — 2개 이상 필요")
-        if g == "B" and refuted < 2:
-            errors.append(f"conviction[{tag}]: B인데 숫자반증 {refuted}/3 — 2개 이상 필요")
+        # bear 표(숫자 반증 3개)는 카드 표시용이다. 등급 판정은 red_team 게이트 한 축으로 통일(v2.2).
         if g == "X" and not item.get("xReason"):
             warnings.append(f"conviction[{tag}]: X인데 사유(xReason) 없음")
 
@@ -384,6 +403,8 @@ def check_conviction(c: dict) -> None:
             if len(lines) != 3:
                 errors.append(f"conviction[{tag}]: {g}인데 red_team 3개가 아니다({len(lines)})")
             passed = 0
+            partial = 0
+            open_unrefuted = 0
             for i, line in enumerate(lines, 1):
                 for k in ("n", "short", "refute", "status"):
                     if not line.get(k):
@@ -392,10 +413,17 @@ def check_conviction(c: dict) -> None:
                     errors.append(f"conviction[{tag}].red_team[{i}]: status '{line.get('status')}'")
                 if line.get("status") == "통과":
                     passed += 1
+                elif line.get("status") == "부분":
+                    partial += 1
+                elif line.get("status") == "미반증" and not line.get("promoted"):
+                    open_unrefuted += 1
             if g == "A" and passed < 3:
                 errors.append(f"conviction[{tag}]: A인데 Red Team 통과 {passed}/3")
-            if g == "B" and passed < 2:
-                errors.append(f"conviction[{tag}]: B인데 Red Team 통과 {passed}/3 — 2개 이상 필요")
+            if g == "B":
+                if open_unrefuted:
+                    errors.append(f"conviction[{tag}]: B인데 미반증 {open_unrefuted}개가 무효화선으로 승격되지 않았다 — C 상한")
+                if passed + partial < 2:
+                    errors.append(f"conviction[{tag}]: B인데 1차 데이터 접촉(통과+부분) {passed + partial}/3 — 2개 이상 필요")
             if not rt.get("verdict"):
                 errors.append(f"conviction[{tag}].red_team: verdict 누락")
         elif lines and len(lines) != 3:
@@ -421,6 +449,61 @@ def check_conviction(c: dict) -> None:
     for it in ticket.get("items") or []:
         if not it.get("title") or not it.get("body"):
             errors.append("conviction.ticket.items: title/body 누락")
+
+
+def check_tiers(c: dict) -> None:
+    """수익 티어 — 10x/5x/2x. 데스크 원본(tier_candidates.json)을 sync_v3.py가 옮긴 것이어야 한다."""
+    T = c.get("tiers") or {}
+    tiers = T.get("tiers") or []
+    if len(tiers) != 3:
+        errors.append(f"conviction.tiers: {len(tiers)}개 — 10x/5x/2x 3개여야 함")
+    keys = [t.get("key") for t in tiers]
+    if keys != TIER_KEYS:
+        errors.append(f"conviction.tiers: 키 {keys} — {TIER_KEYS} 순서")
+    seen_total = 0
+    for t in tiers:
+        k = t.get("key")
+        for f in ("mark", "name", "range", "frame", "note"):
+            if not t.get(f):
+                errors.append(f"conviction.tiers[{k}]: '{f}' 누락")
+        rows = t.get("rows") or []
+        if not (2 <= len(rows) <= 6):
+            errors.append(f"conviction.tiers[{k}]: {len(rows)}종 — 2~6종이어야 한 화면에 들어간다")
+        if t.get("count") != len(rows):
+            errors.append(f"conviction.tiers[{k}]: count {t.get('count')} ≠ 행 {len(rows)}")
+        seen = set()
+        for r in rows:
+            tag = r.get("ticker") or "?"
+            if tag in seen:
+                errors.append(f"conviction.tiers[{k}]: 중복 티커 {tag}")
+            seen.add(tag)
+            for f in TIER_ROW_FIELDS:
+                if r.get(f) in (None, ""):
+                    errors.append(f"conviction.tiers[{k}][{tag}]: '{f}' 누락")
+            if r.get("grade") not in GRADES:
+                errors.append(f"conviction.tiers[{k}][{tag}]: grade '{r.get('grade')}'")
+            for f in ("base", "bull"):
+                if r.get(f) and "x" not in str(r.get(f)):
+                    errors.append(f"conviction.tiers[{k}][{tag}]: {f} '{r.get(f)}' — 배수(x) 표기 필요")
+        seen_total += len(rows)
+
+    legend = T.get("legend") or []
+    if len(legend) < 2:
+        errors.append("conviction.tiers.legend: 티어·등급 해설 2줄 이상 필요")
+
+    # 데스크 원본과 동기화되었는지 — 손으로 고친 사이트 사본을 막는다.
+    src = ROOT.parent / "investment-desk" / "data" / "tier_candidates.json"
+    if src.exists():
+        try:
+            desk = json.loads(src.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"tier_candidates.json JSON 오류 — {exc.msg}")
+            desk = {}
+        if desk.get("generated_at") != T.get("generated_at"):
+            errors.append("conviction.tiers가 데스크 원본과 다르다 — python3 tools/sync_v3.py를 먼저 실행할 것")
+        desk_rows = sum(len(t.get("rows") or []) for t in desk.get("tiers") or [])
+        if desk_rows and desk_rows != seen_total:
+            errors.append(f"conviction.tiers: {seen_total}종 ≠ 데스크 원본 {desk_rows}종")
 
 
 def check_journal(j: dict) -> None:
@@ -643,9 +726,11 @@ def main() -> int:
     grades = {}
     for b in board:
         grades[b.get("grade")] = grades.get(b.get("grade"), 0) + 1
+    tier_rows = sum(len(t.get("rows") or []) for t in (((store.get("conviction") or {}).get("tiers") or {}).get("tiers") or []))
     print(f"✓ data OK — thesis {len((store.get('thesis') or {}).get('theses') or [])} · "
           f"radar {sum(len(i.get('members') or []) for i in (store.get('radar') or {}).get('industries') or [])}종목 · "
           f"conviction {len(board)} ({', '.join(f'{k} {v}' for k, v in sorted(grades.items()))}) · "
+          f"tiers {tier_rows} · "
           f"journal {len((store.get('journal') or {}).get('entries') or [])} · "
           f"training #{((store.get('training') or {}).get('today') or {}).get('no', '—')} · 경고 {len(warnings)}")
 

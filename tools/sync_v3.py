@@ -6,6 +6,11 @@ Radar tab never shows a hand-typed number:
 
     ../investment-desk/data/capex_cycle_latest.json   (SEC XBRL CAPEX/D&A)
     ../investment-desk/data/sec_latest.json           (EDGAR submissions)
+    ../investment-desk/data/tier_candidates.json      (10x/5x/2x 수익 티어)
+
+The tier block is merged into data/conviction.json (key "tiers") so the
+Conviction tab's 수익 티어 section always reflects the desk's tier file —
+the board cards stay hand-written, the tier numbers do not.
 
 Usage:  python3 tools/sync_v3.py
 """
@@ -161,6 +166,56 @@ def build_filings(sec: dict) -> dict:
         "rows": rows,
         "note": "SEC EDGAR submissions. 보유·후보뿐 아니라 공급자·경쟁자·규제기관까지 확장하는 것이 Phase 1 과제다(filings_watcher.py).",
     }
+
+
+TIER_KEYS = ("key", "mark", "name", "range", "frame", "note", "rows")
+TIER_ROW_KEYS = ("ticker", "name", "exchange", "price", "mcap", "dd", "role",
+                 "contradiction", "math", "base", "bull", "invalidation", "grade", "note")
+
+
+def build_tiers() -> dict | None:
+    """10x / 5x / 2x 수익 티어 — 데스크 파일을 그대로 옮긴다(숫자를 손으로 쓰지 않는다)."""
+    path = DESK / "data" / "tier_candidates.json"
+    if not path.exists():
+        print("! tier_candidates.json 없음 — 수익 티어 블록 생략")
+        return None
+    src = load(path)
+    tiers = []
+    for t in src.get("tiers", []):
+        missing = [k for k in TIER_KEYS if k not in t or t[k] in (None, "", [])]
+        if missing:
+            print(f"! tier '{t.get('key')}' 필수 키 누락: {missing}")
+        rows = []
+        for r in t.get("rows", []):
+            miss = [k for k in TIER_ROW_KEYS if k not in r or r[k] in (None, "")]
+            if miss:
+                print(f"! tier '{t.get('key')}' row '{r.get('ticker')}' 누락: {miss}")
+            rows.append({k: r.get(k) for k in TIER_ROW_KEYS})
+        tiers.append({
+            "key": t.get("key"), "mark": t.get("mark"), "name": t.get("name"),
+            "range": t.get("range"), "frame": t.get("frame"), "note": t.get("note"),
+            "count": len(rows), "rows": rows,
+        })
+    return {
+        "generated_at": src.get("generated_at"),
+        "as_of": src.get("as_of"),
+        "label": src.get("label"),
+        "rule": src.get("rule"),
+        "tiers": tiers,
+        "legend": src.get("legend") or [],
+        "excluded": src.get("excluded") or [],
+    }
+
+
+def merge_tiers(tiers: dict | None) -> int:
+    """conviction.json의 다른 키(보드·티켓·관찰 풀)는 건드리지 않고 tiers만 갱신."""
+    if not tiers:
+        return 0
+    path = DATA / "conviction.json"
+    conv = load(path)
+    conv["tiers"] = tiers
+    path.write_text(json.dumps(conv, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return sum(t["count"] for t in tiers.get("tiers", []))
 
 
 def build_worldview(wv: dict) -> dict:
@@ -319,6 +374,12 @@ def main() -> int:
               f"정책 후보 {worldview['policy']['candidates']} · 투자 후보 {c.get('candidate')}건")
     else:
         print("! worldview_latest.json 없음 — worldview 블록 생략(월드뷰 도구 먼저 실행)")
+
+    tiers = build_tiers()
+    if tiers:
+        n = merge_tiers(tiers)
+        parts = " / ".join(f"{t['mark']} {t['name']} {t['count']}" for t in tiers["tiers"])
+        print(f"· conviction.tiers ← {tiers['as_of']} · {n}종 ({parts})")
     return 0
 
 
