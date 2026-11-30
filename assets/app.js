@@ -158,18 +158,14 @@
   }
 
   function viewCandidates(d) {
-    var method = (d.method || []).length ? '<h2 class="sub-h">판별 기준</h2>' + kv(d.method) : "";
-    var ex = (d.examples || []).length
-      ? '<h2 class="sub-h">방법론 예시</h2><ul class="examples">' +
-        d.examples.map(function (e) {
-          return '<li><b>' + esc(e.name) + "</b><span>" + rich(e.line) + "</span></li>";
-        }).join("") + "</ul>"
-      : "";
     var paras = (d.paras || []).map(function (p) { return '<p class="lede-p">' + rich(p) + "</p>"; }).join("");
+    var body = (d.blocks || []).map(function (b) {
+      return b.t === "h" ? '<h3 class="block-h">' + esc(b.v) + "</h3>" : block(b);
+    }).join("");
 
     return '<article class="letter letter-sm">' + cover(d, false) +
       (d.status ? '<p class="status"><span class="status-dot" aria-hidden="true"></span>' + esc(d.status) + "</p>" : "") +
-      '<div class="lede">' + paras + "</div>" + method + ex +
+      '<div class="lede">' + paras + "</div>" + body +
       (d.note ? '<aside class="note">' + rich(d.note) + "</aside>" : "") +
       "</article>";
   }

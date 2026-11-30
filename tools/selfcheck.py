@@ -39,7 +39,7 @@ BLOCK_TYPES = {"p", "h", "pull", "table", "entries", "list", "note"}
 REQUIRED = {
     "meta": ["title", "updatedAt", "dataVersion"],
     "world": ["eyebrow", "title", "dek", "meta", "figures", "lede", "sections", "colophon"],
-    "candidates": ["eyebrow", "title", "status", "dek", "paras", "method", "examples", "note"],
+    "candidates": ["eyebrow", "title", "status", "dek", "paras", "blocks", "note"],
 }
 
 PRIVACY = [
@@ -206,12 +206,9 @@ def check_structure(store: dict) -> None:
         check_blocks("world", s.get("blocks"), f"§{s.get('no')}")
 
     c = store.get("candidates") or {}
-    if c.get("status") and c.get("status") not in ("선정 중", "완료"):
-        warnings.append(f"candidates.status: '{c.get('status')}' — 선정 중/완료")
-    if len(c.get("method") or []) != 5:
-        errors.append(f"candidates.method: {len(c.get('method') or [])}개 — 판별 5기준")
-    if not (1 <= len(c.get("examples") or []) <= 3):
-        warnings.append(f"candidates.examples: {len(c.get('examples') or [])}개 — 방법론 예시 1~2줄 권장")
+    if c.get("status") and not any(w in c["status"] for w in ("선정 중", "완료", "검증")):
+        warnings.append(f"candidates.status: '{c.get('status')}' — 선정 중/완료/검증 중")
+    check_blocks("candidates", c.get("blocks"), "candidates")
 
 
 def check_pages(store: dict) -> None:
