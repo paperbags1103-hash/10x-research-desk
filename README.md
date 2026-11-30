@@ -20,7 +20,10 @@ GitHub Pages(`gh-pages` 브랜치)로 서비스된다.
 ## 파일 구조
 
 ```
-index.html            셸(헤더·5탭 내비·에러 수집기)
+index.html            셸(헤더·5탭 내비·에러 수집기·PWA 메타)
+manifest.webmanifest  홈 화면 앱 매니페스트 (standalone · 다크)
+assets/icon-180.png   apple-touch-icon (180x180)
+assets/icon-512.png   설치 아이콘 (512x512)
 assets/style.css      디자인 시스템 (다크 에디토리얼 + 라임 액센트, v3.0 클래스 추가)
 assets/app.js         데이터 로더 + 5탭 렌더러 (해시 라우팅: #thesis #radar #conviction #journal #training)
 data/meta.json        사이트 메타 (updatedAt, dataVersion)
@@ -42,6 +45,13 @@ publish.sh            레이더 재생성 → 검증 → 커밋 → 푸시
 - **게이트 v2.2**: **A** = 선행증거 3/3 + Red Team 통과 3/3. **B** = 선행증거 2/3 이상 + 줄마다 1차 데이터 접촉(통과+부분 ≥2) + **미반증 중 무효화선 미승격 0**. `미반증`이 남고 승격되지 않았으면 **C 상한**. 미반증 줄은 `"promoted": true`로 무효화선 승격을 표시한다. (`cells.bear` 표는 카드 표시용 — 판정은 `red_team` 한 축.)
 - **수익 티어**: `data/conviction.json.tiers` — 10x/5x/2x 3티어, 각 2~6종. 각 행은 `price·mcap·dd·contradiction·math·base·bull·invalidation·grade`. **원본은 `../investment-desk/data/tier_candidates.json`** 이고 `tools/sync_v3.py`가 옮긴다(사이트에서 직접 고치지 않는다). `generated_at`이 원본과 다르면 selfcheck가 배포를 막는다.
 - **실전 계좌**: `journal.json.portfolio` — `stage`(id·label·singleCapPct 35·cashBufferPct·leverage 0·transition), `investedPct`·`cashPct`(합 100), `slots.max=3`, `positions[].weightPct`, `buffer.drawdownPct`, `scenarios[]`. **금액·실명은 넣지 않는다**(원천은 로컬 `../investment-desk/portfolio.md`).
+
+## 홈 화면 앱 (PWA)
+
+아이폰/안드로이드 홈 화면에 앱처럼 꺼내 쓴다. `manifest.webmanifest`(`display: standalone` · `background_color`/`theme_color` `#0A0B0D`) + `apple-touch-icon`(180) + 512 아이콘 + iOS 메타 4종(`apple-mobile-web-app-capable`·`status-bar-style: black-translucent`·`title`)이 조건이고, `selfcheck.py`의 `check_pwa()`가 아이콘 실크기(PNG 헤더)까지 검사한다.
+
+- **아이폰**: Safari로 사이트를 연 뒤 공유 → **홈 화면에 추가**.
+- 아이콘은 `assets/icon-180.png`·`icon-512.png` (다크 `#0A0B0D` + 라임 `#C8FF00` `10X`). 다시 만들려면 512·180을 같은 도안으로 생성해 덮어쓴다.
 
 ## 검증
 

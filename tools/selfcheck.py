@@ -669,6 +669,53 @@ def check_pages(store: dict) -> None:
             warnings.append(f"app.js: VIEWS에 {tab} 없음")
 
 
+def check_pwa() -> None:
+    """PWA — 홈 화면에 앱으로 설치되는 조건(manifest·아이콘·iOS 메타)."""
+    import struct
+
+    man_path = ROOT / "manifest.webmanifest"
+    if not man_path.exists():
+        errors.append("manifest.webmanifest 없음 — 홈 화면 앱 설치 불가")
+        return
+    try:
+        man = json.loads(man_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        errors.append(f"manifest.webmanifest JSON 오류 — line {exc.lineno}: {exc.msg}")
+        return
+    for k in ("name", "short_name", "start_url", "display", "background_color", "theme_color", "icons"):
+        if not man.get(k):
+            errors.append(f"manifest.webmanifest: '{k}' 누락")
+    if man.get("display") != "standalone":
+        errors.append(f"manifest.display '{man.get('display')}' — standalone이어야 앱처럼 뜼다")
+    if man.get("background_color", "").upper() != "#0A0B0D" or man.get("theme_color", "").upper() != "#0A0B0D":
+        warnings.append("manifest: 배경/테마 색이 사이트 다크(#0A0B0D)와 다르다")
+
+    sizes = set()
+    for ic in man.get("icons") or []:
+        src = ic.get("src") or ""
+        p = ROOT / src
+        if not p.exists():
+            errors.append(f"manifest icon 파일 없음: {src}")
+            continue
+        sizes.add(ic.get("sizes"))
+        head = p.read_bytes()[:24]
+        if head[:8] != b"\x89PNG\r\n\x1a\n":
+            errors.append(f"manifest icon {src}: PNG 아님")
+            continue
+        w, h = struct.unpack(">II", head[16:24])
+        if f"{w}x{h}" not in (ic.get("sizes") or ""):
+            errors.append(f"manifest icon {src}: 실제 {w}x{h} ≠ 선언 {ic.get('sizes')}")
+    for need in ("180x180", "512x512"):
+        if need not in sizes:
+            errors.append(f"manifest icons: {need} 아이콘 필요(iOS 홈화면 180 · 설치 배너 512)")
+
+    index = (ROOT / "index.html").read_text(encoding="utf-8")
+    for tag in ('rel="manifest"', 'rel="apple-touch-icon"', 'apple-mobile-web-app-capable',
+                'apple-mobile-web-app-status-bar-style', 'apple-mobile-web-app-title'):
+        if tag not in index:
+            errors.append(f"index.html: {tag} 누락 — iOS 홈 화면 설치 조건")
+
+
 def lint_privacy() -> None:
     for path in sorted(DATA.rglob("*.json")):
         text = path.read_text(encoding="utf-8")
@@ -711,6 +758,7 @@ def main() -> int:
     if not errors:
         check_structure(store)
         check_pages(store)
+    check_pwa()
     lint_privacy()
 
     for w in warnings:

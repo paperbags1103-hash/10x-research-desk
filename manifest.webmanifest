@@ -1,0 +1,27 @@
+{
+  "name": "10X Research Desk",
+  "short_name": "10X Desk",
+  "description": "물리 신호에서 시작하는 개인 투자 리서치 데스크 — 테제, 레이더, 확신 등급, 10x·5x·2x 수익 티어.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A0B0D",
+  "theme_color": "#0A0B0D",
+  "icons": [
+    {
+      "src": "assets/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
