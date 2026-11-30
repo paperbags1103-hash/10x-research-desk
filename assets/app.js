@@ -474,13 +474,40 @@
       "</div></section>";
   }
 
-  /* 경영진·오너십 (§2-c) — 창업자·내부자 매수·약속 이행·자본배분. 접힘 기본은 아니고 열어 둔다. */
-  function mgmtBlock(m) {
+  /* 경영진·오너십 (§2-c) — 창업자·내부자 매수·약속 이행·자본배분. 접힘 기본은 아니고 열어 둔다.
+     카드에는 같은 후보의 CEO 프로파일(data/ceo_profiles.json → conviction.ceo)을 함께 붙인다. */
+  function ceoProfile(ticker) {
+    var rows = ((D.conviction || {}).ceo || {}).rows || [];
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].ticker === ticker) return rows[i];
+    }
+    return null;
+  }
+
+  function ceoMini(p) {
+    if (!p) return "";
+    function line(k, v) {
+      return '<div class="tier-line"><span class="k">' + esc(k) + '</span><div class="v">' + rich(v) + "</div></div>";
+    }
+    return '<div class="ceo-mini">' +
+      '<div class="row" style="justify-content:space-between;align-items:baseline;gap:8px">' +
+      '<span class="mono tiny muted">CEO 프로파일 · 스토킹 급</span>' +
+      '<span class="ceo-total">' + esc(p.total) + '<span>/100 · ' + esc(p.rank) + "위</span></span></div>" +
+      line("인물", p.company + " · " + p.name) +
+      line("출신·이력", p.origin) +
+      line("네트워크", p.network) +
+      line("지분·매매", p.skin) +
+      line("평판", p.reputation) +
+      "</div>";
+  }
+
+  function mgmtBlock(m, ticker) {
     if (!m) return "";
     function row(k, v) {
       return '<div class="mgmt-row"><span class="k">' + esc(k) + '</span><div class="v">' + rich(v || "미확인") + "</div></div>";
     }
     return '<details class="more mgmt" open><summary>경영진 · 오너십 (§2-c) — ' + rich(m.verdict || "미확인") + "</summary>" +
+      ceoMini(ceoProfile(ticker)) +
       '<div class="mgmt-grid">' +
       row("오너십·Skin", m.ownership) + row("약속 이행", m.execution) +
       row("자본배분", m.capital) + row("정직성·소통", m.candor) +
@@ -517,7 +544,7 @@
       "</div>" +
       '<div class="res"><h5>⑥ Red Team 3개 — 숫자 반증</h5>' + bearTable(c.cells.bear) + "</div>" +
       redTeam(c.red_team) +
-      mgmtBlock(c.mgmt) +
+      mgmtBlock(c.mgmt, c.ticker) +
       '<div class="res"><h5>선행증거 (날짜·수치 없으면 빈칸)</h5>' +
       table(["지표", "최근값", "날짜", "상태"], ev, ["l", "l", "l", "l"],
         "관측 " + (c.evidence || []).filter(function (x) { return x.state === "관측"; }).length + " / 3") + "</div>" +
@@ -607,6 +634,46 @@
       "</section>";
   }
 
+  /* CEO·창업자 프로파일 — 데스크 data/ceo_profiles.json → conviction.ceo. 숫자는 sync_v3.py가 옮긴다. */
+  var CEO_AXES = [["ownership", "오너십"], ["execution", "실행"], ["capital", "자본배분"], ["network", "네트워크"], ["reputation", "평판"]];
+
+  function ceoSection(C) {
+    var ceo = (C || {}).ceo;
+    if (!ceo || !(ceo.rows || []).length) return "";
+    var rows = ceo.rows.map(function (r) {
+      var axes = CEO_AXES.map(function (a) {
+        return '<span class="tiny muted">' + esc(a[1]) + '</span> <b>' + esc((r.axes || {})[a[0]]) + "</b>";
+      }).join("<br>");
+      return [
+        "<b>" + esc(r.rank) + ". " + esc(r.name) + '</b><br><span class="tiny muted">' + esc(r.company) + " · " + esc(r.ticker) + "</span>",
+        '<span class="ceo-total">' + esc(r.total) + '<span>/100</span></span>',
+        axes,
+        rich(r.verdict)
+      ];
+    });
+    var cards = ceo.rows.map(function (r) {
+      function line(k, v) {
+        return '<div class="tier-line"><span class="k">' + esc(k) + '</span><div class="v">' + rich(v) + "</div></div>";
+      }
+      var axes = CEO_AXES.map(function (a) { return esc(a[1]) + " " + esc((r.axes || {})[a[0]]); }).join(" · ");
+      return '<article class="tier-card">' +
+        '<div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px">' +
+        '<div><b>' + esc(r.name) + '</b><br><span class="tiny muted">' + esc(r.company) + " · " + esc(r.ticker) + "</span></div>" +
+        '<span class="ceo-total">' + esc(r.total) + '<span>/100</span></span></div>' +
+        '<div class="ceo-axes mono tiny muted">' + axes + "</div>" +
+        line("출신·이력", r.origin) + line("네트워크", r.network) +
+        line("지분·매매", r.skin) + line("평판", r.reputation) + line("판정", r.verdict) +
+        "</article>";
+    }).join("");
+    return '<section class="sec">' + secHead("01-b", "CEO·창업자 프로파일", "스토킹 급 · " + ceo.rows.length + "인 · " + esc(ceo.as_of || "")) +
+      '<p class="small-lede">' + rich(ceo.rule) + "</p>" +
+      '<div class="tier-wide">' + table(["순위 · 인물", "총점", "축 점수", "판정"], rows, ["l", "r", "l", "l"]) + "</div>" +
+      '<div class="tier-cards">' + cards + "</div>" +
+      (ceo.note ? '<p class="tiny muted" style="margin:10px 0 0;line-height:1.7">' + rich(ceo.note) + "</p>" : "") +
+      '<p class="mono tiny muted" style="margin:8px 0 0">원문 — ' + esc(ceo.source || "") + "</p>" +
+      "</section>";
+  }
+
   function viewConviction() {
     var C = D.conviction;
     var grades = (C.grades || []).map(function (g) {
@@ -627,6 +694,7 @@
       '<p class="mono tiny muted" style="margin:10px 0 0">' + esc(C.rule) + "</p></section>" +
       '<section class="sec">' + secHead("00", "Action Ticket", "11/30 월요일") + ticket(C.ticket) + "</section>" +
       tierSection(C.tiers) +
+      ceoSection(C) +
       '<section class="sec">' + secHead("02", "확신 원장", boardAside(C)) +
       '<div class="stack">' + board + "</div>" +
       ((C.watchPool || []).length ? '<div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between;align-items:baseline;margin-bottom:8px;flex-wrap:wrap"><b style="font-size:15px">관찰 풀</b>' +

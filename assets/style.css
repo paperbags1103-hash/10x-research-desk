@@ -1140,3 +1140,26 @@ details.research[open] summary::before { content: "−"; }
 @media (max-width: 640px) {
   .mgmt-row { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* ---------- CEO · 창업자 프로파일 (스토킹 급) ---------- */
+.ceo-total {
+  font-family: var(--mono);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--lime);
+  white-space: nowrap;
+}
+.ceo-total span { font-size: 10px; font-weight: 500; color: var(--ink-4); letter-spacing: 0; margin-left: 2px; }
+.ceo-axes { margin: 8px 0 6px; line-height: 1.75; }
+.ceo-mini {
+  margin: 12px 0 6px;
+  border-left: 2px solid rgba(200, 255, 0, .28);
+  padding: 2px 0 2px 10px;
+}
+.ceo-mini .tier-line { grid-template-columns: 74px 1fr; }
+.ceo-mini .tier-line .k { padding-top: 3px; }
+@media (max-width: 640px) {
+  .ceo-mini { padding-left: 8px; }
+  .ceo-mini .tier-line { grid-template-columns: 1fr; gap: 2px; }
+}

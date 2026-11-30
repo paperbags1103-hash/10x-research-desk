@@ -219,6 +219,46 @@ def merge_tiers(tiers: dict | None) -> int:
     return sum(t["count"] for t in tiers.get("tiers", []))
 
 
+CEO_KEYS = ("rank", "name", "company", "ticker", "total", "axes", "origin",
+            "network", "skin", "reputation", "verdict", "tone")
+
+
+def build_ceo() -> dict | None:
+    """CEO·창업자 프로파일 — 데스크의 1차 조사 파일을 그대로 옮긴다(총점을 손으로 쓰지 않는다)."""
+    path = DESK / "data" / "ceo_profiles.json"
+    if not path.exists():
+        print("! ceo_profiles.json 없음 — CEO 프로파일 블록 생략")
+        return None
+    src = load(path)
+    rows = []
+    for r in src.get("rows", []):
+        miss = [k for k in CEO_KEYS if k not in r or r[k] in (None, "", {})]
+        if miss:
+            print(f"! ceo '{r.get('ticker')}' 누락: {miss}")
+        rows.append({k: r.get(k) for k in CEO_KEYS})
+    return {
+        "as_of": src.get("as_of"),
+        "label": src.get("label"),
+        "rule": src.get("rule"),
+        "note": src.get("note"),
+        "source": src.get("source"),
+        "generated_at": src.get("generated_at"),
+        "count": len(rows),
+        "rows": rows,
+    }
+
+
+def merge_ceo(ceo: dict | None) -> int:
+    """conviction.json의 ceo 키만 갱신한다(보드·티켓·관찰 풀은 손으로 쓴 그대로)."""
+    if not ceo:
+        return 0
+    path = DATA / "conviction.json"
+    conv = load(path)
+    conv["ceo"] = ceo
+    path.write_text(json.dumps(conv, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return ceo["count"]
+
+
 def build_worldview(wv: dict) -> dict:
     """worldview_latest.json(비뉴스 1차 원천) → 사이트용 압축 블록.
     원본의 판정·실측치를 줄이지 않고 그대로 옮기되, 긴 산문만 줄인다."""
@@ -381,6 +421,12 @@ def main() -> int:
         n = merge_tiers(tiers)
         parts = " / ".join(f"{t['mark']} {t['name']} {t['count']}" for t in tiers["tiers"])
         print(f"· conviction.tiers ← {tiers['as_of']} · {n}종 ({parts})")
+
+    ceo = build_ceo()
+    if ceo:
+        n = merge_ceo(ceo)
+        heads = ", ".join(f"{r['ticker']} {r['total']}" for r in ceo["rows"])
+        print(f"· conviction.ceo ← {ceo['as_of']} · {n}인 ({heads})")
     return 0
 
 

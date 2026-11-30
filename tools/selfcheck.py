@@ -169,6 +169,7 @@ def check_structure(store: dict) -> None:
     check_thesis(store.get("thesis") or {})
     check_radar(store.get("radar") or {})
     check_conviction(store.get("conviction") or {})
+    check_ceo(store.get("conviction") or {})
     check_tiers(store.get("conviction") or {})
     check_journal(store.get("journal") or {})
     check_training(store.get("training") or {})
@@ -510,6 +511,45 @@ def check_tiers(c: dict) -> None:
         desk_rows = sum(len(t.get("rows") or []) for t in desk.get("tiers") or [])
         if desk_rows and desk_rows != seen_total:
             errors.append(f"conviction.tiers: {seen_total}종 ≠ 데스크 원본 {desk_rows}종")
+
+
+def check_ceo(c: dict) -> None:
+    """CEO·창업자 프로파일 — 데스크 원본(ceo_profiles.json)을 sync가 옮긴 것이어야 하고,
+    축 점수의 합이 총점과 같아야 한다(손으로 총점을 고치는 것을 막는다)."""
+    ceo = c.get("ceo") or {}
+    rows = ceo.get("rows") or []
+    if not rows:
+        errors.append("conviction.ceo: CEO 프로파일 블록 없음 — data/ceo_profiles.json + sync_v3.py")
+        return
+    if len(rows) < 3:
+        errors.append(f"conviction.ceo: {len(rows)}인 — 3인 이상 필요")
+    axes_keys = ("ownership", "execution", "capital", "network", "reputation")
+    for r in rows:
+        tag = r.get("ticker") or "?"
+        for k in ("rank", "name", "company", "ticker", "total", "axes",
+                  "origin", "network", "skin", "reputation", "verdict"):
+            if r.get(k) in (None, "", {}):
+                errors.append(f"conviction.ceo[{tag}]: '{k}' 누락")
+        ax = r.get("axes") or {}
+        try:
+            s = sum(int(ax.get(k) or 0) for k in axes_keys)
+        except (TypeError, ValueError):
+            errors.append(f"conviction.ceo[{tag}]: axes 숫자 아님")
+            continue
+        if s != int(r.get("total") or 0):
+            errors.append(f"conviction.ceo[{tag}]: 축 합 {s} ≠ 총점 {r.get('total')}")
+
+    src = ROOT.parent / "investment-desk" / "data" / "ceo_profiles.json"
+    if src.exists():
+        try:
+            desk = json.loads(src.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"ceo_profiles.json JSON 오류 — {exc.msg}")
+            return
+        if desk.get("generated_at") != ceo.get("generated_at"):
+            errors.append("conviction.ceo가 데스크 원본과 다르다 — python3 tools/sync_v3.py를 먼저 실행할 것")
+        if len(desk.get("rows") or []) != len(rows):
+            errors.append(f"conviction.ceo: {len(rows)}인 ≠ 데스크 원본 {len(desk.get('rows') or [])}인")
 
 
 def check_journal(j: dict) -> None:
