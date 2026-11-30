@@ -440,7 +440,8 @@
 
   function bearTable(bears) {
     var rows = (bears || []).map(function (b) {
-      return [b.claim, b.refute, b.ok === true ? "숫자 반증" : "미반증"];
+      var verdict = b.ok === true ? "숫자 반증" : (b.ok === "부분" ? "부분" : "미반증");
+      return [b.claim, b.refute, verdict];
     });
     return table(["Bear", "숫자 반증", "판정"], rows, ["l", "l", "l"]);
   }
