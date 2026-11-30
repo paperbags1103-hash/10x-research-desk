@@ -573,14 +573,12 @@ a { color: inherit; }
 .tbl tr.is-jump:hover td { background: var(--paper-2); }
 .tbl tr.is-jump:hover td:first-child { color: var(--accent); }
 .tbl tr.is-jump:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.tbl tr.is-jump td:nth-child(2)::after {
-  content: "↓";
-  margin-left: 5px;
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--accent);
-  opacity: 0.6;
-  vertical-align: 1px;
+.tbl-hint {
+  margin: 0 0 10px;
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-4);
 }
 
 /* -------------------------------------------------------------- to-top */

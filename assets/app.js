@@ -533,6 +533,7 @@
     if (!tbl) return;
     var ths = tbl.querySelectorAll("thead th");
     if (ths.length < 2 || plain(ths[1].textContent) !== "자산") return;
+    var linked = 0;
     each(tbl.querySelectorAll("tbody tr"), function (tr) {
       var cells = tr.children;
       if (cells.length < 2) return;
@@ -552,7 +553,15 @@
           jumpTo(hit);
         }
       });
+      linked++;
     });
+    var fig = tbl.closest ? tbl.closest(".tbl") : null;
+    if (linked && fig && fig.parentNode) {
+      var hint = document.createElement("p");
+      hint.className = "tbl-hint";
+      hint.textContent = "종목 행을 누르면 해당 본문으로 바로 갑니다";
+      fig.parentNode.insertBefore(hint, fig);
+    }
   }
 
   function spy() {
