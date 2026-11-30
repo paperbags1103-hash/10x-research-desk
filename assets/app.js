@@ -543,13 +543,27 @@
       var math = '<b>' + esc(r.base) + '</b> / <span class="muted">' + esc(r.bull) + '</span><br><span class="tiny muted">' + rich(r.math) + "</span>";
       return [head, price, rich(r.contradiction), math, rich(r.invalidation), grade(r.grade)];
     });
-    return '<div class="card" style="margin-bottom:14px">' +
+    var cards = (t.rows || []).map(function (r) {
+      function line(k, v) { return '<div class="tier-line"><span class="k">' + esc(k) + '</span><div class="v">' + v + "</div></div>"; }
+      return '<article class="tier-card">' +
+        '<div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px">' +
+        '<div><b>' + esc(r.name) + '</b><br><span class="tiny muted">' + esc(r.ticker) + " · " + esc(r.exchange) + "</span>" +
+        (r.role ? '<br><span class="pill ' + (String(r.role).indexOf("실전") === 0 ? "active" : "wait") + '" style="margin-top:5px">' + esc(r.role) + "</span>" : "") + "</div>" +
+        grade(r.grade) + "</div>" +
+        line("가격 · 시총", "<b>" + esc(r.price) + '</b> <span class="tiny muted">' + esc(r.mcap) + " · " + esc(r.dd) + "</span>") +
+        line("핵심 모순", rich(r.contradiction)) +
+        line("Base / Bull", '<b>' + esc(r.base) + "</b> / " + esc(r.bull) + '<div class="tiny muted" style="margin-top:3px">' + rich(r.math) + "</div>") +
+        line("무효화선", rich(r.invalidation)) +
+        "</article>";
+    }).join("");
+    return '<div class="card tier-block" style="margin-bottom:14px">' +
       '<div class="row" style="justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px">' +
       '<div><span style="font-size:17px;font-weight:800;letter-spacing:-.02em">' + esc(t.mark) + " " + esc(t.name) + "</span>" +
       ' <span class="pill wait">' + esc(t.range) + "</span></div>" +
       '<span class="mono tiny muted">' + esc(t.count) + "종</span></div>" +
       (t.frame ? '<p class="tiny" style="margin:0 0 12px;color:var(--ink-3);line-height:1.7">' + rich(t.frame) + "</p>" : "") +
-      table(["종목", "가격 · 시총", "핵심 모순", "Base / Bull", "무효화선", "등급"], rows, ["l", "l", "l", "l", "l", "l"]) +
+      '<div class="tier-wide">' + table(["종목", "가격 · 시총", "핵심 모순", "Base / Bull", "무효화선", "등급"], rows, ["l", "l", "l", "l", "l", "l"]) + "</div>" +
+      '<div class="tier-cards">' + cards + "</div>" +
       (t.note ? '<p class="tiny muted" style="margin:10px 0 0;line-height:1.7">' + rich(t.note) + "</p>" : "") +
       "</div>";
   }

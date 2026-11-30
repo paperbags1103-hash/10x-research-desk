@@ -1081,3 +1081,43 @@ details.research[open] summary::before { content: "−"; }
 .mission-stage.on .ms-x { color: var(--lime); }
 .ms-f { font-size: 11.5px; color: var(--ink-3); margin-bottom: 8px; }
 .mission-stage p.tiny { margin: 0 0 8px; color: var(--ink-2); line-height: 1.6; }
+
+/* ---------- 수익 티어 (10x / 5x / 2x) ---------- */
+.tier-block { padding: 16px 16px 14px; }
+.tier-wide table { min-width: 860px; }
+.tier-cards { display: none; }
+.tier-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .015);
+  padding: 12px 13px;
+}
+.tier-card b { font-size: 14px; letter-spacing: -.01em; }
+.tier-line {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 8px;
+  margin: 7px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.tier-line .k {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  padding-top: 2px;
+}
+.tier-line .v { min-width: 0; }
+
+@media (max-width: 719px) {
+  .tier-block { padding: 14px 12px 12px; }
+  .tier-wide { display: none; }
+  .tier-cards { display: grid; gap: 10px; }
+  /* 섹션 헤드가 좁은 화면에서 글자 단위로 쪼개지지 않게 */
+  .sec-head { flex-wrap: wrap; }
+  .sec-head h2 { flex: 1 1 auto; min-width: 0; }
+  .sec-head .aside { margin-left: 0; white-space: normal; width: 100%; }
+}
