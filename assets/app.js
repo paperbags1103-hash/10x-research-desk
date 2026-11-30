@@ -51,11 +51,11 @@
   // #world: 최신 핵심(§00 · §09 · §10)만 펼침
   var WORLD_OPEN = { "00": true, "09": true, "10": true };
   // #candidates: 요약표 + A(PONY)·B+(DNA)·채점표를 펼침 (조건부·거부·아카이브는 접힘)
-  var CAND_OPEN = { "①": true, "②": true, "④": true };
+  var CAND_OPEN = { "①": true, "②": true, "⑤": true };
   // 후보 탭 빠른 필터 — 후보·조건부 / 거부·아카이브
   var CAND_TAG = {
-    "①": "pick", "②": "pick", "③": "pick",
-    "⑤": "drop", "⑦": "drop"
+    "①": "pick", "②": "pick", "③": "pick", "④": "pick",
+    "⑥": "drop", "⑧": "drop"
   };
   // 후보 탭 목차 칩 (번호 → 짧은 이름). 없으면 제목에서 유도한다.
   var CAND_CHIP = {
