@@ -38,7 +38,7 @@
 
   var TITLES = {
     world: "세계 변화 — 10X Research Desk",
-    candidates: "국가권력급 후보 — 10X Research Desk"
+    candidates: "차기 국가권력급 도전자 — 10X Research Desk"
   };
 
   /* ---------------------------------------------------------------- utils */
