@@ -1,7 +1,7 @@
 {
   "name": "10X Research Desk",
-  "short_name": "10X Letter",
-  "description": "주간 투자 레터 — 유동성·신용·자본주기·연방관보를 한 편으로 엮고, 후보와 무효화선을 기록한다.",
+  "short_name": "10X Desk",
+  "description": "세계 변화 · 국가권력 · 자본 대이동 분석 레터. 두 개의 탭 — 세계 변화와 국가권력급 후보.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
