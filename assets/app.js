@@ -1,20 +1,21 @@
 /* ==========================================================================
-   10X Research Desk — 두 개의 탭
-   ① 세계 변화(#world)  ② 국가권력급 후보(#candidates)
+   10X Research Desk — 세 개의 탭
+   ① 세계 변화(#world)  ② 백테스트(#backtest)  ③ 도전자 후보(#candidates)
    옛 해시(#letter #thesis #memos #conviction #tiers #archive #journal
    #radar #training #screener #rally #frontier #ledger)는 새 탭으로 조용히 넘긴다.
-   Data: data/world.json · data/candidates.json · data/meta.json
+   Data: data/world.json · data/backtest.json · data/candidates.json · data/meta.json
    ========================================================================== */
 (function () {
   "use strict";
 
-  var FILES = ["world", "candidates", "meta"];
+  var FILES = ["world", "backtest", "candidates", "meta"];
   var D = {};
   var app = document.getElementById("app");
   var currentKey = null;
 
   var ROUTES = {
     world: { view: "world", nav: "world" },
+    backtest: { view: "backtest", nav: "backtest" },
     candidates: { view: "candidates", nav: "candidates" },
     // 옛 주소 — 오류 없이 새 탭으로
     letter: { view: "world", nav: "world" },
@@ -33,12 +34,15 @@
     screener: { view: "candidates", nav: "candidates" },
     rally: { view: "candidates", nav: "candidates" },
     ledger: { view: "candidates", nav: "candidates" },
-    portfolio: { view: "candidates", nav: "candidates" }
+    portfolio: { view: "candidates", nav: "candidates" },
+    backtest_cross: { view: "backtest", nav: "backtest" },
+    cross: { view: "backtest", nav: "backtest" }
   };
 
   var TITLES = {
     world: "세계 변화 — 10X Research Desk",
-    candidates: "차기 국가권력급 도전자 — 10X Research Desk"
+    backtest: "38사례 백테스트 — 10X Research Desk",
+    candidates: "11개 게이트 재심사 — 10X Research Desk"
   };
 
   /* ---------------------------------------------------------------- utils */
@@ -171,6 +175,19 @@
       "</article>";
   }
 
+  function viewEssay(d) {
+    var paras = (d.paras || []).map(function (p) { return '<p class="lede-p">' + rich(p) + "</p>"; }).join("");
+    var body = (d.blocks || []).map(function (b) {
+      return b.t === "h" ? '<h3 class="block-h">' + esc(b.v) + "</h3>" : block(b);
+    }).join("");
+
+    return '<article class="letter">' + cover(d, true) +
+      (d.status ? '<p class="status"><span class="status-dot" aria-hidden="true"></span>' + esc(d.status) + "</p>" : "") +
+      '<div class="lede">' + paras + "</div>" + body +
+      (d.note ? '<aside class="note">' + rich(d.note) + "</aside>" : "") +
+      "</article>";
+  }
+
   /* --------------------------------------------------------------- routing */
 
   function render(key) {
@@ -180,7 +197,9 @@
       app.innerHTML = '<div class="loading"><p>레터를 찾지 못했습니다.</p></div>';
       return;
     }
-    app.innerHTML = route.view === "world" ? viewWorld(data) : viewCandidates(data);
+    app.innerHTML = route.view === "world" ? viewWorld(data)
+      : route.view === "backtest" ? viewEssay(data)
+      : viewCandidates(data);
     document.title = TITLES[route.view] || TITLES.world;
     currentKey = route.nav;
     setNav(route.nav);
