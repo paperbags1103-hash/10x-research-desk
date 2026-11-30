@@ -122,7 +122,7 @@
   // 접혀 있을 때 보여 줄 1~2줄 — 첫 문단(없으면 첫 항목)에서 뽑는다.
   function summarize(blocks) {
     var out = [], dig = "";
-    for (var i = 0; i < (blocks || []).length && out.length < 2; i++) {
+    for (var i = 0; i < (blocks || []).length && !out.length; i++) {
       var b = blocks[i], s = "";
       if (b.t === "p" || b.t === "pull" || b.t === "note") s = plain(b.v);
       else if (b.t === "entries") {
@@ -371,12 +371,13 @@
     }
 
     return '<nav class="quickbar" aria-label="빠른 목차">' +
-      '<div class="qb-row"><div class="qb-chips">' + chips + "</div></div>" +
-      '<div class="qb-row qb-sub">' + filters +
+      '<div class="qb-row"><div class="qb-chips">' + chips + "</div>" +
       '<div class="qb-tools">' +
       '<button class="qb-btn" type="button" data-act="expand">모두 펼치기</button>' +
       '<button class="qb-btn" type="button" data-act="collapse">모두 접기</button>' +
-      "</div></div></nav>";
+      "</div></div>" +
+      (filters ? '<div class="qb-row qb-sub">' + filters + "</div>" : "") +
+      "</nav>";
   }
 
   /* ---------------------------------------------------------------- views */
@@ -440,13 +441,16 @@
 
   function anchorEl(key) {
     if (!key) return null;
-    return document.getElementById(key) || app.querySelector('[data-anchor="' + key + '"]');
+    return document.getElementById(key) ||
+      document.getElementById("e-" + key) ||
+      app.querySelector('[data-anchor="' + key + '"]');
   }
 
   function setHash(anchor) {
     if (!anchor || !currentKey) return;
+    var key = anchor.indexOf("e-") === 0 ? anchor.slice(2) : anchor;
     try {
-      history.replaceState(null, "", "#" + currentKey + "/" + anchor);
+      history.replaceState(null, "", "#" + currentKey + "/" + key);
     } catch (e) { /* noop */ }
   }
 
