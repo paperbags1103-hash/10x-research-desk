@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T09:30:51+09:00",
+  "generated_at": "2026-11-30T10:30:58+09:00",
   "months": 12,
   "method": "Form 4 장내매수(P)/매도(S)만. 부여(A)·옵션행사(M)·세금원천(F) 제외. 같은 계정·같은 보고기간의 원본 4와 정정 4/A는 나중 제출분만 센다(이중 계상 방지).",
   "entities": [
@@ -476,6 +476,1137 @@
           "buy_usd": 0,
           "sell_usd": 10410771,
           "last": "2026-10-15"
+        }
+      ]
+    },
+    {
+      "ticker": "KLIC",
+      "name": "KULICKE & SOFFA INDUSTRIES INC",
+      "cik": 56978,
+      "form4_count": 58,
+      "form4_counted": 58,
+      "form4_amendments": 0,
+      "form4_superseded": 0,
+      "open_buy_usd": 0,
+      "open_buy_count": 0,
+      "open_sell_usd": 18409226,
+      "open_sell_count": 14,
+      "neutral_count": 48,
+      "net_open_usd": -18409226,
+      "insiders": [
+        {
+          "name": "Wong Lester A",
+          "role": [
+            "임원",
+            "Interim CEO and CFO"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 7302552,
+          "last": "2026-10-16"
+        },
+        {
+          "name": "WONG NELSON MUNPUN",
+          "role": [
+            "임원",
+            "Senior Vice President"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 6090937,
+          "last": "2026-10-16"
+        },
+        {
+          "name": "Yeo Mui Sung",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 3377974,
+          "last": "2026-10-07"
+        },
+        {
+          "name": "RICHARDSON DAVID JEFFREY",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 676034,
+          "last": "2026-10-07"
+        },
+        {
+          "name": "Chylak Robert Nestor",
+          "role": [
+            "임원",
+            "Senior Vice President"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 520116,
+          "last": "2026-10-19"
+        },
+        {
+          "name": "Lim Zi Yao",
+          "role": [
+            "임원",
+            "General Counsel"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 271003,
+          "last": "2026-10-16"
+        }
+      ]
+    },
+    {
+      "ticker": "VICR",
+      "name": "VICOR CORP",
+      "cik": 751978,
+      "form4_count": 161,
+      "form4_counted": 161,
+      "form4_amendments": 0,
+      "form4_superseded": 0,
+      "open_buy_usd": 0,
+      "open_buy_count": 0,
+      "open_sell_usd": 411617349,
+      "open_sell_count": 984,
+      "neutral_count": 134,
+      "net_open_usd": -411617349,
+      "insiders": [
+        {
+          "name": "VINCIARELLI PATRIZIO",
+          "role": [
+            "이사",
+            "임원",
+            "10%+",
+            "Chairman and CEO"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 346570416,
+          "last": "2026-10-05"
+        },
+        {
+          "name": "Tuozzolo Claudio",
+          "role": [
+            "이사",
+            "임원",
+            "Corp. Vice President"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 11268391,
+          "last": "2026-06-23"
+        },
+        {
+          "name": "Schmidt James F",
+          "role": [
+            "이사",
+            "임원",
+            "CFO, Treasurer, Secretary"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 7867905,
+          "last": "2026-06-29"
+        },
+        {
+          "name": "McNamara Michael",
+          "role": [
+            "이사",
+            "임원",
+            "General Manager Mfg. Ops"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 7545434,
+          "last": "2026-06-24"
+        },
+        {
+          "name": "Davies Philip D",
+          "role": [
+            "이사",
+            "임원",
+            "VP Global Sales &amp; Marketing"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 7173205,
+          "last": "2026-11-03"
+        },
+        {
+          "name": "EICHTEN ESTIA J",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 6841102,
+          "last": "2026-07-28"
+        }
+      ]
+    },
+    {
+      "ticker": "FORM",
+      "name": "FORMFACTOR INC",
+      "cik": 1039399,
+      "form4_count": 51,
+      "form4_counted": 51,
+      "form4_amendments": 0,
+      "form4_superseded": 0,
+      "open_buy_usd": 0,
+      "open_buy_count": 0,
+      "open_sell_usd": 22919051,
+      "open_sell_count": 72,
+      "neutral_count": 57,
+      "net_open_usd": -22919051,
+      "insiders": [
+        {
+          "name": "SLESSOR MIKE",
+          "role": [
+            "이사",
+            "임원",
+            "CEO"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 15758956,
+          "last": "2026-11-09"
+        },
+        {
+          "name": "Rhodes Sheri",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 1500504,
+          "last": "2026-06-04"
+        },
+        {
+          "name": "St Dennis Thomas",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 1237367,
+          "last": "2026-06-16"
+        },
+        {
+          "name": "STEVEN-WAISS KELLEY",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 1237295,
+          "last": "2026-09-04"
+        },
+        {
+          "name": "WHITE BRIAN C",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 1139748,
+          "last": "2026-05-21"
+        },
+        {
+          "name": "Obregon-Jimenez Rebeca",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 749568,
+          "last": "2026-05-22"
+        }
+      ]
+    },
+    {
+      "ticker": "RMBS",
+      "name": "RAMBUS INC",
+      "cik": 917273,
+      "form4_count": 35,
+      "form4_counted": 35,
+      "form4_amendments": 0,
+      "form4_superseded": 0,
+      "open_buy_usd": 0,
+      "open_buy_count": 0,
+      "open_sell_usd": 20046132,
+      "open_sell_count": 30,
+      "neutral_count": 28,
+      "net_open_usd": -20046132,
+      "insiders": [
+        {
+          "name": "FAN XIANZHI SEAN",
+          "role": [
+            "임원",
+            "EVP, COO"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 5751226,
+          "last": "2026-05-26"
+        },
+        {
+          "name": "Seraphin Luc",
+          "role": [
+            "이사",
+            "임원",
+            "President and CEO"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 4406884,
+          "last": "2026-04-03"
+        },
+        {
+          "name": "Higashi Emiko",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 2392850,
+          "last": "2026-06-03"
+        },
+        {
+          "name": "Sayiner Necip",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 2129638,
+          "last": "2026-06-03"
+        },
+        {
+          "name": "KISSNER CHARLES",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 1584600,
+          "last": "2026-10-05"
+        },
+        {
+          "name": "Rao Meera",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 1454859,
+          "last": "2026-04-27"
+        }
+      ]
+    },
+    {
+      "ticker": "LIFE",
+      "name": "Ethos Technologies Inc.",
+      "cik": 1788451,
+      "form4_count": 63,
+      "form4_counted": 63,
+      "form4_amendments": 0,
+      "form4_superseded": 0,
+      "open_buy_usd": 9999947,
+      "open_buy_count": 3,
+      "open_sell_usd": 109320200,
+      "open_sell_count": 100,
+      "neutral_count": 168,
+      "net_open_usd": -99320253,
+      "insiders": [
+        {
+          "name": "GV 2017 GP, L.L.C.",
+          "role": [
+            "10%+"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 35060852,
+          "last": "2026-01-30"
+        },
+        {
+          "name": "Wang Lingke",
+          "role": [
+            "이사",
+            "임원",
+            "President"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 19456585,
+          "last": "2026-11-20"
+        },
+        {
+          "name": "Colis Peter George",
+          "role": [
+            "이사",
+            "임원",
+            "CEO and Secretary"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 16328056,
+          "last": "2026-11-20"
+        },
+        {
+          "name": "GV 2019 GP, L.L.C.",
+          "role": [
+            "10%+"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 15125690,
+          "last": "2026-07-29"
+        },
+        {
+          "name": "SC US (TTGP), LTD.",
+          "role": [
+            "10%+"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 9426464,
+          "last": "2026-11-13"
+        },
+        {
+          "name": "WHEELER WILLIAM J",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 4949975,
+          "sell_usd": 0,
+          "last": "2026-08-11"
+        }
+      ]
+    },
+    {
+      "ticker": "TMDX",
+      "name": "TransMedics Group, Inc.",
+      "cik": 1756262,
+      "form4_count": 25,
+      "form4_counted": 25,
+      "form4_amendments": 0,
+      "form4_superseded": 0,
+      "open_buy_usd": 109058,
+      "open_buy_count": 1,
+      "open_sell_usd": 4718154,
+      "open_sell_count": 13,
+      "neutral_count": 21,
+      "net_open_usd": -4609096,
+      "insiders": [
+        {
+          "name": "Weill David",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 109058,
+          "sell_usd": 1217494,
+          "last": "2026-09-14"
+        },
+        {
+          "name": "Hernandez Gerardo",
+          "role": [
+            "임원",
+            "Chief Financial Officer"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 1245832,
+          "last": "2026-07-14"
+        },
+        {
+          "name": "Gunderson Thomas J.",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 722377,
+          "last": "2026-06-17"
+        },
+        {
+          "name": "Ranganath Anil P.",
+          "role": [
+            "임원",
+            "See remarks"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 555860,
+          "last": "2026-03-04"
+        },
+        {
+          "name": "Corcoran Nicholas",
+          "role": [
+            "임원",
+            "See remarks"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 412630,
+          "last": "2026-07-14"
+        },
+        {
+          "name": "TOBIN JAMES R",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 385464,
+          "last": "2026-11-12"
+        }
+      ]
+    },
+    {
+      "ticker": "ATEN",
+      "name": "A10 Networks, Inc.",
+      "cik": 1580808,
+      "form4_count": 35,
+      "form4_counted": 35,
+      "form4_amendments": 3,
+      "form4_superseded": 0,
+      "open_buy_usd": 0,
+      "open_buy_count": 0,
+      "open_sell_usd": 3277728,
+      "open_sell_count": 7,
+      "neutral_count": 45,
+      "net_open_usd": -3277728,
+      "insiders": [
+        {
+          "name": "Trivedi Dhrupad",
+          "role": [
+            "이사",
+            "임원",
+            "Chief Executive Officer"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 2060000,
+          "last": "2026-05-15"
+        },
+        {
+          "name": "Singer Eric",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 672033,
+          "last": "2026-05-06"
+        },
+        {
+          "name": "Weber Robert Scott",
+          "role": [
+            "임원",
+            "General Counsel"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 392436,
+          "last": "2026-08-12"
+        },
+        {
+          "name": "Wolf Dana Elizabeth",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 153259,
+          "last": "2026-11-24"
+        },
+        {
+          "name": "Khoury Sheen George",
+          "role": [
+            "임원",
+            "Executive VP, Sales and Mktg"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 0,
+          "last": "2026-02-13"
+        },
+        {
+          "name": "Caron Michelle Elizabeth",
+          "role": [
+            "임원",
+            "Chief Financial Officer"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 0,
+          "last": "2026-10-07"
+        }
+      ]
+    },
+    {
+      "ticker": "AVEX",
+      "name": "AEVEX Corp.",
+      "cik": 2096300,
+      "form4_count": 21,
+      "form4_counted": 20,
+      "form4_amendments": 1,
+      "form4_superseded": 1,
+      "open_buy_usd": 1700287,
+      "open_buy_count": 6,
+      "open_sell_usd": 59097180,
+      "open_sell_count": 1,
+      "neutral_count": 15,
+      "net_open_usd": -57396892,
+      "insiders": [
+        {
+          "name": "MADISON DEARBORN PARTNERS LLC",
+          "role": [
+            "10%+"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 59097180,
+          "last": "2026-06-08"
+        },
+        {
+          "name": "Raduenz Brian",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 1000000,
+          "sell_usd": 0,
+          "last": "2026-06-08"
+        },
+        {
+          "name": "Booth Todd",
+          "role": [
+            "임원",
+            "Chief Financial Officer"
+          ],
+          "buy_usd": 260000,
+          "sell_usd": 0,
+          "last": "2026-05-14"
+        },
+        {
+          "name": "Hush Brett P",
+          "role": [
+            "임원",
+            "See Remarks"
+          ],
+          "buy_usd": 200000,
+          "sell_usd": 0,
+          "last": "2026-05-14"
+        },
+        {
+          "name": "Wells Charles Roger IV",
+          "role": [
+            "이사",
+            "임원",
+            "Chief Executive Officer"
+          ],
+          "buy_usd": 124927,
+          "sell_usd": 0,
+          "last": "2026-11-25"
+        },
+        {
+          "name": "Morrison Christine M.",
+          "role": [
+            "임원",
+            "Chief Legal Officer"
+          ],
+          "buy_usd": 102361,
+          "sell_usd": 0,
+          "last": "2026-11-20"
+        }
+      ]
+    },
+    {
+      "ticker": "AMSC",
+      "name": "AMERICAN SUPERCONDUCTOR CORP /DE/",
+      "cik": 880807,
+      "form4_count": 15,
+      "form4_counted": 15,
+      "form4_amendments": 0,
+      "form4_superseded": 0,
+      "open_buy_usd": 0,
+      "open_buy_count": 0,
+      "open_sell_usd": 7795573,
+      "open_sell_count": 25,
+      "neutral_count": 9,
+      "net_open_usd": -7795573,
+      "insiders": [
+        {
+          "name": "McGahn Daniel P",
+          "role": [
+            "이사",
+            "임원",
+            "Chairman, President and CEO"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 5320652,
+          "last": "2026-06-11"
+        },
+        {
+          "name": "Kosiba John W JR",
+          "role": [
+            "임원",
+            "SVP, CFO &amp; Treasurer"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 2317580,
+          "last": "2026-06-11"
+        },
+        {
+          "name": "Dambier Laura A.",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 150520,
+          "last": "2026-06-12"
+        },
+        {
+          "name": "OLIVER DAVID R JR",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 6820,
+          "last": "2026-04-07"
+        },
+        {
+          "name": "House Arthur H",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 0,
+          "last": "2026-04-07"
+        },
+        {
+          "name": "Klein Margaret D.",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 0,
+          "last": "2026-04-07"
+        }
+      ]
+    },
+    {
+      "ticker": "NGS",
+      "name": "NATURAL GAS SERVICES GROUP INC",
+      "cik": 1084991,
+      "form4_count": 35,
+      "form4_counted": 34,
+      "form4_amendments": 1,
+      "form4_superseded": 1,
+      "open_buy_usd": 301299,
+      "open_buy_count": 7,
+      "open_sell_usd": 5057081,
+      "open_sell_count": 5,
+      "neutral_count": 22,
+      "net_open_usd": -4755782,
+      "insiders": [
+        {
+          "name": "Taylor Stephen Charles",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 5057081,
+          "last": "2026-06-09"
+        },
+        {
+          "name": "HOLLEY JEAN K",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 100088,
+          "sell_usd": 0,
+          "last": "2026-06-11"
+        },
+        {
+          "name": "Jacobs Justin",
+          "role": [
+            "임원",
+            "Chief Executive Officer"
+          ],
+          "buy_usd": 94056,
+          "sell_usd": 0,
+          "last": "2026-11-27"
+        },
+        {
+          "name": "JACKSON JOHN EARL",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 57790,
+          "sell_usd": 0,
+          "last": "2026-11-13"
+        },
+        {
+          "name": "TRINGALI DONALD J",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 49366,
+          "sell_usd": 0,
+          "last": "2026-11-17"
+        },
+        {
+          "name": "Eckert Ian M",
+          "role": [
+            "임원",
+            "Chief Financial Officer"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 0,
+          "last": "2026-03-16"
+        }
+      ]
+    },
+    {
+      "ticker": "BLBD",
+      "name": "Blue Bird Corp",
+      "cik": 1589526,
+      "form4_count": 27,
+      "form4_counted": 27,
+      "form4_amendments": 0,
+      "form4_superseded": 0,
+      "open_buy_usd": 62476,
+      "open_buy_count": 3,
+      "open_sell_usd": 2332059,
+      "open_sell_count": 7,
+      "neutral_count": 30,
+      "net_open_usd": -2269582,
+      "insiders": [
+        {
+          "name": "Radulescu Razvan",
+          "role": [
+            "임원",
+            "Chief Financial Officer"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 1003030,
+          "last": "2026-02-20"
+        },
+        {
+          "name": "Horlock Phil",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 775489,
+          "last": "2025-12-16"
+        },
+        {
+          "name": "Sanfrey Jeffrey Scott",
+          "role": [
+            "임원",
+            "Chief Operating Officer"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 553540,
+          "last": "2026-09-18"
+        },
+        {
+          "name": "Thau Daniel Mark",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 62476,
+          "sell_usd": 0,
+          "last": "2026-08-13"
+        },
+        {
+          "name": "Scartz Ted",
+          "role": [
+            "임원",
+            "SVP General Counsel"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 0,
+          "last": "2025-12-16"
+        },
+        {
+          "name": "Wyskiel John",
+          "role": [
+            "이사",
+            "임원",
+            "President &amp; CEO"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 0,
+          "last": "2025-12-04"
+        }
+      ]
+    },
+    {
+      "ticker": "TPB",
+      "name": "Turning Point Brands, Inc.",
+      "cik": 1290677,
+      "form4_count": 22,
+      "form4_counted": 22,
+      "form4_amendments": 0,
+      "form4_superseded": 0,
+      "open_buy_usd": 0,
+      "open_buy_count": 0,
+      "open_sell_usd": 4086020,
+      "open_sell_count": 4,
+      "neutral_count": 52,
+      "net_open_usd": -4086020,
+      "insiders": [
+        {
+          "name": "Glazek David Edward",
+          "role": [
+            "이사",
+            "임원",
+            "Executive Chairman"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 3307800,
+          "last": "2026-03-04"
+        },
+        {
+          "name": "Wigginton Brian",
+          "role": [
+            "임원",
+            "Sr VP Finance &amp; CAO"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 366680,
+          "last": "2026-05-13"
+        },
+        {
+          "name": "Diao H.C. Charles",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 216400,
+          "last": "2026-05-13"
+        },
+        {
+          "name": "Flynn Andrew",
+          "role": [
+            "임원",
+            "Chief Financial Officer"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 195140,
+          "last": "2026-03-04"
+        },
+        {
+          "name": "Purdy Graham",
+          "role": [
+            "이사",
+            "임원",
+            "President and CEO"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 0,
+          "last": "2026-03-26"
+        },
+        {
+          "name": "Cushman Brittani",
+          "role": [
+            "임원",
+            "Sr VP, General Counsel"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 0,
+          "last": "2026-03-05"
+        }
+      ]
+    },
+    {
+      "ticker": "LEGH",
+      "name": "Legacy Housing Corp",
+      "cik": 1436208,
+      "form4_count": 8,
+      "form4_counted": 8,
+      "form4_amendments": 0,
+      "form4_superseded": 0,
+      "open_buy_usd": 0,
+      "open_buy_count": 0,
+      "open_sell_usd": 142448,
+      "open_sell_count": 1,
+      "neutral_count": 8,
+      "net_open_usd": -142448,
+      "insiders": [
+        {
+          "name": "Hodgson 2015 Grandchild Trust",
+          "role": [
+            "10%+"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 142448,
+          "last": "2026-11-27"
+        },
+        {
+          "name": "Langbert Jon",
+          "role": [
+            "임원",
+            "Chief Financial Officer"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 0,
+          "last": "2026-03-10"
+        },
+        {
+          "name": "Howton Skyler Michelle",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 0,
+          "last": "2026-08-26"
+        },
+        {
+          "name": "Stouder Jeffrey Kyle",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 0,
+          "last": "2026-11-23"
+        },
+        {
+          "name": "Ferguson Brian",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 0,
+          "last": "2026-11-23"
+        },
+        {
+          "name": "McCallon Darren M.",
+          "role": [
+            "임원",
+            "Chief Financial Officer"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 0,
+          "last": "2026-11-20"
+        }
+      ]
+    },
+    {
+      "ticker": "BLZE",
+      "name": "Backblaze, Inc.",
+      "cik": 1462056,
+      "form4_count": 22,
+      "form4_counted": 21,
+      "form4_amendments": 1,
+      "form4_superseded": 1,
+      "open_buy_usd": 0,
+      "open_buy_count": 0,
+      "open_sell_usd": 236746,
+      "open_sell_count": 2,
+      "neutral_count": 28,
+      "net_open_usd": -236746,
+      "insiders": [
+        {
+          "name": "Budman Gleb",
+          "role": [
+            "이사",
+            "임원",
+            "CEO and Chairperson"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 203366,
+          "last": "2026-11-23"
+        },
+        {
+          "name": "Suidan Marc",
+          "role": [
+            "임원",
+            "Chief Financial Officer"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 33380,
+          "last": "2026-11-23"
+        },
+        {
+          "name": "Spraggins Daniel",
+          "role": [
+            "임원",
+            "Senior VP of Engineering"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 0,
+          "last": "2026-03-11"
+        },
+        {
+          "name": "D An Evelyn",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 0,
+          "last": "2026-06-01"
+        },
+        {
+          "name": "FRY EARL E",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 0,
+          "last": "2026-06-01"
+        },
+        {
+          "name": "Carter Miller Jocelyn",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 0,
+          "last": "2026-06-01"
+        }
+      ]
+    },
+    {
+      "ticker": "AFYA",
+      "name": "Afya Ltd",
+      "cik": 1771007,
+      "form4_count": 25,
+      "form4_counted": 25,
+      "form4_amendments": 0,
+      "form4_superseded": 0,
+      "open_buy_usd": 0,
+      "open_buy_count": 0,
+      "open_sell_usd": 3251480,
+      "open_sell_count": 20,
+      "neutral_count": 20,
+      "net_open_usd": -3251480,
+      "insiders": [
+        {
+          "name": "Junior Lelio de Souza",
+          "role": [
+            "임원",
+            "Vice President"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 1802666,
+          "last": "2026-07-06"
+        },
+        {
+          "name": "Gibbon Virgilio Deloy Capobianco",
+          "role": [
+            "임원",
+            "Chief Executive Officer"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 748835,
+          "last": "2026-05-11"
+        },
+        {
+          "name": "GRIFO DE SOUSA ANIBAL JOSE",
+          "role": [
+            "임원",
+            "VP Legal, Comp., &amp; Gov Rel."
+          ],
+          "buy_usd": 0,
+          "sell_usd": 291770,
+          "last": "2026-05-11"
+        },
+        {
+          "name": "Blanco Luis Andre Carpintero",
+          "role": [
+            "임원",
+            "Chief Financial Officer"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 152000,
+          "last": "2026-05-11"
+        },
+        {
+          "name": "Basolli Gomiero Mirella",
+          "role": [
+            "임원",
+            "Vice President"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 148000,
+          "last": "2026-06-30"
+        },
+        {
+          "name": "FERREIRA SANTOS WELDER",
+          "role": [
+            "임원",
+            "Controller"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 108209,
+          "last": "2026-10-06"
         }
       ]
     }

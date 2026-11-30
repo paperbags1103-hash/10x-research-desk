@@ -411,7 +411,7 @@
             '<span class="ti-role">' + esc(r.role) + "</span></div>";
         }).join("") + "</div></section>";
     });
-    html += appendix("tiers", "12종 전체 산수·무효화선 표");
+    html += appendix("tiers", "15종 전체 산수·무효화선 표");
     if ((T.excluded || []).length) {
       html += '<section class="tier-block"><div class="tier-head"><span class="tier-name">티어 밖</span></div>' +
         '<div class="tierlist">' + T.excluded.map(function (e) {
