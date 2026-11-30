@@ -1163,3 +1163,10 @@ details.research[open] summary::before { content: "−"; }
   .ceo-mini { padding-left: 8px; }
   .ceo-mini .tier-line { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* CEO 프로파일 표 — 긴 산문이 섞이므로 셀을 위로 정렬하고 열 폭을 고정한다 */
+.ceo-table td, .ceo-table th { vertical-align: top; }
+.ceo-table table { min-width: 780px; }
+.ceo-table td:nth-child(1) { width: 24%; }
+.ceo-table td:nth-child(2) { width: 64px; white-space: nowrap; }
+.ceo-table td:nth-child(3) { width: 30%; line-height: 1.9; }

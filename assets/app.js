@@ -643,7 +643,7 @@
     var rows = ceo.rows.map(function (r) {
       var axes = CEO_AXES.map(function (a) {
         return '<span class="tiny muted">' + esc(a[1]) + '</span> <b>' + esc((r.axes || {})[a[0]]) + "</b>";
-      }).join("<br>");
+      }).join(" · ");
       return [
         "<b>" + esc(r.rank) + ". " + esc(r.name) + '</b><br><span class="tiny muted">' + esc(r.company) + " · " + esc(r.ticker) + "</span>",
         '<span class="ceo-total">' + esc(r.total) + '<span>/100</span></span>',
@@ -667,7 +667,7 @@
     }).join("");
     return '<section class="sec">' + secHead("01-b", "CEO·창업자 프로파일", "스토킹 급 · " + ceo.rows.length + "인 · " + esc(ceo.as_of || "")) +
       '<p class="small-lede">' + rich(ceo.rule) + "</p>" +
-      '<div class="tier-wide">' + table(["순위 · 인물", "총점", "축 점수", "판정"], rows, ["l", "r", "l", "l"]) + "</div>" +
+      '<div class="tier-wide ceo-table">' + table(["순위 · 인물", "총점", "축 점수 (오너십·실행·자본배분·네트워크·평판)", "판정"], rows, ["l", "r", "l", "l"]) + "</div>" +
       '<div class="tier-cards">' + cards + "</div>" +
       (ceo.note ? '<p class="tiny muted" style="margin:10px 0 0;line-height:1.7">' + rich(ceo.note) + "</p>" : "") +
       '<p class="mono tiny muted" style="margin:8px 0 0">원문 — ' + esc(ceo.source || "") + "</p>" +
