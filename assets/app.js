@@ -78,7 +78,9 @@
       '<p class="eyebrow">' + esc(d.eyebrow) + (d.kicker ? '<span class="kicker">' + esc(d.kicker) + "</span>" : "") + "</p>" +
       "<h1>" + esc(d.title) + "</h1>" +
       '<p class="dek">' + rich(d.dek) + "</p>" +
-      (d.meta ? '<p class="cover-meta">' + d.meta.map(esc).join('<span class="dot">·</span>') + "</p>" : "") +
+      (d.meta ? '<p class="cover-meta">' + d.meta.map(function (m, i) {
+        return '<span class="mi">' + esc(m) + (i < d.meta.length - 1 ? '<i class="dot">·</i>' : "") + "</span>";
+      }).join("") + "</p>" : "") +
       (figs ? '<div class="figures">' + figs + "</div>" : "") +
       "</header>";
   }
@@ -185,7 +187,7 @@
     document.title = TITLES[route.view] || TITLES.world;
     currentKey = route.nav;
     setNav(route.nav);
-    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+    window.scrollTo(0, 0);
   }
 
   function setNav(nav) {
