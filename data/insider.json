@@ -1,0 +1,483 @@
+{
+  "generated_at": "2026-11-30T09:30:51+09:00",
+  "months": 12,
+  "method": "Form 4 장내매수(P)/매도(S)만. 부여(A)·옵션행사(M)·세금원천(F) 제외. 같은 계정·같은 보고기간의 원본 4와 정정 4/A는 나중 제출분만 센다(이중 계상 방지).",
+  "entities": [
+    {
+      "ticker": "HAWK",
+      "name": "HawkEye 360, Inc.",
+      "cik": 1750704,
+      "form4_count": 31,
+      "form4_counted": 30,
+      "form4_amendments": 1,
+      "form4_superseded": 1,
+      "open_buy_usd": 563405,
+      "open_buy_count": 10,
+      "open_sell_usd": 3193257,
+      "open_sell_count": 6,
+      "neutral_count": 74,
+      "net_open_usd": -2629852,
+      "insiders": [
+        {
+          "name": "Serafini John Sheldon",
+          "role": [
+            "이사",
+            "임원",
+            "President and CEO"
+          ],
+          "buy_usd": 24620,
+          "sell_usd": 1364992,
+          "last": "2026-11-16"
+        },
+        {
+          "name": "MONEY ARTHUR L",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 1247150,
+          "last": "2026-11-17"
+        },
+        {
+          "name": "Finelli Francis Alphonse",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 439194,
+          "sell_usd": 0,
+          "last": "2026-11-18"
+        },
+        {
+          "name": "Turner Michael S.",
+          "role": [
+            "임원",
+            "Chief Legal Officer"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 430802,
+          "last": "2026-09-17"
+        },
+        {
+          "name": "Searle Craig Chih-Meng",
+          "role": [
+            "임원",
+            "Chief Financial Officer"
+          ],
+          "buy_usd": 10001,
+          "sell_usd": 150313,
+          "last": "2026-11-16"
+        },
+        {
+          "name": "Shames Jonathan",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 49886,
+          "sell_usd": 0,
+          "last": "2026-11-18"
+        }
+      ]
+    },
+    {
+      "ticker": "KTOS",
+      "name": "KRATOS DEFENSE & SECURITY SOLUTIONS, INC.",
+      "cik": 1069258,
+      "form4_count": 115,
+      "form4_counted": 115,
+      "form4_amendments": 0,
+      "form4_superseded": 0,
+      "open_buy_usd": 201091,
+      "open_buy_count": 1,
+      "open_sell_usd": 134631429,
+      "open_sell_count": 275,
+      "neutral_count": 168,
+      "net_open_usd": -134430338,
+      "insiders": [
+        {
+          "name": "DEMARCO ERIC M",
+          "role": [
+            "이사",
+            "임원",
+            "President &amp; CEO"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 82681874,
+          "last": "2026-08-14"
+        },
+        {
+          "name": "HOGLUND WILLIAM A",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 7747367,
+          "last": "2026-11-19"
+        },
+        {
+          "name": "Lund Deanna H",
+          "role": [
+            "이사",
+            "임원",
+            "EVP &amp; CFO"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 7459090,
+          "last": "2026-10-28"
+        },
+        {
+          "name": "Fendley Steven S.",
+          "role": [
+            "임원",
+            "President, US Division"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 7320015,
+          "last": "2026-11-13"
+        },
+        {
+          "name": "Carrai Phillip D",
+          "role": [
+            "임원",
+            "President, STC Division"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 6410917,
+          "last": "2026-11-18"
+        },
+        {
+          "name": "Rock Stacey G",
+          "role": [
+            "임원",
+            "President, KTT Division"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 4908167,
+          "last": "2026-07-02"
+        }
+      ]
+    },
+    {
+      "ticker": "AVAV",
+      "name": "AeroVironment Inc",
+      "cik": 1368622,
+      "form4_count": 53,
+      "form4_counted": 51,
+      "form4_amendments": 3,
+      "form4_superseded": 2,
+      "open_buy_usd": 0,
+      "open_buy_count": 0,
+      "open_sell_usd": 1968003,
+      "open_sell_count": 20,
+      "neutral_count": 43,
+      "net_open_usd": -1968003,
+      "insiders": [
+        {
+          "name": "PAGE STEPHEN F",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 957004,
+          "last": "2026-09-17"
+        },
+        {
+          "name": "McDonnell Kevin Patrick",
+          "role": [
+            "임원",
+            "CFO"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 818803,
+          "last": "2026-03-11"
+        },
+        {
+          "name": "Shackley Brian Charles",
+          "role": [
+            "임원",
+            "Chief Accounting Officer"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 192196,
+          "last": "2026-09-17"
+        },
+        {
+          "name": "Smith Robert Fendlay",
+          "role": [
+            "임원",
+            "Chief Operating Officer"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 0,
+          "last": "2026-07-06"
+        },
+        {
+          "name": "Nawabi Wahid",
+          "role": [
+            "이사",
+            "임원",
+            "Chair, President and CEO"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 0,
+          "last": "2026-07-15"
+        },
+        {
+          "name": "Brown Melissa Ann",
+          "role": [
+            "임원",
+            "EVP, Chief Legal Officer"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 0,
+          "last": "2026-07-15"
+        }
+      ]
+    },
+    {
+      "ticker": "POWL",
+      "name": "POWELL INDUSTRIES INC",
+      "cik": 80420,
+      "form4_count": 53,
+      "form4_counted": 53,
+      "form4_amendments": 0,
+      "form4_superseded": 0,
+      "open_buy_usd": 0,
+      "open_buy_count": 0,
+      "open_sell_usd": 69455233,
+      "open_sell_count": 73,
+      "neutral_count": 38,
+      "net_open_usd": -69455233,
+      "insiders": [
+        {
+          "name": "POWELL THOMAS W",
+          "role": [
+            "10%+"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 50956087,
+          "last": "2026-06-26"
+        },
+        {
+          "name": "COPE BRETT ALAN",
+          "role": [
+            "이사",
+            "임원",
+            "President &amp; CEO"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 7237863,
+          "last": "2026-10-02"
+        },
+        {
+          "name": "METCALF MICHAEL WILLIAM",
+          "role": [
+            "임원",
+            "Exec Vice President"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 2864848,
+          "last": "2026-10-02"
+        },
+        {
+          "name": "McKertcher Terry B",
+          "role": [
+            "임원",
+            "Vice President, Operations"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 2387654,
+          "last": "2026-10-02"
+        },
+        {
+          "name": "Williams Richard E",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 2027604,
+          "last": "2026-08-17"
+        },
+        {
+          "name": "Mauney William Marshall Jr",
+          "role": [
+            "임원",
+            "Vice President, R&amp;D"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 1860896,
+          "last": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "ticker": "CRCL",
+      "name": "Circle Internet Group, Inc.",
+      "cik": 1876042,
+      "form4_count": 171,
+      "form4_counted": 170,
+      "form4_amendments": 1,
+      "form4_superseded": 1,
+      "open_buy_usd": 0,
+      "open_buy_count": 0,
+      "open_sell_usd": 301465404,
+      "open_sell_count": 367,
+      "neutral_count": 156,
+      "net_open_usd": -301465404,
+      "insiders": [
+        {
+          "name": "Neville Patrick Sean",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 120378261,
+          "last": "2026-09-25"
+        },
+        {
+          "name": "Chandhok Nikhil",
+          "role": [
+            "임원",
+            "Chief Product &amp; Tech. Officer"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 62423287,
+          "last": "2026-11-10"
+        },
+        {
+          "name": "Allaire Jeremy",
+          "role": [
+            "이사",
+            "임원",
+            "Chairman and CEO"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 31594741,
+          "last": "2026-11-13"
+        },
+        {
+          "name": "Tarbert Heath",
+          "role": [
+            "임원",
+            "President"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 24367520,
+          "last": "2026-11-03"
+        },
+        {
+          "name": "Fox-Geen Jeremy",
+          "role": [
+            "임원",
+            "Chief Financial Officer"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 19226688,
+          "last": "2026-11-03"
+        },
+        {
+          "name": "BURNS M MICHELE",
+          "role": [
+            "이사"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 17910424,
+          "last": "2026-08-21"
+        }
+      ]
+    },
+    {
+      "ticker": "ALM",
+      "name": "Almonty Industries Inc.",
+      "cik": 1670061,
+      "form4_count": 0,
+      "form4_counted": 0,
+      "form4_amendments": 0,
+      "form4_superseded": 0,
+      "open_buy_usd": 0,
+      "open_buy_count": 0,
+      "open_sell_usd": 0,
+      "open_sell_count": 0,
+      "neutral_count": 0,
+      "net_open_usd": 0,
+      "insiders": []
+    },
+    {
+      "ticker": "MU",
+      "name": "MICRON TECHNOLOGY INC",
+      "cik": 723125,
+      "form4_count": 60,
+      "form4_counted": 60,
+      "form4_amendments": 0,
+      "form4_superseded": 0,
+      "open_buy_usd": 7821723,
+      "open_buy_count": 3,
+      "open_sell_usd": 338527290,
+      "open_sell_count": 293,
+      "neutral_count": 85,
+      "net_open_usd": -330705567,
+      "insiders": [
+        {
+          "name": "MEHROTRA SANJAY",
+          "role": [
+            "이사",
+            "임원",
+            "President and CEO"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 182286216,
+          "last": "2026-10-15"
+        },
+        {
+          "name": "ARNZEN APRIL S",
+          "role": [
+            "임원",
+            "EVP and Chief People Officer"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 61409585,
+          "last": "2026-10-15"
+        },
+        {
+          "name": "Sadana Sumit",
+          "role": [
+            "임원",
+            "EVP and Chief Business Officer"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 34874016,
+          "last": "2026-08-20"
+        },
+        {
+          "name": "Deboer Scott J",
+          "role": [
+            "임원",
+            "Pres. &amp; Chief Tech &amp; Prod Offr"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 25690216,
+          "last": "2026-10-20"
+        },
+        {
+          "name": "RAY MICHAEL CHARLES",
+          "role": [
+            "임원",
+            "SVP, Chief Legal Officer"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 14970654,
+          "last": "2026-10-15"
+        },
+        {
+          "name": "BHATIA MANISH H",
+          "role": [
+            "임원",
+            "EVP, Global Operations"
+          ],
+          "buy_usd": 0,
+          "sell_usd": 10410771,
+          "last": "2026-10-15"
+        }
+      ]
+    }
+  ]
+}

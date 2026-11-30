@@ -427,6 +427,31 @@ def main() -> int:
         n = merge_ceo(ceo)
         heads = ", ".join(f"{r['ticker']} {r['total']}" for r in ceo["rows"])
         print(f"· conviction.ceo ← {ceo['as_of']} · {n}인 ({heads})")
+
+    # 편집형 레터 — 산문은 tools/letter_build.py, 수치는 위에서 갱신한 데이터에서 읽는다.
+    from letter_build import build_letter  # 같은 폴더(스크립트 디렉터리는 sys.path에 있다)
+
+    macro_path = DESK / "data" / "macro_latest.json"
+    krx_path = DESK / "data" / "krx_latest.json"
+    letter = build_letter(
+        load(DATA / "conviction.json"),
+        load(DATA / "thesis.json"),
+        load(DATA / "journal.json"),
+        load(DATA / "training.json"),
+        load(wv_path) if wv_path.exists() else {},
+        load(macro_path) if macro_path.exists() else {},
+        load(krx_path) if krx_path.exists() else {},
+    )
+    (DATA / "letter.json").write_text(json.dumps(letter, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # Form 4 원시 집계(메모 부록용) — 데스크 파일을 그대로 복사한다.
+    ins_path = DESK / "data" / "insider_flow_latest.json"
+    if ins_path.exists():
+        (DATA / "insider.json").write_text(
+            json.dumps(load(ins_path), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"· insider.json ← {load(ins_path).get('generated_at', '')}")
+    print(f"· letter.json ← {letter['issue']['edition']} · "
+          f"부 {len(letter['parts'])} · 메모 {len(letter['memos'])} · 방아쇠 {len(letter['parts'][2]['triggers'])}")
     return 0
 
 

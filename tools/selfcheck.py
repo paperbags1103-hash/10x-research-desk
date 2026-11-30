@@ -47,9 +47,12 @@ REQUIRED = {
     "conviction": ["asOf", "eyebrow", "headline", "lede", "stats", "grades", "board", "riskRules", "ticket"],
     "journal": ["asOf", "eyebrow", "headline", "lede", "stats", "format", "rubric", "backfill", "entries", "monthly", "calendar", "ledger", "portfolio"],
     "training": ["asOf", "eyebrow", "headline", "lede", "stats", "today", "rhythm", "principles", "archive"],
+    "letter": ["issue", "summary", "parts", "memos", "tiersIntro", "archive", "colophon"],
+    "insider": [],
 }
 
-TABS = ["thesis", "radar", "conviction", "journal", "training"]
+TABS = ["letter", "memos", "tiers", "archive"]
+LEGACY = ["thesis", "radar", "conviction", "journal", "training"]
 GRADES = {"A", "B", "C", "X"}
 STATES = {"관측", "부분", "미관측"}
 RED_TEAM_STATUS = {"통과", "부분", "미반증"}
@@ -690,11 +693,16 @@ def check_training(t: dict) -> None:
 
 
 def check_pages(store: dict) -> None:
-    """index.html 탭 · app.js FILES/VIEWS · data 파일이 같은 5개 탭을 가리키는지."""
+    """index.html 내비 · app.js 라우터 · data 파일이 같은 4개 섹션을 가리키는지.
+
+    해시는 Letter(#letter) · Memos(#memos) · Tiers(#tiers) · Archive(#archive) 네 개이고,
+    옛 해시(#thesis #conviction #journal #radar #training)는 app.js ROUTES에서 같은 화면으로
+    연결되어야 한다(북마크 호환).
+    """
     index = (ROOT / "index.html").read_text(encoding="utf-8")
     navs = re.findall(r'data-nav="([a-z]+)"', index)
     if sorted(set(navs)) != sorted(TABS):
-        errors.append(f"index.html: data-nav {sorted(set(navs))} — 5탭 {TABS}와 불일치")
+        errors.append(f"index.html: data-nav {sorted(set(navs))} — {TABS}와 불일치")
     for tab in TABS:
         if f'href="#{tab}"' not in index:
             errors.append(f"index.html: #{tab} 링크 없음")
@@ -708,11 +716,15 @@ def check_pages(store: dict) -> None:
         missing = [x for x in files if x not in store]
         if missing:
             errors.append(f"app.js FILES {missing} — data에 없음")
-        if "thesis" not in files or "training" not in files:
-            errors.append("app.js FILES: 5탭 데이터가 모두 로드되지 않음")
+        for need in ("letter", "thesis", "training", "insider"):
+            if need not in files:
+                errors.append(f"app.js FILES: '{need}' 데이터가 로드되지 않음")
     for tab in TABS:
-        if tab + ":view" not in js.replace(" ", ""):
-            warnings.append(f"app.js: VIEWS에 {tab} 없음")
+        if f"{tab}: {{ view:" not in js:
+            errors.append(f"app.js ROUTES에 {tab} 경로 없음")
+    for old in LEGACY:
+        if f"{old}: {{ view:" not in js:
+            errors.append(f"app.js: 옛 해시 #{old} 호환 경로 없음")
 
 
 def check_pwa() -> None:
@@ -733,8 +745,8 @@ def check_pwa() -> None:
             errors.append(f"manifest.webmanifest: '{k}' 누락")
     if man.get("display") != "standalone":
         errors.append(f"manifest.display '{man.get('display')}' — standalone이어야 앱처럼 뜼다")
-    if man.get("background_color", "").upper() != "#0A0B0D" or man.get("theme_color", "").upper() != "#0A0B0D":
-        warnings.append("manifest: 배경/테마 색이 사이트 다크(#0A0B0D)와 다르다")
+    if man.get("background_color", "").upper() != "#F4F2EC" or man.get("theme_color", "").upper() != "#F4F2EC":
+        warnings.append("manifest: 배경/테마 색이 레터 페이퍼(#F4F2EC)와 다르다")
 
     sizes = set()
     for ic in man.get("icons") or []:
