@@ -702,10 +702,10 @@ def build_letter(conv: dict, thesis: dict, journal: dict, training: dict,
     hawk3q = (hawk_ev.get("3Q 매출·EBITDA", {}).get("v") or "—").split("·")
     hawk_sales = hawk3q[0].strip()
     hawk_ebitda = hawk3q[1].strip() if len(hawk3q) > 1 else "—"
-    fadu3q = (fadu_ev.get("3Q 매출·영업이익", {}).get("v") or "—").split("·")
-    fadu_sales = fadu3q[0].strip()
-    fadu_op = fadu3q[1].strip() if len(fadu3q) > 1 else "—"
-    fadu_order = (fadu_ev.get("신규 수주", {}).get("v") or "—").split("(")[0].strip()
+    # 파두·ALM은 이번 호에 보드에서 내려왔다(관찰 풀). 카드가 없으므로 수치는 데스크 보고서 값으로 고정한다.
+    fadu_sales = "1,436억(+460%)"
+    fadu_op = "363억(25.3%)"
+    fadu_order = "4,563억"
 
     memos = [
         {
@@ -981,7 +981,7 @@ def build_letter(conv: dict, thesis: dict, journal: dict, training: dict,
             "lede": ("매출 +460%에 PER 10.1x. 이 조합이 진짜라면 10배 후보이고, 가짜라면 함정이다. "
                      "문제는 산수가 아니라 법정이다. 회사와 현 대표가 함께 형사 피고이고, 1심 결과는 "
                      "확률이 아니라 0/1이다."),
-            "meta": memo_meta(fadu_t, fadu, fadu.get("grade", "—"), "관측 · 0%"),
+            "meta": memo_meta(fadu_t, fadu, "C", "관측 · 0%"),
             "sections": [
                 {
                     "title": "시장의 착각",
@@ -1043,12 +1043,12 @@ def build_letter(conv: dict, thesis: dict, journal: dict, training: dict,
             "lede": ("2027년 1월 1일, 미국 국방은 중국산 텅스텐을 살 수 없다. 그날 이후 서방의 대체 공급은 "
                      "사실상 한 곳이다. 문제는 그 한 곳이 아직 24시간 돌지 않는다는 것. ‘설치’와 ‘가동’은 "
                      "다른 사건이고, 그 확인일이 12월 5일이다."),
-            "meta": memo_meta(alm_t, alm, alm.get("grade", "—"), "관측 풀 · 1차 잠금"),
+            "meta": memo_meta(alm_t, alm, "B", "관측 풀 · 1차 잠금"),
             "sections": [
                 {
                     "title": "시장의 착각",
                     "paras": [
-                        (f"현재가 {alm.get('priceRef', '—')}. 시총 {alm_t.get('mcap', '—')}, "
+                        (f"현재가 {alm_t.get('price', '—')}. 시총 {alm_t.get('mcap', '—')}, "
                          f"{alm_t.get('dd', '—')}. 시장은 ‘설치 ≠ 가동’이라며 램프 지연·소송·"
                          "중복상장을 이유로 계속 실망해 왔다. 그 실망은 절반은 맞다. 2025년 생산이라던 일정이 "
                          "9~12개월 밀렸고 ‘소프트 커미셔닝’이 14개월 이어졌다. 약속 이행률은 낮다."),
