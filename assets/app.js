@@ -293,7 +293,7 @@
       '<div class="kicker-row"><span>' + esc(I.edition || "") + "</span><span class=\"dot\"></span><span>" +
       esc(I.date || "") + " " + esc(I.weekday || "") + '</span><span class="dot"></span><span>읽는 시간 ' +
       esc(I.readMin || 15) + "분</span></div>" +
-      '<h1 class="letter-title">' + esc(I.title || "") + "</h1>" +
+      '<h1 class="letter-title">' + rich(I.title || "") + "</h1>" +
       '<p class="standfirst">' + rich(I.standfirst || "") + "</p>" +
       '<div class="byline"><span>Research Desk</span><span>데이터 기준 ' + esc(fmtStamp(I.asOf)) + "</span><span>Editorial letter</span></div>" +
       "</div></div>";

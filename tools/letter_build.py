@@ -811,7 +811,7 @@ def build_letter(conv: dict, thesis: dict, journal: dict, training: dict,
             "date": today.strftime("%Y.%m.%d"),
             "weekday": "월요일",
             "asOf": (thesis.get("asOf") or today.strftime("%Y-%m-%d %H:%M KST")),
-            "title": "확신은 아직 없다. 순서는 있다.",
+            "title": "확신은 아직 없다.\n순서는 있다.",
             "standfirst": ("AI·원자재·한국의 세 거품이 동시에 꺼지는 동안, 유동성은 중립인데 완충은 사라졌다. "
                            "신용은 조용히 벌어지고, 자본주기는 이미 홍수를 예약했다. 이번 호는 ‘무엇을 살까’가 아니라 "
                            "‘무엇을 사지 않기로 했고, 그 이유가 무엇인가’에 대한 기록이다."),
