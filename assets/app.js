@@ -498,7 +498,20 @@
     });
     if (!opts.quiet) flash(element_is_entry(el) ? el : fold || el);
     if (opts.hash !== false) setHash(el.id || el.getAttribute("data-anchor"));
+    // 목적지의 칩이 가로로 가려져 있으면 보이게 데려온다.
+    if (fold) revealChip(fold.id);
     return true;
+  }
+
+  function revealChip(id) {
+    var chip = app.querySelector('.chip[data-jump="' + id + '"]');
+    var box = chip && chip.parentNode;
+    if (!chip || !box) return;
+    if (chip.hidden) return;
+    var left = box.scrollLeft, right = left + box.clientWidth;
+    if (chip.offsetLeft < left || chip.offsetLeft + chip.offsetWidth > right) {
+      box.scrollTo({ left: Math.max(0, chip.offsetLeft - 24), behavior: motionOK() ? "smooth" : "auto" });
+    }
   }
 
   function element_is_entry(el) {
