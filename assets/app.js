@@ -91,7 +91,8 @@
     }).join("");
     var body = (t.rows || []).map(function (row) {
       return "<tr>" + row.map(function (c, i) {
-        return "<td" + (t.align && t.align[i] === "r" ? ' class="num"' : "") + ">" + rich(c) + "</td>";
+        return "<td" + (t.align && t.align[i] === "r" ? ' class="num"' : "") +
+          ' data-label="' + esc((t.cols || [])[i] || "") + '">' + rich(c) + "</td>";
       }).join("") + "</tr>";
     }).join("");
     return '<figure class="tbl"><div class="tbl-scroll"><table><thead><tr>' + head +
