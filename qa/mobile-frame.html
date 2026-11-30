@@ -11,6 +11,10 @@
 </style>
 </head>
 <body>
-  <div class="stage"><iframe id="phone" src="../index.html#conviction" title="10X Research Desk — mobile frame"></iframe></div>
+  <div class="stage"><iframe id="phone" title="10X Research Desk — mobile frame"></iframe></div>
+  <script>
+    // 캐시된 HTML/자산이 아니라 방금 배포된 것을 390px 프레임에 띄운다.
+    document.getElementById('phone').src = '../index.html?qa=' + Date.now() + '#conviction';
+  </script>
 </body>
 </html>
