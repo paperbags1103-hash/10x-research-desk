@@ -252,7 +252,7 @@ def build_letter(conv: dict, thesis: dict, journal: dict, training: dict,
                      f"TGA는 {row_usd(tga)}인데, 지난 4주에만 {row_usd(tga, 'chg_4w').lstrip('-')}가 빠져나갔다. "
                      "즉 최근의 유동성은 연준이 새로 푼 돈이 아니라, 재무부가 쓰다 남긴 돈이었다. "
                      f"그 창고가 다시 채워지는 동안 마지막 완충은 지준금 {row_usd(res)}"
-                     f"(4주 {row_usd(res, 'chg_4w')})뿐이다. 연준 총자산은 {row_usd(walcl)}으로 "
+                     f"(4주 {row_usd(res, 'chg_4w')})뿐이다. 연준 총자산은 {row_usd(walcl)}로 "
                      "거의 움직이지 않았다 — QT도 QE도 아닌, 멈춰 있는 상태다."),
                     ("그래서 이번 주의 판정은 ‘유동성이 좋다/나쁘다’가 아니다. 충격이 왔을 때 흡수할 여력이 "
                      "얇다는 것이다. 얇은 완충은 가격을 조금만 흔들어도 신용을 먼저 흔든다. "
@@ -280,10 +280,10 @@ def build_letter(conv: dict, thesis: dict, journal: dict, training: dict,
                      "그 끝에서 금리가 먼저 비명을 지르고 있다. HYG는 6개월 -3.3%로 조용히 빠졌다. "
                      "주식은 아직 논쟁 중인데, 채권은 이미 답을 냈다."),
                     (f"주식시장은 두 개로 갈라져 있다. S&P 500은 7,297.49로 6개월 {sgn(gspc_6m, 1, '%')} — 버텼다. "
-                     f"그런데 반도체 SMH는 {smh[-1]['close'] if smh else '—'}로 6개월 {sgn(smh_6m, 1, '%')}, "
+                     f"그런데 반도체 SMH는 ${smh[-1]['close'] if smh else '—'}, 6개월 {sgn(smh_6m, 1, '%')}. "
                      f"SOX는 한 달 {sgn(sox_1m, 1, '%')}다. 코스피는 {kospi_close:,.2f} — 52주 고점 대비 "
                      f"{sgn(kospi_dd, 1, '%')}이고, 외국인은 연초 이후 -254.8조, 20일 -14.73조를 팔았다. "
-                     f"VIX는 {vix:.2f}다. 지수가 버틴 것은 AI가 버텼다는 뜻이 아니다. AI를 뺀 나머지가 "
+                     f"VIX는 {vix:.2f}이다. 지수가 버틴 것은 AI가 버텼다는 뜻이 아니다. AI를 뺀 나머지가 "
                      "버텼다는 뜻이다."),
                     ("이 조합 — 지수 중립, 신용 균열, 주도주 급락 — 은 버블 전면 붕괴의 1단계에서 자주 나온다. "
                      "아직 ‘버스트’가 아니라 ‘압축’이다. 그러나 압축과 붕괴를 가르는 선은 심리나 밸류에이션이 "
@@ -349,7 +349,7 @@ def build_letter(conv: dict, thesis: dict, journal: dict, training: dict,
                 "facts": [
                     {"k": "14일 창", "v": f"{pol.get('total', '—')}건 · 후보 {pol.get('candidates_total', '—')}건"},
                     {"k": "Remote Access", "v": f"{remote.get('published', '—')} 시행"},
-                    {"k": "Entity List", "v": f"{entity.get('published', '—')} 시행"},
+                    {"k": "Entity List", "v": f"{entity_eff} 시행"},
                 ],
                 "appendix": {"key": "policy", "label": "연방관보 254건 중 후보 전체 · 부문별 건수"},
             },
@@ -454,7 +454,7 @@ def build_letter(conv: dict, thesis: dict, journal: dict, training: dict,
             "label": "한눈에 보는 이번 주",
             "lines": [
                 {"k": "결론", "v": "지금은 사는 자리가 아니라 순서를 정하는 자리다. A 0 · B 2(정찰병 1/3) · C 1(관측) · 집행 0건."},
-                {"k": "환경", "v": f"완충 없는 중립 — 순유동성 {net_now}(4주 {net_4w})이지만 역레포 {rrp.get('value_disp', '—')}, HY OAS {hy.get('value_disp', '—')}(임계까지 {hy_gap_bp}bp)."},
+                {"k": "환경", "v": f"완충 없는 중립 — 순유동성 {net_now}(4주 {net_4w})이지만 역레포 {row_usd(rrp)}, HY OAS {hy.get('value_disp', '—')}(임계까지 {hy_gap_bp}bp)."},
                 {"k": "후보", "v": "HAWK(B, 신호정보 카테고리 오류) · ALM(B, 텅스텐 조달 독점) · 파두(C, AI 스토리지 — 법정 리스크)."},
                 {"k": "방아쇠", "v": "12/5 ALM 가동 · 12/7 EROC 락업 · 12/11 CR · 12/17 MU 실적 · 2027-01 파두 4Q."},
             ],
@@ -536,8 +536,8 @@ def build_letter(conv: dict, thesis: dict, journal: dict, training: dict,
                 {
                     "title": "시장의 착각",
                     "paras": [
-                        (f"3분기 매출은 {hawk_sales}, 조정 EBITDA는 {hawk_ebitda}다. "
-                         "조정 EBITDA는 흑자지만 GAAP 영업손익은 -$4.37M — ‘흑자’는 조정 기준이라는 점을 먼저 적는다. "
+                        (f"3분기 매출은 {hawk_sales}, 조정 EBITDA는 {hawk_ebitda}. "
+                         "숫자는 흑자지만 GAAP 영업손익은 -$4.37M — ‘흑자’는 조정 기준이라는 점을 먼저 적는다. "
                          "순현금 $494.9M은 시총의 27%, 부채는 0이다. 백로그 $300.3M, RPO $132.8M. 그런데 주가는 "
                          f"{hawk.get('priceRef', '—')}로 공모가 $26보다 30% 낮고, {hawk_t.get('dd', '—')}다."),
                         ("9월 2일 락업이 풀린 뒤 주가는 $11.6에서 $18.21로 +57% 올랐다. 물량이 나오면 더 빠진다는 "
@@ -768,8 +768,7 @@ def build_letter(conv: dict, thesis: dict, journal: dict, training: dict,
         "journal": {
             "kicker": "판단 일지",
             "title": "집행 전에 쓴 문장만 채점한다",
-            "intro": (journal.get("lede") or "") + " 결과가 좋았는데 과정이 나쁜 건에는 ‘운’ 표시를 한다. "
-                     "이번 달 과정 점수는 5.2/8, 다음 달 목표는 6.5다.",
+            "intro": (journal.get("lede") or "") + " 이번 달 과정 점수는 5.2/8, 다음 달 목표는 6.5다.",
         },
         "radar": {
             "kicker": "세상 읽기",
@@ -835,8 +834,8 @@ def build_letter(conv: dict, thesis: dict, journal: dict, training: dict,
             "rule": (conv.get("tiers") or {}).get("rule", ""),
             "asOf": (conv.get("tiers") or {}).get("as_of", ""),
             "paras": [
-                ("티어는 이 자산이 도달할 수 있는 수익 상한이고, 등급은 지금 그 경로를 믿을 근거의 두께다. "
-                 "두 축을 한 칸에 넣는 순간, 우리는 좋은 이야기에 나쁜 가격을 지불한다. 그래서 표를 둘로 나눴다."),
+                ("그래서 이 페이지는 표를 둘로 나눈다. 상한의 표와, 확신의 표. 한 칸에 넣는 순간 "
+                 "우리는 좋은 이야기에 나쁜 가격을 지불하게 된다."),
                 ("10배 티어의 두 자산은 서로 다른 이유로 정찰병과 관측에 갈린다. HAWK는 숏 논리가 데이터와 "
                  "접촉했고, 파두는 접촉하지 못한 논리가 무효화선으로 승격됐다. 5배 티어는 ‘지금 사라’가 아니라 "
                  "‘10배 후보가 기각될 때의 교체 재원’이다. 2배 티어는 환경 게이트가 열리거나 후보가 X가 됐을 때 "

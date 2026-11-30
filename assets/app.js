@@ -56,6 +56,16 @@
     return (n > 0 ? "+" : "") + n.toFixed(d === undefined ? 1 : d) + "%";
   }
 
+  function usdDisp(s) {
+    if (s === null || s === undefined || s === "") return "—";
+    var t = String(s).trim();
+    var m = t.match(/^([+-]?)([\d.,]+)\s*십억\$/);
+    if (m) return m[1] + "$" + m[2] + "B";
+    var k = t.match(/^([+-]?)([\d.,]+)\s*백만\$/);
+    if (k) return k[1] + "$" + (Number(k[2].replace(/,/g, "")) / 1000).toFixed(1) + "B";
+    return t;
+  }
+
   function fmtStamp(iso) {
     if (!iso) return "—";
     var s = String(iso).replace("+09:00", "").replace(" KST", "").replace("T", " ");
@@ -121,10 +131,10 @@
     var W = (D.radar && D.radar.worldview) || {};
     var L = W.liquidity || {};
     var rows = (L.rows || []).map(function (r) {
-      return [r.name, r.id, r.value, r.chg4, r.chg13, r.note];
+      return [r.name, r.id, usdDisp(r.value), usdDisp(r.chg4), usdDisp(r.chg13), r.note];
     });
     var sig = (L.signals || []).map(function (s) {
-      return [s.k, s.v, s.t, num(s.s, 2), s.w, s.read];
+      return [s.k, usdDisp(s.v), usdDisp(s.t), num(s.s, 2), s.w, s.read];
     });
     return "<h4>순유동성 시계열 (13주)</h4>" +
       table(["기준일", "값"], (L.net && L.net.series || []).slice(-8).map(function (p) {
@@ -438,13 +448,36 @@
     var html = '<div class="arc-title">' + esc((A && A.title) || "판단 일지") + "</div>" +
       '<p class="arc-intro">' + rich((A && A.intro) || "") + "</p>" +
       '<div class="scorebox"><div><div class="big">' + esc(M.total || "—") + '</div><div class="cap">' +
-      esc(M.label || "월간 과정 점수") + '</div></div><div class="cap">다음 달 목표 ' + esc(M.target || "—") + "</div>" +
+      esc(M.label || "월간 과정 점수") + '</div></div><div class="cap">' + esc(M.target || "") + "</div>" +
       "<ul>" + (M.critique || []).map(function (c) { return "<li>" + rich(c) + "</li>"; }).join("") + "</ul></div>";
     html += '<div class="djlist">' + entries.map(function (e) {
+      var proc = e.process;
+      if (proc && typeof proc === "object") {
+        proc = "① " + (proc.a || "—") + " · ② " + (proc.b || "—") + " · ③ " + (proc.c || "—") + " · ④ " + (proc.d || "—");
+      }
+      var exec = e.exec;
+      if (exec && typeof exec === "object") {
+        exec = Object.keys(exec).map(function (k) { return k + " " + exec[k]; }).join(" · ");
+      }
+      var ev = e.evidence;
+      if (ev && Object.prototype.toString.call(ev) === "[object Array]") ev = ev.join(" · ");
+      var detail = table(["항목", "집행 전에 쓴 문장"], [
+        ["예상", e.hypothesis],
+        ["반대 시나리오", (e.contrary || "") + (e.contraryP ? " (" + e.contraryP + ")" : "")],
+        ["무효화", e.invalid],
+        ["확신", e.confidence],
+        ["증거", ev],
+        ["집행", exec],
+        ["과정 채점", proc],
+        ["결과", e.result]
+      ], ["l", "l"]);
       return '<div class="djrow"><div><div class="d">' + esc(e.date) + '</div><div class="id">' + esc(e.id) +
         '</div></div><div><div class="h">' + esc(e.asset + " · " + e.decision) + '</div><div class="b">' +
         rich(e.hypothesis) + '</div><div class="m">과정 ' + esc(e.score) + " · 확신 " + esc(e.confidence) +
-        " · 결과 " + rich(e.result || "미도래") + "</div></div></div>";
+        " · 결과 " + rich(e.result || "미도래") + "</div>" +
+        '<details class="app" style="margin-top:12px"><summary><span class="lab">원문</span><span class="ttl">' +
+        "집행 전 4문장 · 과정 4항목</span><span class=\"plus\"></span></summary><div class=\"app-body\">" +
+        detail + "</div></details></div></div>";
     }).join("") + "</div>";
     html += appendix("journal", "채점 기준 · 소급 5건 · 판단 장부 · 포트폴리오 규칙");
     return html;
