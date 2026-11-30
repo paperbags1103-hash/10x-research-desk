@@ -592,12 +592,25 @@
 
   function render() {
     var h = (location.hash || "#letter").replace(/^#/, "");
-    var r = ROUTES[h] || ROUTES.letter;
+    var r = ROUTES[h];
+    var anchor = null;
+    if (!r && h.indexOf("memo-") === 0) {
+      r = { view: "memos", nav: "memos" };
+      anchor = h;
+    }
+    r = r || ROUTES.letter;
     if (r.view === "letter") app.innerHTML = viewLetter();
     else if (r.view === "memos") app.innerHTML = viewMemos();
     else if (r.view === "tiers") app.innerHTML = viewTiers();
     else app.innerHTML = viewArchive(r.anchor);
     updateChrome(r.nav, (D.meta && D.meta.dataVersion) || "");
+    if (anchor) {
+      var target = document.getElementById(anchor);
+      if (target) {
+        window.setTimeout(function () { target.scrollIntoView({ block: "start" }); }, 30);
+        return;
+      }
+    }
     if (r.view === "archive") {
       var sub = r.anchor || "arc-journal";
       var subs = document.querySelectorAll("[data-sub]");
