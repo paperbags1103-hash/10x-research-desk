@@ -262,6 +262,7 @@ main {
 
 .letter-title {
   text-wrap: balance;
+  word-break: keep-all;
   font-family: var(--serif);
   font-weight: 600;
   font-size: clamp(36px, 6.2vw, 58px);
