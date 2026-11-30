@@ -503,6 +503,18 @@ a { color: inherit; }
   padding: 9px 0 8px;
 }
 .qb-chips::-webkit-scrollbar { display: none; }
+.qb-chips.is-more {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+}
+.qb-chips.is-less {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px);
+  mask-image: linear-gradient(90deg, transparent, #000 28px);
+}
+.qb-chips.is-more.is-less {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
 
 .qb-sub {
   justify-content: flex-start;

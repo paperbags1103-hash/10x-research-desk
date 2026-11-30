@@ -521,6 +521,7 @@
       b.setAttribute("aria-pressed", b.getAttribute("data-filter") === tag ? "true" : "false");
     });
     layoutGroups();
+    if (CHIP_UPD) CHIP_UPD();
     if (!opts.keep) {
       var first = FOLDS.filter(function (g) { return !g.hidden; })[0];
       if (first) jumpTo(first, { hash: false, quiet: true });
@@ -596,9 +597,29 @@
       setFilter(STATE.filter, { keep: true });
       wireSummaryTable();
     }
+    wireChips();
     layoutGroups();
     spy();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layoutGroups(); });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { layoutGroups(); wireChips(); });
+    }
+  }
+
+  // 칩 줄 양끝의 여운 — 더 있다는 것을 흐리게 표시한다.
+  var CHIP_UPD = null;
+
+  function wireChips() {
+    var box = app.querySelector(".qb-chips");
+    if (!box) return;
+    var upd = function () {
+      var max = box.scrollWidth - box.clientWidth;
+      box.classList.toggle("is-more", max > 6 && box.scrollLeft < max - 6);
+      box.classList.toggle("is-less", box.scrollLeft > 6);
+    };
+    box.addEventListener("scroll", upd, { passive: true });
+    CHIP_UPD = upd;
+    upd();
+    window.setTimeout(upd, 80);
   }
 
   /* --------------------------------------------------------------- routing */
