@@ -1,6 +1,6 @@
 /* ==========================================================================
    10X Research Desk — 세 개의 탭
-   ① 세계 변화(#world)  ② 백테스트(#backtest)  ③ 도전자 후보(#candidates)
+   ① 세계 변화(#world)  ② 비합의 0→1 백테스트(#backtest)  ③ 도전자 후보(#candidates)
    읽기 UX — 빠른 목차(점프 칩) · 섹션 접기/펼치기(1줄 요약) · 요약표 행 점프 ·
    모두 펼치기/접기 · 우하단 '↑ 위로'
    옛 해시(#letter #thesis #memos #conviction #tiers #archive #journal
@@ -43,24 +43,24 @@
 
   var TITLES = {
     world: "세계 변화 — 10X Research Desk",
-    backtest: "38사례 백테스트 — 10X Research Desk",
-    candidates: "11개 게이트 재심사 — 10X Research Desk"
+    backtest: "비합의 0→1 백테스트 — 10X Research Desk",
+    candidates: "비합의 0→1 후보 — 10X Research Desk"
   };
 
   /* ------------------------------------------------- 접기·목차 기본값 (요청) */
   // #world: 최신 핵심(§00 · §09 · §10)만 펼침
   var WORLD_OPEN = { "00": true, "09": true, "10": true };
-  // #candidates: 합격(①)·최우선 대기(②)·1차 검증(⑤) + 요약표만 펼침
-  var CAND_OPEN = { "①": true, "②": true, "⑤": true };
-  // 후보 탭 빠른 필터 — 유망·1차 / 기각·보류
+  // #candidates: 요약표 + A(PONY)·B+(DNA)·채점표를 펼침 (조건부·거부·아카이브는 접힘)
+  var CAND_OPEN = { "①": true, "②": true, "④": true };
+  // 후보 탭 빠른 필터 — 후보·조건부 / 거부·아카이브
   var CAND_TAG = {
-    "①": "pick", "②": "pick", "③": "pick", "⑤": "pick",
-    "④": "drop", "⑥": "drop", "⑦": "drop", "⑧": "drop", "⑨": "drop"
+    "①": "pick", "②": "pick", "③": "pick",
+    "⑤": "drop", "⑦": "drop"
   };
   // 후보 탭 목차 칩 (번호 → 짧은 이름). 없으면 제목에서 유도한다.
   var CAND_CHIP = {
-    "①": "HAWK", "②": "ERO", "③": "2차 대기", "④": "즉시 기각", "⑤": "POWL·HEX",
-    "⑥": "알트 5종", "⑦": "PQC", "⑧": "ABCL", "⑨": "RKLB", "⑩": "게이트 표", "⑪": "리스크"
+    "①": "PONY", "②": "DNA", "③": "조건부 4", "④": "채점표", "⑤": "거부",
+    "⑥": "캘린더", "⑦": "방어형 아카이브", "⑧": "리스크"
   };
   var CIRCLE = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮";
 
@@ -365,8 +365,8 @@
     if (opts.filters) {
       filters = '<div class="qb-filters" role="group" aria-label="빠른 필터">' +
         '<button class="chip chip-f" type="button" data-filter="all" aria-pressed="true">전체</button>' +
-        '<button class="chip chip-f" type="button" data-filter="pick" aria-pressed="false">유망·1차</button>' +
-        '<button class="chip chip-f" type="button" data-filter="drop" aria-pressed="false">기각·보류</button>' +
+        '<button class="chip chip-f" type="button" data-filter="pick" aria-pressed="false">후보·조건부</button>' +
+        '<button class="chip chip-f" type="button" data-filter="drop" aria-pressed="false">거부·아카이브</button>' +
         "</div>";
     }
 
