@@ -74,7 +74,7 @@
         '</span><span class="fig-k">' + esc(f.k) + "</span></div>";
     }).join("");
 
-    return '<header class="cover' + (big ? "" : " cover-sm") + '">' +
+    return '<header class="cover' + (big ? "" : " cover-sm") + (figs ? " has-figs" : "") + '">' +
       '<p class="eyebrow">' + esc(d.eyebrow) + (d.kicker ? '<span class="kicker">' + esc(d.kicker) + "</span>" : "") + "</p>" +
       "<h1>" + esc(d.title) + "</h1>" +
       '<p class="dek">' + rich(d.dek) + "</p>" +

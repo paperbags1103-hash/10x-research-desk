@@ -232,6 +232,7 @@ a { color: inherit; }
   border-bottom: 1px solid var(--rule);
 }
 .cover-sm { padding: 64px 0 34px; }
+.cover.has-figs { border-bottom: none; padding-bottom: 0; }
 
 .eyebrow {
   margin: 0 auto 22px;
