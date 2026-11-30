@@ -170,7 +170,8 @@ def build_filings(sec: dict) -> dict:
 
 TIER_KEYS = ("key", "mark", "name", "range", "frame", "note", "rows")
 TIER_ROW_KEYS = ("ticker", "name", "exchange", "price", "mcap", "dd", "role",
-                 "contradiction", "math", "base", "bull", "invalidation", "grade", "note")
+                 "contradiction", "math", "base", "bull", "invalidation", "grade", "note",
+                 "mgmt")
 
 
 def build_tiers() -> dict | None:

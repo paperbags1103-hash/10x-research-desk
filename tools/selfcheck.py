@@ -74,7 +74,7 @@ PRIVACY = [
 
 TIER_KEYS = ["10x", "5x", "2x"]
 TIER_ROW_FIELDS = ("ticker", "name", "price", "mcap", "dd", "contradiction",
-                   "math", "base", "bull", "invalidation", "grade")
+                   "math", "base", "bull", "invalidation", "grade", "mgmt")
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -386,6 +386,12 @@ def check_conviction(c: dict) -> None:
                 observed += 1
         if not item.get("invalidation"):
             errors.append(f"conviction[{tag}]: 무효화 조건 누락")
+
+        # 경영진·오너십 (§2-c) — 보드의 모든 카드는 4항목 + 판정 + 근거를 갖는다.
+        mg = item.get("mgmt") or {}
+        for k in ("ownership", "execution", "capital", "candor", "verdict", "source"):
+            if not mg.get(k):
+                errors.append(f"conviction[{tag}].mgmt: '{k}' 누락 — PLAYBOOK §2-c")
 
         # 등급-증거 정합성 (게이트 v2.2): 등급이 증거보다 좋을 수 없다.
         if g == "A" and (observed < 3 or refuted < 3):

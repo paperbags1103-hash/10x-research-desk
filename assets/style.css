@@ -1121,3 +1121,22 @@ details.research[open] summary::before { content: "−"; }
   .sec-head h2 { flex: 1 1 auto; min-width: 0; }
   .sec-head .aside { margin-left: 0; white-space: normal; width: 100%; }
 }
+
+/* ---------- 경영진 · 오너십 (§2-c) ---------- */
+.mgmt { margin-top: 12px; }
+.mgmt summary { color: var(--ink-2); text-transform: none; letter-spacing: .02em; font-size: 11px; }
+.mgmt-grid { display: grid; gap: 7px; margin-top: 10px; }
+.mgmt-row { display: grid; grid-template-columns: 92px 1fr; gap: 10px; font-size: 12.5px; line-height: 1.65; color: var(--ink-2); }
+.mgmt-row .k {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  padding-top: 2px;
+}
+.mgmt-row .v { min-width: 0; }
+.tier-mgmt { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 12px; }
+@media (max-width: 640px) {
+  .mgmt-row { grid-template-columns: 1fr; gap: 2px; }
+}

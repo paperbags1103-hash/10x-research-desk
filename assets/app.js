@@ -474,6 +474,21 @@
       "</div></section>";
   }
 
+  /* 경영진·오너십 (§2-c) — 창업자·내부자 매수·약속 이행·자본배분. 접힘 기본은 아니고 열어 둔다. */
+  function mgmtBlock(m) {
+    if (!m) return "";
+    function row(k, v) {
+      return '<div class="mgmt-row"><span class="k">' + esc(k) + '</span><div class="v">' + rich(v || "미확인") + "</div></div>";
+    }
+    return '<details class="more mgmt" open><summary>경영진 · 오너십 (§2-c) — ' + rich(m.verdict || "미확인") + "</summary>" +
+      '<div class="mgmt-grid">' +
+      row("오너십·Skin", m.ownership) + row("약속 이행", m.execution) +
+      row("자본배분", m.capital) + row("정직성·소통", m.candor) +
+      "</div>" +
+      (m.source ? '<p class="tiny muted" style="margin:8px 0 0">근거 — ' + rich(m.source) + "</p>" : "") +
+      "</details>";
+  }
+
   function convictionCard(c) {
     var four = list(c.cells.four || [], true);
     var pie = kpiList([
@@ -502,6 +517,7 @@
       "</div>" +
       '<div class="res"><h5>⑥ Red Team 3개 — 숫자 반증</h5>' + bearTable(c.cells.bear) + "</div>" +
       redTeam(c.red_team) +
+      mgmtBlock(c.mgmt) +
       '<div class="res"><h5>선행증거 (날짜·수치 없으면 빈칸)</h5>' +
       table(["지표", "최근값", "날짜", "상태"], ev, ["l", "l", "l", "l"],
         "관측 " + (c.evidence || []).filter(function (x) { return x.state === "관측"; }).length + " / 3") + "</div>" +
@@ -564,6 +580,13 @@
       (t.frame ? '<p class="tiny" style="margin:0 0 12px;color:var(--ink-3);line-height:1.7">' + rich(t.frame) + "</p>" : "") +
       '<div class="tier-wide">' + table(["종목", "가격 · 시총", "핵심 모순", "Base / Bull", "무효화선", "등급"], rows, ["l", "l", "l", "l", "l", "l"]) + "</div>" +
       '<div class="tier-cards">' + cards + "</div>" +
+      ((t.rows || []).some(function (r) { return r.mgmt; })
+        ? '<div class="tier-mgmt"><span class="mono tiny muted">경영진 · 오너십 — PLAYBOOK §2-c</span>' +
+          '<div class="mgmt-grid" style="margin-top:8px">' +
+          (t.rows || []).map(function (r) {
+            return r.mgmt ? '<div class="mgmt-row"><span class="k">' + esc(r.ticker) + '</span><div class="v">' + rich(r.mgmt) + "</div></div>" : "";
+          }).join("") + "</div></div>"
+        : "") +
       (t.note ? '<p class="tiny muted" style="margin:10px 0 0;line-height:1.7">' + rich(t.note) + "</p>" : "") +
       "</div>";
   }
