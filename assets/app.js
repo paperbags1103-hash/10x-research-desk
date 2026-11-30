@@ -554,6 +554,17 @@
       var codes = plain(cells[1].textContent).match(/[A-Z][A-Z0-9.]{1,5}/g) || [];
       var hit = null;
       for (var i = 0; i < codes.length && !hit; i++) hit = SYMS[codes[i]] || null;
+      if (!hit) {
+        // 티커가 없는 행(한국 종목 등)은 이름 머리말로 본문 항목을 찾는다.
+        var cellName = plain(cells[1].textContent);
+        var all = app.querySelectorAll(".entry");
+        for (var j = 0; j < all.length && !hit; j++) {
+          var h3 = all[j].querySelector("h3");
+          if (!h3) continue;
+          var nm = plain(h3.textContent).split("—")[0].trim();
+          if (nm && cellName.indexOf(nm) === 0) hit = all[j];
+        }
+      }
       if (!hit) return;
       var label = hit.querySelector("h3") ? plain(hit.querySelector("h3").textContent) : plain(cells[1].textContent);
       tr.classList.add("is-jump");
