@@ -534,14 +534,18 @@
 
   // 상단 요약표 — 종목 행을 누르면 본문 항목으로 점프하고 자동으로 펼쳐진다.
   function wireSummaryTable() {
-    var tbl = app.querySelector(".tbl table");
+    // 판정·종목 열을 가진 표를 찾는다(첫 표가 요약표가 아닐 수 있다).
+    var tbl = null, heads = [], vIdx = -1, aIdx = -1;
+    each(app.querySelectorAll(".tbl table"), function (cand) {
+      if (tbl) return;
+      var hs = Array.prototype.map.call(cand.querySelectorAll("thead th"), function (th) {
+        return plain(th.textContent);
+      });
+      var v = hs.indexOf("판정"), a = -1;
+      hs.forEach(function (h, i) { if (a < 0 && (h === "종목" || h === "자산")) a = i; });
+      if (v >= 0 && a >= 0) { tbl = cand; heads = hs; vIdx = v; aIdx = a; }
+    });
     if (!tbl) return;
-    var ths = tbl.querySelectorAll("thead th");
-    var heads = Array.prototype.map.call(ths, function (th) { return plain(th.textContent); });
-    var vIdx = heads.indexOf("판정");
-    var aIdx = -1;
-    heads.forEach(function (h, i) { if (aIdx < 0 && (h === "종목" || h === "자산")) aIdx = i; });
-    if (vIdx < 0 || aIdx < 0) return;
 
     var linked = 0;
     each(tbl.querySelectorAll("tbody tr"), function (tr) {
@@ -565,16 +569,19 @@
       if (!hit) {
         // 항목 단위가 없으면 그 종목을 다룬 섹션으로 보낸다.
         var folds = app.querySelectorAll(".fold");
+        var tok = cellText.split(/\s+/)[0];
         for (var k = 0; k < folds.length && !hit; k++) {
           var ft = plain((folds[k].querySelector(".fold-title") || {}).textContent || "");
           if (!ft) continue;
           if (codes.some(function (c) { return ft.indexOf(c) >= 0; }) ||
-              (cellText && ft.indexOf(cellText) >= 0)) hit = folds[k];
+              (cellText && ft.indexOf(cellText) >= 0) ||
+              (tok && tok.length >= 2 && ft.indexOf(tok) >= 0)) hit = folds[k];
         }
       }
       if (!hit) return;
-      var label = hit.querySelector("h3") ? plain(hit.querySelector("h3").textContent)
-        : (hit.querySelector(".fold-title") ? plain(hit.querySelector(".fold-title").textContent) : cellText);
+      var isFold = hit.classList && hit.classList.contains("fold");
+      var label = isFold ? plain(hit.querySelector(".fold-title").textContent)
+        : (hit.querySelector("h3") ? plain(hit.querySelector("h3").textContent) : cellText);
       tr.classList.add("is-jump");
       tr.tabIndex = 0;
       tr.setAttribute("role", "link");
