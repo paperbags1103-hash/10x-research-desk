@@ -57,14 +57,14 @@
     "①": "배관", "②": "세 문", "③": "단기채", "④": "인가", "⑤": "관할",
     "⑥": "12월 캘린더", "⑦": "자산 지도", "⑧": "선별 기업", "⑨": "무효화"
   };
-  // #companies: 요약표 + CRCL만 펼침
-  var COMP_OPEN = { "": true, "①": true };
+  // #companies: 요약표 + 이번 호의 두 프로토콜(HYPE·ZEC)만 펼침
+  var COMP_OPEN = { "": true, "⑧": true, "⑨": true };
   var COMP_CHIP = {
     "①": "CRCL", "②": "PL", "③": "BKSY", "④": "SAIL", "⑤": "NAUT",
-    "⑥": "한국 PQC", "⑦": "리스크"
+    "⑥": "한국 PQC", "⑦": "리스크", "⑧": "HYPE", "⑨": "ZEC", "⑩": "잣대"
   };
   // 후보·관측 필터 — 후보/조건부 vs 관측/배제
-  var COMP_TAG = { "①": "pick", "②": "pick", "③": "pick", "④": "pick", "⑤": "drop", "⑥": "pick", "⑦": "drop" };
+  var COMP_TAG = { "①": "pick", "②": "pick", "③": "pick", "④": "pick", "⑤": "drop", "⑥": "pick", "⑦": "drop", "⑧": "pick", "⑨": "drop", "⑩": "drop" };
   var CIRCLE = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮";
 
   var STATE = { open: {}, filter: "all", filterOn: false };
