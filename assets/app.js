@@ -51,20 +51,20 @@
   /* ------------------------------------------------- 접기·목차 기본값 (요청) */
   // #world: 최신 핵심(§00 · §09 · §10)만 펼침
   var WORLD_OPEN = { "00": true, "10": true, "11": true };
-  // #macro: 3줄 · 12월 캘린더 · 선별 기업만 펼침
-  var MACRO_OPEN = { "": true, "6": true, "8": true };
+  // #macro: 3줄 · 12월 캘린더 · 선별 기업만 펼침 (키는 원문자 그대로)
+  var MACRO_OPEN = { "": true, "⑥": true, "⑧": true };
   var MACRO_CHIP = {
-    "1": "배관", "2": "세 문", "3": "단기채", "4": "인가", "5": "관할",
-    "6": "12월 캘린더", "7": "자산 지도", "8": "선별 기업", "9": "무효화"
+    "①": "배관", "②": "세 문", "③": "단기채", "④": "인가", "⑤": "관할",
+    "⑥": "12월 캘린더", "⑦": "자산 지도", "⑧": "선별 기업", "⑨": "무효화"
   };
   // #companies: 요약표 + CRCL만 펼침
-  var COMP_OPEN = { "": true, "1": true };
+  var COMP_OPEN = { "": true, "①": true };
   var COMP_CHIP = {
-    "1": "CRCL", "2": "PL", "3": "BKSY", "4": "SAIL", "5": "NAUT",
-    "6": "한국 PQC", "7": "리스크"
+    "①": "CRCL", "②": "PL", "③": "BKSY", "④": "SAIL", "⑤": "NAUT",
+    "⑥": "한국 PQC", "⑦": "리스크"
   };
   // 후보·관측 필터 — 후보/조건부 vs 관측/배제
-  var COMP_TAG = { "1": "pick", "2": "pick", "3": "pick", "4": "pick", "5": "drop", "6": "pick", "7": "drop" };
+  var COMP_TAG = { "①": "pick", "②": "pick", "③": "pick", "④": "pick", "⑤": "drop", "⑥": "pick", "⑦": "drop" };
   var CIRCLE = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮";
 
   var STATE = { open: {}, filter: "all", filterOn: false };
