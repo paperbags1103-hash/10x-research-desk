@@ -314,7 +314,7 @@
     return headGroups(d.blocks).map(function (g, i) {
       var head = plain(g.head);
       var num = numOf(head);
-      var title = num ? head.replace(/^[①②③④⑤⑥⑦⑧⑨⑩⑪⑫]/, "").trim() : (opts.emptyTitle || "요약");
+      var title = num ? head.replace(/^[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮]/, "").trim() : (opts.emptyTitle || "요약");
       var key = num || "";
       var chip = (opts.chip && opts.chip[key]) || title.split("—")[0].trim();
       return {

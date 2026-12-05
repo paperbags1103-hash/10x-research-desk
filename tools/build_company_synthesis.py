@@ -192,5 +192,8 @@ new = {
     "note": "**성격** 종목·토큰 추천이 아니다. 판정과 반증 조건을 남긴다. 집행 0건. · **방법론** PLAYBOOK v5.0(§0-C 역순 4단계·§0-D 멀티플 상한·§0-E 시총 밴드·§0-F 가치함정·§0-G 두 레인) · **1차 소스** 각사 10-Q/10-K/8-K · DefiLlama·Blockworks(2026-12-05 11:27 UTC) · 네이버 금융·TradingView · **시세** 12-04 종가(TEM $63.09·PLMR $169.69·SRAD $12.77·IMAX $50.16·IESC $193.52·VICR $140.75·LAW $6.38·PL $11.31·BKSY $16.08·CRCL $44.70·SAIL $26.27·NAUT $2.49·드림시큐리티 3,545원·한국정보인증 8,420원) / HYPE $57.03·ZEC $811.87(12-05 20:30) · 전문은 `research/investment-desk/reports/2026-12-05-company-synthesis.md`",
 }
 
-path.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+text = json.dumps(new, ensure_ascii=False, indent=1)
+for _a, _b in [("파이프 3(관할·조달)의 수혜자다", "축 ④(허가·조달)의 수혜자다"), ("파이프 3의 소프트웨어 쪽", "축 ④(허가)의 소프트웨어 쪽"), ("파이프에서 **시총이 PL의 6분의 1**", "축에서 **시총이 PL의 6분의 1**")]:
+    text = text.replace(_a, _b)
+path.write_text(text + "\n", encoding="utf-8")
 print("wrote", path, "blocks:", len(new_blocks), "kept:", len(kept))
