@@ -38,6 +38,8 @@ def render_blocks(blocks, hlevel="##"):
                 out.append(f"### {it.get('n')}. {it.get('name')}")
                 out.append(f"`{it.get('evidence')}`")
                 out.extend(it.get("body", []))
+                if it.get("consequence"):
+                    out.append(f"**진입·무효화** — {it['consequence']}")
     return "\n\n".join(out)
 
 
