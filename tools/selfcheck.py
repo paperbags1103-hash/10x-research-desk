@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """10X Research Desk — 3탭 구조 self-check.
 
-사이트는 세 개의 탭만 갖는다:  #world(세계 변화) · #backtest(38사례 백테스트) ·
-#candidates(11개 게이트 재심사 · 도전자 후보).
+사이트는 세 개의 탭만 갖는다:  #world(세계 변화) · #macro(매크로 분석) ·
+#companies(기업 분석).
 
-  1. 스키마    — data/world.json · data/backtest.json · data/candidates.json · data/meta.json이
+  1. 스키마    — data/world.json · data/macro.json · data/companies.json · data/meta.json이
                  렌더러가 기대하는 키를 갖는가. 블록(t)은 p/pull/table/entries/list/note만.
   2. 페이지 계약 — index.html 내비 · app.js FILES/ROUTES · 옛 해시 호환이 같은 세 탭을
                  가리키는가.
-  3. 청소 상태 — 옛 탭의 데이터 파일(thesis·radar·conviction·journal·training·letter·
-                 insider·archive/*)이 남아 있지 않은가.
+  3. 청소 상태 — 옛 탭의 데이터 파일(backtest·candidates·thesis·radar·conviction·journal·
+                 training·letter·insider·archive/*)이 남아 있지 않은가.
   4. PWA      — manifest·아이콘·iOS 홈화면 태그.
   5. 프라이버시 lint — 공개 페이지다. 실명·전화·이메일·계좌 규모·시드·목표 금액
                  (4,000만·4억·500억·1,250배)·개인정보 표현 0건.
@@ -33,15 +33,16 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 KST = dt.timezone(dt.timedelta(hours=9))
 
-TABS = ["world", "backtest", "candidates"]
-LEGACY = ["letter", "thesis", "memos", "conviction", "tiers", "archive"]
+TABS = ["world", "macro", "companies"]
+LEGACY = ["letter", "thesis", "memos", "conviction", "tiers", "archive",
+          "backtest", "candidates", "backtest_cross", "cross", "screener", "rally"]
 BLOCK_TYPES = {"p", "h", "pull", "table", "entries", "list", "note"}
 
 REQUIRED = {
     "meta": ["title", "updatedAt", "dataVersion"],
     "world": ["eyebrow", "title", "dek", "meta", "figures", "lede", "sections", "colophon"],
-    "backtest": ["eyebrow", "title", "dek", "figures", "paras", "blocks", "note"],
-    "candidates": ["eyebrow", "title", "status", "dek", "paras", "blocks", "note"],
+    "macro": ["eyebrow", "title", "status", "dek", "figures", "paras", "blocks", "note"],
+    "companies": ["eyebrow", "title", "status", "dek", "figures", "paras", "blocks", "note"],
 }
 
 PRIVACY = [
@@ -207,21 +208,19 @@ def check_structure(store: dict) -> None:
                 errors.append(f"world.sections[{s.get('no')}]: '{k}' 누락")
         check_blocks("world", s.get("blocks"), f"§{s.get('no')}")
 
-    b = store.get("backtest") or {}
-    figs = b.get("figures") or []
-    if len(figs) != 4:
-        errors.append(f"backtest.figures: {len(figs)}개 — 핵심 수치 4개가 한 줄에 맞는다")
-    for f in figs:
-        if not f.get("v") or not f.get("k"):
-            errors.append("backtest.figures: v/k 누락")
-    if len(b.get("paras") or []) < 1:
-        errors.append("backtest.paras: 도입 문단 없음")
-
-    c = store.get("candidates") or {}
-    if c.get("status") and not any(w in c["status"] for w in ("선정 중", "완료", "검증")):
-        warnings.append(f"candidates.status: '{c.get('status')}' — 선정 중/완료/검증 중")
-    check_blocks("backtest", b.get("blocks"), "backtest")
-    check_blocks("candidates", c.get("blocks"), "candidates")
+    for name in ("macro", "companies"):
+        e = store.get(name) or {}
+        figs = e.get("figures") or []
+        if len(figs) not in (0, 4):
+            warnings.append(f"{name}.figures: {len(figs)}개 — 0 또는 4개(한 줄)가 맞는다")
+        for f in figs:
+            if not f.get("v") or not f.get("k"):
+                errors.append(f"{name}.figures: v/k 누락")
+        if len(e.get("paras") or []) < 1:
+            errors.append(f"{name}.paras: 도입 문단 없음")
+        if e.get("status") and not any(w in e["status"] for w in ("발행", "선정 중", "완료", "검증")):
+            warnings.append(f"{name}.status: '{e.get('status')}' — 발행/선정 중/완료/검증 중")
+        check_blocks(name, e.get("blocks"), name)
 
 
 def check_pages(store: dict) -> None:
@@ -242,19 +241,24 @@ def check_pages(store: dict) -> None:
         missing = [x for x in files if x not in store]
         if missing:
             errors.append(f"app.js FILES {missing} — data에 없음")
-        for need in ("world", "backtest", "candidates", "meta"):
+        for need in ("world", "macro", "companies", "meta"):
             if need not in files:
                 errors.append(f"app.js FILES: '{need}' 데이터가 로드되지 않음")
-    for tab, view in (("world", "world"), ("backtest", "backtest"), ("candidates", "candidates")):
+    for tab, view in (("world", "world"), ("macro", "macro"), ("companies", "companies")):
         if f'{tab}: {{ view: "{view}"' not in js:
             errors.append(f"app.js ROUTES에 #{tab} 경로 없음")
+    # 옛 탭 해시는 새 탭으로 넘어가야 한다
+    for old, new in (("backtest", "macro"), ("candidates", "companies")):
+        if f'{old}: {{ view: "{new}"' not in js:
+            errors.append(f"app.js: #{old} → #{new} 리다이렉트 없음")
     for old in LEGACY:
         if f"{old}: {{ view:" not in js:
             errors.append(f"app.js: 옛 해시 #{old} 호환 경로 없음")
 
 
 def check_clean() -> None:
-    legacy = ["thesis", "radar", "conviction", "journal", "training", "letter", "insider"]
+    legacy = ["backtest", "candidates", "thesis", "radar", "conviction", "journal",
+              "training", "letter", "insider"]
     for name in legacy:
         if (DATA / f"{name}.json").exists():
             errors.append(f"data/{name}.json — 옛 탭 데이터가 남아 있다(대청소 대상)")
@@ -382,10 +386,11 @@ def main() -> int:
         return 1
 
     w = store.get("world") or {}
-    b = store.get("backtest") or {}
+    m = store.get("macro") or {}
+    c = store.get("companies") or {}
     print(f"✓ 3탭 OK — 세계 변화 {len(w.get('sections') or [])}장 · "
-          f"백테스트 블록 {len(b.get('blocks') or [])}개 · "
-          f"후보 상태 '{(store.get('candidates') or {}).get('status', '—')}' · 경고 {len(warnings)}")
+          f"매크로 블록 {len(m.get('blocks') or [])}개 · "
+          f"기업 '{c.get('status', '—')}' · 경고 {len(warnings)}")
 
     if "--stamp" in sys.argv:
         stamp()

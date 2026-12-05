@@ -1,24 +1,23 @@
 /* ==========================================================================
    10X Research Desk — 세 개의 탭
-   ① 세계 변화(#world)  ② 비합의 0→1 백테스트(#backtest)  ③ 도전자 후보(#candidates)
+   ① 세계 변화(#world)  ② 매크로 분석(#macro)  ③ 기업 분석(#companies)
    읽기 UX — 빠른 목차(점프 칩) · 섹션 접기/펼치기(1줄 요약) · 요약표 행 점프 ·
    모두 펼치기/접기 · 우하단 '↑ 위로'
-   옛 해시(#letter #thesis #memos #conviction #tiers #archive #journal
-   #radar #training #screener #rally #frontier #ledger)는 새 탭으로 조용히 넘긴다.
-   Data: data/world.json · data/backtest.json · data/candidates.json · data/meta.json
+   옛 해시(#backtest #candidates #letter #thesis …)는 새 탭으로 조용히 넘긴다.
+   Data: data/world.json · data/macro.json · data/companies.json · data/meta.json
    ========================================================================== */
 (function () {
   "use strict";
 
-  var FILES = ["world", "backtest", "candidates", "meta"];
+  var FILES = ["world", "macro", "companies", "meta"];
   var D = {};
   var app = document.getElementById("app");
   var currentKey = null;
 
   var ROUTES = {
     world: { view: "world", nav: "world" },
-    backtest: { view: "backtest", nav: "backtest" },
-    candidates: { view: "candidates", nav: "candidates" },
+    macro: { view: "macro", nav: "macro" },
+    companies: { view: "companies", nav: "companies" },
     // 옛 주소 — 오류 없이 새 탭으로
     letter: { view: "world", nav: "world" },
     thesis: { view: "world", nav: "world" },
@@ -31,37 +30,41 @@
     playbook: { view: "world", nav: "world" },
     scorecard: { view: "world", nav: "world" },
     briefing: { view: "world", nav: "world" },
-    conviction: { view: "candidates", nav: "candidates" },
-    tiers: { view: "candidates", nav: "candidates" },
-    screener: { view: "candidates", nav: "candidates" },
-    rally: { view: "candidates", nav: "candidates" },
-    ledger: { view: "candidates", nav: "candidates" },
-    portfolio: { view: "candidates", nav: "candidates" },
-    backtest_cross: { view: "backtest", nav: "backtest" },
-    cross: { view: "backtest", nav: "backtest" }
+    backtest: { view: "macro", nav: "macro" },
+    backtest_cross: { view: "macro", nav: "macro" },
+    cross: { view: "macro", nav: "macro" },
+    candidates: { view: "companies", nav: "companies" },
+    conviction: { view: "companies", nav: "companies" },
+    tiers: { view: "companies", nav: "companies" },
+    screener: { view: "companies", nav: "companies" },
+    rally: { view: "companies", nav: "companies" },
+    ledger: { view: "companies", nav: "companies" },
+    portfolio: { view: "companies", nav: "companies" }
   };
 
   var TITLES = {
     world: "세계 변화 — 10X Research Desk",
-    backtest: "비합의 0→1 백테스트 — 10X Research Desk",
-    candidates: "비합의 0→1 후보 — 10X Research Desk"
+    macro: "매크로 분석 — 10X Research Desk",
+    companies: "기업 분석 — 10X Research Desk"
   };
 
   /* ------------------------------------------------- 접기·목차 기본값 (요청) */
   // #world: 최신 핵심(§00 · §09 · §10)만 펼침
   var WORLD_OPEN = { "00": true, "10": true, "11": true };
-  // #candidates: 요약표 + A(PONY)·B+(DNA)·채점표를 펼침 (조건부·거부·아카이브는 접힘)
-  var CAND_OPEN = { "①": true, "②": true, "⑤": true };
-  // 후보 탭 빠른 필터 — 후보·조건부 / 거부·아카이브
-  var CAND_TAG = {
-    "①": "pick", "②": "pick", "③": "pick", "④": "pick",
-    "⑥": "drop", "⑧": "drop"
+  // #macro: 3줄 · 12월 캘린더 · 선별 기업만 펼침
+  var MACRO_OPEN = { "": true, "6": true, "8": true };
+  var MACRO_CHIP = {
+    "1": "배관", "2": "세 문", "3": "단기채", "4": "인가", "5": "관할",
+    "6": "12월 캘린더", "7": "자산 지도", "8": "선별 기업", "9": "무효화"
   };
-  // 후보 탭 목차 칩 (번호 → 짧은 이름). 없으면 제목에서 유도한다.
-  var CAND_CHIP = {
-    "①": "PONY", "②": "DNA", "③": "B급 4", "④": "조건부 5", "⑤": "채점표",
-    "⑥": "거부", "⑦": "캘린더", "⑧": "방어형 아카이브", "⑨": "리스크"
+  // #companies: 요약표 + CRCL만 펼침
+  var COMP_OPEN = { "": true, "1": true };
+  var COMP_CHIP = {
+    "1": "CRCL", "2": "PL", "3": "BKSY", "4": "SAIL", "5": "NAUT",
+    "6": "한국 PQC", "7": "리스크"
   };
+  // 후보·관측 필터 — 후보/조건부 vs 관측/배제
+  var COMP_TAG = { "1": "pick", "2": "pick", "3": "pick", "4": "pick", "5": "drop", "6": "pick", "7": "drop" };
   var CIRCLE = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮";
 
   var STATE = { open: {}, filter: "all", filterOn: false };
@@ -106,10 +109,11 @@
   // 요약표(판정·자산 …)는 판정별 개수를, 그 밖의 표는 첫 행을 한 줄로.
   function tableDigest(t) {
     var cols = t.cols || [], rows = t.rows || [];
-    if (cols.indexOf("판정") === 0 && rows.length) {
+    var vi = cols.findIndex ? cols.findIndex(function (c) { return plain(c) === "판정"; }) : -1;
+    if (vi >= 0 && rows.length) {
       var order = [], count = {};
       rows.forEach(function (r) {
-        var k = plain(r[0]) || "—";
+        var k = plain(r[vi]) || "—";
         if (!(k in count)) { count[k] = 0; order.push(k); }
         count[k]++;
       });
@@ -178,7 +182,7 @@
       (t.note ? "<figcaption>" + rich(t.note) + "</figcaption>" : "") + "</figure>";
   }
 
-  /* 항목마다 id·data-sym을 붙인다 — 요약표 행 클릭과 #candidates/rklb 같은
+  /* 항목마다 id·data-sym을 붙인다 — 요약표 행 클릭과 #companies/crcl 같은
      딥링크가 본문 항목을 정확히 가리키게 하기 위해서다. */
   var USED_IDS = {};
 
@@ -284,7 +288,7 @@
     });
   }
 
-  // h 블록마다 새 묶음을 연다. 첫 h 앞의 블록은 머리 없는 묶음(요약표)이 된다.
+  // h 블록마다 새 묶음을 연다. 첫 h 앞의 블록은 머리 없는 묶음(요약)이 된다.
   function headGroups(blocks) {
     var out = [], cur = null;
     (blocks || []).forEach(function (b) {
@@ -304,51 +308,38 @@
     return c && CIRCLE.indexOf(c) >= 0 ? c : "";
   }
 
-  function backtestGroups(d) {
+  // 매크로·기업 분석 공용 — 원문자 머리글을 묶음으로 바꾼다.
+  function essayGroups(d, opts) {
     return headGroups(d.blocks).map(function (g, i) {
       var head = plain(g.head);
       var num = numOf(head);
-      var body = head.replace(/^[①②③④⑤⑥⑦⑧⑨⑩⑪⑫]/, "").trim();
-      var title = body.split("—")[0].trim();
-      // 핵심(요약·공식)은 펼치고, 사례 전수·현재 대입은 접는다.
-      var open = !/전수|대입/.test(head) && /공식|게이트|실패/.test(head);
+      var title = num ? head.replace(/^[①②③④⑤⑥⑦⑧⑨⑩⑪⑫]/, "").trim() : (opts.emptyTitle || "요약");
+      var key = num || "";
+      var chip = (opts.chip && opts.chip[key]) || title.split("—")[0].trim();
       return {
-        id: "bt-" + i,
+        id: opts.prefix + i,
         no: num,
-        kicker: "",
-        title: body,
-        chipNo: num,
-        chip: title,
-        html: g.blocks.map(block).join(""),
-        preview: summarize(g.blocks),
-        def: open
-      };
-    });
-  }
-
-  function candidatesGroups(d) {
-    return headGroups(d.blocks).map(function (g, i) {
-      var head = plain(g.head);
-      var num = numOf(head);
-      var title;
-      if (!head) {
-        title = "판정 요약표";
-      } else {
-        title = head.replace(/^[①②③④⑤⑥⑦⑧⑨⑩⑪⑫]/, "").trim();
-      }
-      var chip = num && CAND_CHIP[num] ? CAND_CHIP[num] : title.split("—")[0].trim();
-      return {
-        id: "cd-" + i,
-        no: num || "",
         kicker: "",
         title: title,
         chipNo: num,
         chip: chip,
         html: g.blocks.map(block).join(""),
         preview: summarize(g.blocks),
-        tag: num ? (CAND_TAG[num] || "") : "",
-        def: !num ? true : !!CAND_OPEN[num]
+        tag: num && opts.tag ? (opts.tag[num] || "") : "",
+        def: opts.open ? !!opts.open[key] : false
       };
+    });
+  }
+
+  function macroGroups(d) {
+    return essayGroups(d, {
+      prefix: "mc-", emptyTitle: "3줄 요약", chip: MACRO_CHIP, open: MACRO_OPEN
+    });
+  }
+
+  function companyGroups(d) {
+    return essayGroups(d, {
+      prefix: "co-", emptyTitle: "판정 요약표", chip: COMP_CHIP, tag: COMP_TAG, open: COMP_OPEN
     });
   }
 
@@ -363,10 +354,11 @@
 
     var filters = "";
     if (opts.filters) {
+      var y = opts.filterLabels || ["후보·조건부", "관측·배제"];
       filters = '<div class="qb-filters" role="group" aria-label="빠른 필터">' +
         '<button class="chip chip-f" type="button" data-filter="all" aria-pressed="true">전체</button>' +
-        '<button class="chip chip-f" type="button" data-filter="pick" aria-pressed="false">후보·조건부</button>' +
-        '<button class="chip chip-f" type="button" data-filter="drop" aria-pressed="false">거부·아카이브</button>' +
+        '<button class="chip chip-f" type="button" data-filter="pick" aria-pressed="false">' + esc(y[0]) + "</button>" +
+        '<button class="chip chip-f" type="button" data-filter="drop" aria-pressed="false">' + esc(y[1]) + "</button>" +
         "</div>";
     }
 
@@ -396,8 +388,7 @@
       "</article>";
   }
 
-  function viewEssay(d, view) {
-    var groups = backtestGroups(d);
+  function viewEssay(d, view, groups) {
     var paras = (d.paras || []).map(function (p) { return '<p class="lede-p">' + rich(p) + "</p>"; }).join("");
 
     return '<article class="letter" data-view="' + view + '">' + cover(d, true) +
@@ -409,14 +400,14 @@
       "</article>";
   }
 
-  function viewCandidates(d) {
-    var groups = candidatesGroups(d);
+  function viewCompanies(d) {
+    var groups = companyGroups(d);
     var paras = (d.paras || []).map(function (p) { return '<p class="lede-p">' + rich(p) + "</p>"; }).join("");
 
-    return '<article class="letter letter-sm" data-view="candidates">' + cover(d, false) +
+    return '<article class="letter letter-sm" data-view="companies">' + cover(d, false) +
       (d.status ? '<p class="status"><span class="status-dot" aria-hidden="true"></span>' + esc(d.status) + "</p>" : "") +
       '<div class="lede">' + paras + "</div>" +
-      quickbarHTML(groups, { filters: true }) +
+      quickbarHTML(groups, { filters: true, filterLabels: ["후보·조건부", "관측·배제"] }) +
       '<div class="folds">' + groups.map(foldHTML).join("") + "</div>" +
       (d.note ? '<aside class="note">' + rich(d.note) + "</aside>" : "") +
       "</article>";
@@ -546,27 +537,44 @@
     var tbl = app.querySelector(".tbl table");
     if (!tbl) return;
     var ths = tbl.querySelectorAll("thead th");
-    if (ths.length < 2 || plain(ths[1].textContent) !== "자산") return;
+    var heads = Array.prototype.map.call(ths, function (th) { return plain(th.textContent); });
+    var vIdx = heads.indexOf("판정");
+    var aIdx = -1;
+    heads.forEach(function (h, i) { if (aIdx < 0 && (h === "종목" || h === "자산")) aIdx = i; });
+    if (vIdx < 0 || aIdx < 0) return;
+
     var linked = 0;
     each(tbl.querySelectorAll("tbody tr"), function (tr) {
       var cells = tr.children;
-      if (cells.length < 2) return;
-      var codes = plain(cells[1].textContent).match(/[A-Z][A-Z0-9.]{1,5}/g) || [];
+      if (cells.length <= aIdx) return;
+      var cellText = plain(cells[aIdx].textContent);
+      var codes = cellText.match(/[A-Z][A-Z0-9.]{1,5}/g) || [];
       var hit = null;
       for (var i = 0; i < codes.length && !hit; i++) hit = SYMS[codes[i]] || null;
       if (!hit) {
-        // 티커가 없는 행(한국 종목 등)은 이름 머리말로 본문 항목을 찾는다.
-        var cellName = plain(cells[1].textContent);
+        // 티커가 없는 행(한국 종목 등)은 이름으로 본문 항목을 찾는다.
         var all = app.querySelectorAll(".entry");
         for (var j = 0; j < all.length && !hit; j++) {
           var h3 = all[j].querySelector("h3");
           if (!h3) continue;
-          var nm = plain(h3.textContent).split("—")[0].trim();
-          if (nm && cellName.indexOf(nm) === 0) hit = all[j];
+          var h3t = plain(h3.textContent);
+          var nm = h3t.split("—")[0].trim();
+          if ((nm && cellText.indexOf(nm) === 0) || (cellText && h3t.indexOf(cellText) >= 0)) hit = all[j];
+        }
+      }
+      if (!hit) {
+        // 항목 단위가 없으면 그 종목을 다룬 섹션으로 보낸다.
+        var folds = app.querySelectorAll(".fold");
+        for (var k = 0; k < folds.length && !hit; k++) {
+          var ft = plain((folds[k].querySelector(".fold-title") || {}).textContent || "");
+          if (!ft) continue;
+          if (codes.some(function (c) { return ft.indexOf(c) >= 0; }) ||
+              (cellText && ft.indexOf(cellText) >= 0)) hit = folds[k];
         }
       }
       if (!hit) return;
-      var label = hit.querySelector("h3") ? plain(hit.querySelector("h3").textContent) : plain(cells[1].textContent);
+      var label = hit.querySelector("h3") ? plain(hit.querySelector("h3").textContent)
+        : (hit.querySelector(".fold-title") ? plain(hit.querySelector(".fold-title").textContent) : cellText);
       tr.classList.add("is-jump");
       tr.tabIndex = 0;
       tr.setAttribute("role", "link");
@@ -617,10 +625,8 @@
         if (k && !SYMS[k]) SYMS[k] = li;
       });
     });
-    if (view === "candidates") {
-      setFilter(STATE.filter, { keep: true });
-      wireSummaryTable();
-    }
+    if (view === "companies") setFilter(STATE.filter, { keep: true });
+    if (view === "companies" || view === "macro") wireSummaryTable();
     wireChips();
     layoutGroups();
     spy();
@@ -657,8 +663,8 @@
     }
     USED_IDS = {};
     app.innerHTML = route.view === "world" ? viewWorld(data)
-      : route.view === "backtest" ? viewEssay(data, "backtest")
-        : viewCandidates(data);
+      : route.view === "macro" ? viewEssay(data, "macro", macroGroups(data))
+        : viewCompanies(data);
     document.title = TITLES[route.view] || TITLES.world;
     currentKey = route.nav;
     setNav(route.nav);
