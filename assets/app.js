@@ -51,20 +51,21 @@
   /* ------------------------------------------------- 접기·목차 기본값 (요청) */
   // #world: 최신 핵심(§00 · §09 · §10)만 펼침
   var WORLD_OPEN = { "00": true, "10": true, "11": true };
-  // #macro: 3줄 · 12월 캘린더 · 선별 기업만 펼침 (키는 원문자 그대로)
-  var MACRO_OPEN = { "": true, "⑥": true, "⑧": true };
+  // #macro: 3줄 · 지도 · 일정만 펼침 (키는 원문자 그대로)
+  var MACRO_OPEN = { "": true, "①": true, "⑧": true };
   var MACRO_CHIP = {
-    "①": "배관", "②": "세 문", "③": "단기채", "④": "인가", "⑤": "관할",
-    "⑥": "12월 캘린더", "⑦": "자산 지도", "⑧": "선별 기업", "⑨": "무효화"
+    "①": "지도", "②": "전력", "③": "두 가격", "④": "배관", "⑤": "허가",
+    "⑥": "신뢰", "⑦": "한 점", "⑧": "일정", "⑨": "무효화", "⑩": "아카이브"
   };
-  // #companies: 요약표 + 이번 호의 두 프로토콜(HYPE·ZEC)만 펼침
-  var COMP_OPEN = { "": true, "⑧": true, "⑨": true };
+  // #companies: 요약표 + 축 지도 + 선별 규칙만 펼침
+  var COMP_OPEN = { "": true, "①": true, "②": true };
   var COMP_CHIP = {
-    "①": "CRCL", "②": "PL", "③": "BKSY", "④": "SAIL", "⑤": "NAUT",
-    "⑥": "한국 PQC", "⑦": "리스크", "⑧": "HYPE", "⑨": "ZEC", "⑩": "잣대"
+    "①": "축 지도", "②": "선별 규칙", "③": "2~5배 코어", "④": "CRCL", "⑤": "PL",
+    "⑥": "BKSY", "⑦": "SAIL", "⑧": "NAUT", "⑨": "한국 PQC", "⑩": "HYPE",
+    "⑪": "ZEC", "⑫": "잣대", "⑬": "리스크"
   };
   // 후보·관측 필터 — 후보/조건부 vs 관측/배제
-  var COMP_TAG = { "①": "pick", "②": "pick", "③": "pick", "④": "pick", "⑤": "drop", "⑥": "pick", "⑦": "drop", "⑧": "pick", "⑨": "drop", "⑩": "drop" };
+  var COMP_TAG = { "①": "pick", "②": "pick", "③": "pick", "④": "pick", "⑤": "pick", "⑥": "pick", "⑦": "pick", "⑧": "drop", "⑨": "pick", "⑩": "pick", "⑪": "drop", "⑫": "drop", "⑬": "drop" };
   var CIRCLE = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮";
 
   var STATE = { open: {}, filter: "all", filterOn: false };

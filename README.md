@@ -7,8 +7,8 @@
 | 탭 | 해시 | 내용 |
 |---|---|---|
 | 🌍 세계 변화 | `#world` (기본 홈) | 2027~2035년 세계 질서·국가권력·기술·자본 대이동 에세이. `research/frontier-tech-lab/reports/`의 회차를 사이트용으로 정리. |
-| 🧭 매크로 분석 | `#macro` | 세계 변화가 가리키는 흐름을 유동성 배관·금리·규제 일정·자본 이동으로 해부하는 매크로 에세이. `research/investment-desk/reports/2026-12-05-macro-analysis.md`. |
-| 🏢 기업 분석 | `#companies` | 매크로가 지목한 회사를 1차 공시로 해부한 판정 카드(Stage 1~4 · 티어 · 진입·무효화). `research/investment-desk/reports/2026-12-05-company-analysis-crcl.md`. |
+| 🧭 매크로 분석 | `#macro` | 세계 변화 전편(§00~§14)을 하나의 자본 배분 서열로 묶은 **종합 매크로**(다섯 축)와, 그 전신인 제1호를 아카이브로 유지. `research/investment-desk/reports/2026-12-05-macro-synthesis.md` · `2026-12-05-macro-analysis.md`. |
+| 🏢 기업 분석 | `#companies` | 종합 매크로의 축별 기업 선별(10배 도전·5배·2~5배 코어·조건부·관측)과 개별 심층 해부(Stage 1~4 · 티어 · 진입·무효화). `research/investment-desk/reports/2026-12-05-company-synthesis.md`. |
 
 옛 해시(`#backtest` `#candidates` `#letter` `#thesis` `#memos` `#conviction` `#tiers` `#archive` `#journal` `#radar` `#training` `#screener` `#rally` …)는 `assets/app.js`의 `ROUTES`가 새 탭으로 넘긴다. 옛 `data/backtest.json`·`data/candidates.json`은 `research/investment-desk/archive/web-2026-12-05/`에 보관했다.
 
