@@ -432,9 +432,18 @@
 
   function anchorEl(key) {
     if (!key) return null;
-    return document.getElementById(key) ||
+    var el = document.getElementById(key) ||
       document.getElementById("e-" + key) ||
       app.querySelector('[data-anchor="' + key + '"]');
+    if (el) return el;
+    // 원문자(#macro/⑥)로도 섹션을 가리킬 수 있게
+    if (key.length === 1 && CIRCLE.indexOf(key) >= 0) {
+      var nos = app.querySelectorAll(".fold-no");
+      for (var i = 0; i < nos.length; i++) {
+        if (plain(nos[i].textContent) === key) return nos[i].closest(".fold") || nos[i];
+      }
+    }
+    return null;
   }
 
   function setHash(anchor) {
