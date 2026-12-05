@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================================
-#  10X Research Desk — publish to GitHub Pages  (2탭: #world · #candidates)
+#  10X Research Desk — publish to GitHub Pages  (3탭: #world · #macro · #companies)
 #  사용법:  ./publish.sh "data: 2026-11-30 세계 변화 Step 1"
 #  하는 일: ① 검증(스키마·페이지 계약·프라이버시 lint) + meta·캐시 버스터 스탬프
 #          ② commit ③ push(main + gh-pages)  → gh-pages 브랜치가 Pages 소스다.
@@ -13,7 +13,7 @@ EMAIL="10x-research-desk@users.noreply.github.com"
 MSG="${1:-data: desk update $(date -u '+%Y-%m-%d %H:%M UTC')}"
 URL="https://paperbags1103-hash.github.io/10x-research-desk/"
 
-echo "▸ 1/3  검증 + 스탬프 (data/world · data/candidates · 카피 lint)"
+echo "▸ 1/3  검증 + 스탬프 (data/world · data/macro · data/companies · 카피 lint)"
 python3 tools/selfcheck.py --stamp
 
 echo "▸ 2/3  스테이징"
