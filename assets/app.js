@@ -52,20 +52,20 @@
   // #world: 최신 핵심(§00 · §09 · §10)만 펼침
   var WORLD_OPEN = { "00": true, "10": true, "11": true };
   // #macro: 3줄 · 지도 · 일정만 펼침 (키는 원문자 그대로)
-  var MACRO_OPEN = { "": true, "①": true, "⑧": true };
+  var MACRO_OPEN = { "": true, "①": true, "④": true };
   var MACRO_CHIP = {
-    "①": "결론", "②": "전력", "③": "AI 자금", "④": "돈줄", "⑤": "허가",
-    "⑥": "양자보안", "⑦": "가격 순서", "⑧": "12월 일정", "⑨": "무효화", "⑩": "아카이브"
+    "①": "무슨 일", "②": "왜 AI 이자율", "③": "증거", "④": "이번 주 일정",
+    "⑤": "수혜·피해", "⑥": "레인 A 없음", "⑦": "무효화"
   };
   // #companies: 요약표 + 축 지도 + 선별 규칙만 펼침
-  var COMP_OPEN = { "": true, "①": true, "②": true };
+  var COMP_OPEN = { "": true, "①": true };
   var COMP_CHIP = {
-    "①": "큰 그림", "②": "고르는 규칙", "③": "2~5배 코어", "④": "CRCL", "⑤": "PL",
-    "⑥": "BKSY", "⑦": "SAIL", "⑧": "NAUT", "⑨": "한국 PQC", "⑩": "HYPE",
-    "⑪": "ZEC", "⑫": "잣대", "⑬": "리스크"
+    "①": "CRWV", "②": "MUFG", "③": "큰 그림", "④": "고르는 규칙", "⑤": "2~5배 코어",
+    "⑥": "CRCL", "⑦": "PL", "⑧": "BKSY", "⑨": "SAIL", "⑩": "NAUT",
+    "⑪": "한국 PQC", "⑫": "HYPE", "⑬": "ZEC", "⑭": "잣대", "⑮": "리스크"
   };
   // 후보·관측 필터 — 후보/조건부 vs 관측/배제
-  var COMP_TAG = { "①": "pick", "②": "pick", "③": "pick", "④": "pick", "⑤": "pick", "⑥": "pick", "⑦": "pick", "⑧": "drop", "⑨": "pick", "⑩": "pick", "⑪": "drop", "⑫": "drop", "⑬": "drop" };
+  var COMP_TAG = { "①": "pick", "②": "drop", "③": "pick", "④": "pick", "⑤": "pick", "⑥": "pick", "⑦": "pick", "⑧": "pick", "⑨": "pick", "⑩": "drop", "⑪": "pick", "⑫": "pick", "⑬": "drop", "⑭": "drop", "⑮": "drop" };
   var CIRCLE = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮";
 
   var STATE = { open: {}, filter: "all", filterOn: false };
