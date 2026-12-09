@@ -315,7 +315,9 @@
     if (!s) return "";
     if (/아카이브/.test(s)) return "아카이브";
     s = s.replace(/^[^0-9A-Za-z가-힣]+/, "").trim();
-    s = s.split(/[—:]/)[0].trim();
+    s = (s.indexOf("—") >= 0 ? s.split("—")[0] : s.split(":")[0]).trim();
+    s = s.replace(/^[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮]\s*/, "").trim();
+    if (s.indexOf("(") > 0) s = s.split("(")[0].trim();
     s = s.replace(/\*\*/g, "");
     return s.length > 12 ? s.slice(0, 12).trim() + "…" : s;
   }
