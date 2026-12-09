@@ -309,6 +309,22 @@
     return c && CIRCLE.indexOf(c) >= 0 ? c : "";
   }
 
+  // 칩 이름은 머리글에서 파생한다(호 번호만 고정 라벨표를 쓰면 판이 바뀔 때마다 어긋난다).
+  function chipOf(title) {
+    var s = String(title || "").trim();
+    if (!s) return "";
+    if (/아카이브/.test(s)) return "아카이브";
+    s = s.replace(/^[^0-9A-Za-z가-힣]+/, "").trim();
+    s = s.split(/[—:]/)[0].trim();
+    s = s.replace(/\*\*/g, "");
+    return s.length > 12 ? s.slice(0, 12).trim() + "…" : s;
+  }
+
+  // 섹션 태그도 머리글에서 — 관측·배제를 표시한 절만 'drop'
+  function tagOf(title) {
+    return /관측|배제|추격 금지|매수 금지/.test(String(title || "")) ? "drop" : "pick";
+  }
+
   // 매크로·기업 분석 공용 — 원문자 머리글을 묶음으로 바꾼다.
   function essayGroups(d, opts) {
     return headGroups(d.blocks).map(function (g, i) {
@@ -316,7 +332,7 @@
       var num = numOf(head);
       var title = num ? head.replace(/^[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮]/, "").trim() : (opts.emptyTitle || "요약");
       var key = num || "";
-      var chip = (opts.chip && opts.chip[key]) || title.split("—")[0].trim();
+      var chip = chipOf(title) || (opts.chip && opts.chip[key]) || title;
       return {
         id: opts.prefix + i,
         no: num,
@@ -326,7 +342,7 @@
         chip: chip,
         html: g.blocks.map(block).join(""),
         preview: summarize(g.blocks),
-        tag: num && opts.tag ? (opts.tag[num] || "") : "",
+        tag: num ? tagOf(title) : "",
         def: opts.open ? !!opts.open[key] : false
       };
     });
