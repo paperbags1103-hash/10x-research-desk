@@ -156,9 +156,21 @@ def convert(md: str) -> list[dict]:
         if m:
             body = inline(m.group(1))
             bm = re.match(r"^\*\*(.+?)\*\*\s*[:：]?\s*(.*)$", body)
-            if bm and len(bm.group(1)) <= 34 and bm.group(2):
-                k = bm.group(1).replace("**", "").rstrip(":： ").strip()
-                pending.append({"k": wrap_bold(k) if k else "", "v": bm.group(2)})
+            rest = bm.group(2) if bm else ""
+            # 굵은 머리 뒤에 조사가 붙으면 쪼개지 말고 한 문장으로 둔다(한국어 어색함 방지)
+            particle = bool(re.match(r"^(은|는|이|가|을|를|에|의|도|과|와|로|으로|라는|라는 )", rest))
+            if bm and len(bm.group(1)) <= 34 and rest and not particle:
+                k = bm.group(1).replace("**", "").rstrip(":： " ).strip()
+                v = re.sub(r"^[—\-–]\s*", "", rest).strip()
+                pm = re.match(r"^(\([^)]{1,40}\))\s*[:：]?\s*(.*)$", v)
+                if pm and pm.group(2) and not pm.group(2).startswith((",", "·")):
+                    k = f"{k} {pm.group(1)}"
+                    v = pm.group(2).strip()
+                if not v or v.startswith((",", "·")):
+                    flush_list()
+                    blocks.append({"t": "p", "v": "• " + body})
+                else:
+                    pending.append({"k": wrap_bold(k) if k else "", "v": v})
             else:
                 flush_list()
                 blocks.append({"t": "p", "v": "• " + body})
