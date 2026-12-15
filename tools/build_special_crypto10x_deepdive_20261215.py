@@ -236,6 +236,17 @@ def sanitize(md: str) -> str:
     return md
 
 
+def clean_items(blocks: list[dict]) -> list[dict]:
+    """굵은 머리만 있던 불릿이 남긴 선두 마침표('.'만 남은 값)를 정리한다."""
+    for b in blocks:
+        if b.get("t") != "list":
+            continue
+        for it in b.get("items") or []:
+            v = re.sub(r"^\s*\.\s*", "", str(it.get("v") or ""))
+            it["v"] = v.strip() or "—"
+    return blocks
+
+
 def add_leads(blocks: list[dict]) -> list[dict]:
     """묶음 머리 바로 뒤에 한 줄 리드(접힌 상태 미리보기)를 넣는다."""
     out: list[dict] = []
@@ -276,7 +287,7 @@ def main() -> int:
         print("✗ 첫 블록이 묶음 머리가 아니다", file=sys.stderr)
         return 3
 
-    special = add_leads(part_a) + add_leads(part_b)
+    special = add_leads(clean_items(part_a)) + add_leads(clean_items(part_b))
     c["blocks"] = special + old
     data_path.write_text(json.dumps(c, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
