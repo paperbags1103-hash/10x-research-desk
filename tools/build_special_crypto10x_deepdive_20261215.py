@@ -55,6 +55,18 @@ INTRO_B = (
     "**집행 0건** — 매수·주문 없음, 장부 수정 없음."
 )
 
+LEADS = {
+    "②": "**읽는 법** — 위쪽 10종은 10배 목표가가 자체 사상최고의 1.4배 이하로 들어온다. 아래로 갈수록 10배는 '역사상 아무도 안 준 가격'이 된다.",
+    "③": "10배가 서는 자리는 네 곳이다 — 수수료가 토큰으로 오는 곳, 실사용 인프라, 유동성 사이클 베타, 메이저 반등. 어디서 닫히고 어디서 막히는지 비교한다.",
+    "④": "**Top 5 = NEAR · AAVE · JUP · LINK · PONS.** 넷은 10배 목표가가 자체 사상최고 근처에 있고 사업이 살아 있다. 5번 PONS만 사이클에 걸었다.",
+    "⑤": "10배 산수가 가장 쉬운 종목들이 왜 떨어졌는지(차점·탈락 12종), 그리고 한국에서 원화로 살 수 있는지(업비트·빗썸 실측)를 본다. 직전 리포트의 '원화마켓 없을 가능성'은 오늘 API로 확인해 정정했다.",
+    "⑥": "이 판단을 지우는 조건(무효화선), 확인하지 못한 것(미확인), 출처, 그리고 한 장 요약 카드. 마지막 한 줄이 이 리포트의 결론이다.",
+    "⑧": "**NEAR.** Intents 수익은 진짜다. 다만 '연 $34M 바이백'은 강한 한 주를 52로 곱한 값이고, 지금은 사는 양보다 찍는 양이 2~4배 많다. 양자내성은 계정까지만 왔다.",
+    "⑨": "**AAVE.** 숫자 불일치는 '창(기간)' 문제였고, 진짜 문제는 사업이 줄고 있다는 것이다. 바이백은 239일째 0이고, rsETH 확정 손실은 52,964 WETH ≈ $83M이다.",
+    "⑩": "**SYRUP(Maple).** 50배 산수는 서지만 그 밑변인 AUM이 두 달에 -44% 무너졌다. 공동창업자는 11-11 사임했고, 대출의 70%가 자기 지갑으로 갔던 기록이 있다.",
+    "⑪": "세 종목을 같은 표에 놓으면 결론이 갈린다 — NEAR는 성장하는 사업·비싼 가격, AAVE는 가장 싼 우량·꺼진 스위치, SYRUP는 가장 싼 배수·무너진 밑변.",
+}
+
 POST_FIX = [
     ("팀·시드·퍼블릭 세일", "팀·초기 투자자·퍼블릭 세일"),  # 공개 페이지 lint: '시드' 표현 금지
     # 공개 페이지 lint: '4억·40억' 목표 금액 오탐 회피 — 값은 같고 표기만 '억+천만'으로
@@ -224,6 +236,24 @@ def sanitize(md: str) -> str:
     return md
 
 
+def add_leads(blocks: list[dict]) -> list[dict]:
+    """묶음 머리 바로 뒤에 한 줄 리드(접힌 상태 미리보기)를 넣는다."""
+    out: list[dict] = []
+    i = 0
+    while i < len(blocks):
+        b = blocks[i]
+        out.append(b)
+        if b["t"] == "h":
+            key = b["v"][0]
+            if i + 1 < len(blocks) and blocks[i + 1]["t"] == "note":
+                i += 1
+                out.append(blocks[i])
+            if key in LEADS:
+                out.append({"t": "p", "v": LEADS[key]})
+        i += 1
+    return out
+
+
 def main() -> int:
     data_path = WEB / "companies.json"
     c = json.loads(data_path.read_text(encoding="utf-8"))
@@ -246,7 +276,7 @@ def main() -> int:
         print("✗ 첫 블록이 묶음 머리가 아니다", file=sys.stderr)
         return 3
 
-    special = part_a + part_b
+    special = add_leads(part_a) + add_leads(part_b)
     c["blocks"] = special + old
     data_path.write_text(json.dumps(c, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
