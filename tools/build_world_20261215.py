@@ -22,6 +22,10 @@ while i < len(body):
         i += 1; continue
     if l.startswith('---'):
         i += 1; continue
+    if l.startswith('#### '):
+        h(l[5:].strip()); i += 1; continue
+    if l.startswith('### '):
+        h(l[4:].strip()); i += 1; continue
     if l.startswith('## '):
         h(l[3:].strip()); i += 1; continue
     if l.startswith('|'):
